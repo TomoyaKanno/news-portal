@@ -1,5 +1,6 @@
 // Checks all content, then writes the whole site to dist/.
-import {copyFile, mkdir, rm, writeFile} from "node:fs/promises";
+import {createHash} from "node:crypto";
+import {copyFile, mkdir, readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {loadContent} from "../src/content.mjs";
@@ -14,16 +15,24 @@ const {topics, log} = await loadContent(root);
 const checkedAt = topics.map((topic) => topic.checkedAt).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
 const site = {topics, log, checkedAt};
 
+// Browsers keep files for ten minutes. A stamp that changes with their contents
+// means a page never runs with a mix of old and new ones.
+const ASSETS = ["site.css", "site.js", "weather.js", "weather-page.js"];
+const assets = Object.fromEntries(await Promise.all(ASSETS.map(async (file) => [file, await readFile(path.join(root, "src", file), "utf8")])));
+const stamp = createHash("sha256").update(Object.values(assets).join("\0")).digest("hex").slice(0, 10);
+const stamped = (text) => ASSETS.reduce((result, file) => result.replaceAll(`${file}"`, `${file}?v=${stamp}"`), text);
+
 await rm(out, {recursive: true, force: true});
 await mkdir(path.join(out, "log"), {recursive: true});
 await mkdir(path.join(out, "weather"));
 await mkdir(path.join(out, "fonts"));
-await writeFile(path.join(out, "index.html"), homePage(site));
-await writeFile(path.join(out, "log/index.html"), logPage(site));
-await writeFile(path.join(out, "weather/index.html"), weatherPage());
+await writeFile(path.join(out, "index.html"), stamped(homePage(site)));
+await writeFile(path.join(out, "log/index.html"), stamped(logPage(site)));
+await writeFile(path.join(out, "weather/index.html"), stamped(weatherPage()));
 await writeFile(path.join(out, "feed.xml"), feed(site, siteUrl));
 const fonts = path.join(root, "node_modules/@fontsource-variable");
 await copyFile(path.join(fonts, "archivo/files/archivo-latin-wdth-normal.woff2"), path.join(out, "fonts/archivo.woff2"));
 await copyFile(path.join(fonts, "literata/files/literata-latin-wght-normal.woff2"), path.join(out, "fonts/literata.woff2"));
-for (const file of ["site.css", "site.js", "weather.js", "weather-page.js", "icon.svg"]) await copyFile(path.join(root, "src", file), path.join(out, file));
+await copyFile(path.join(root, "src/icon.svg"), path.join(out, "icon.svg"));
+for (const [file, text] of Object.entries(assets)) await writeFile(path.join(out, file), stamped(text));
 console.log(`Built ${topics.map((topic) => `${topic.brief.name} (${topic.blocks.length} blocks)`).join(", ")}, last checked ${checkedAt}`);

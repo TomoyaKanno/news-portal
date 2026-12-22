@@ -31,6 +31,12 @@ const expected = (page) => (page === "weather/" ? ["#title", "#retry"] : page ==
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
+
+// Every script and style must carry its version, or browsers mix old and new.
+for (const file of ["index.html", "log/index.html", "weather/index.html", "weather-page.js"]) {
+  const loose = (await readFile(path.join(dist, file), "utf8")).match(/[\w./-]+\.(?:css|js)"/g);
+  if (loose) problems.push(`${file}: loads ${loose.join(", ")} without a version`);
+}
 const browser = await chromium.launch({channel: "chrome"});
 
 // The weather page never meets the real service here: a test must not fail
