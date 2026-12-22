@@ -77,7 +77,7 @@ ${correction ? `          <p class="correction">Corrected ${time(correction.date
             <dd><del><span class="sr">Was: </span>${esc(edit.was)}</del></dd>
             <dd><ins><span class="sr">Now: </span>${esc(edit.now)}</ins></dd>
           </dl>\n` : ""}${block.body.map((item) => `          <p>${esc(item.text)} ${cites(item, sources)}</p>`).join("\n")}
-${before ? `          <p class="thread">Before this: ${link(before)}</p>\n` : ""}        </div>
+${before ? `          <p class="thread">Before this: ${link(before)}</p>\n` : ""}${block.added_on === block.happened_on ? "" : `          <p class="added">Added to this page ${time(block.added_on)}</p>\n`}        </div>
       </details>`;
 }
 

@@ -21,6 +21,7 @@ On the first run of each month, also look back over what you set aside in the pa
 
 `topics/<topic>/blocks/<date>-<short-name>.json`, where the date is the day it happened. Copy the shape of an existing block.
 
+- `happened_on` is the day it happened and is shown beside the headline. `added_on` is today. If they differ, the site shows both.
 - `headline` must make sense on its own, because most of the time it is all the reader sees. Say what happened, not what it is about. 90 characters at most.
 - `body` is one to three short paragraphs, 150 words at most: what happened, then what it means or how sure it is. Do not retell earlier blocks.
 - `edit` is optional. Use it when one fact replaced another, such as a date that moved.

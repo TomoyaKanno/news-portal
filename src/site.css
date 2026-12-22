@@ -53,6 +53,7 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .cites span { display: inline-block; }
 .thread { font: 400 1rem/1.45 var(--head); color: var(--soft); }
 .thread a { color: var(--ink); }
+.added { font: 400 .875rem/1.45 var(--head); color: var(--soft); }
 .correction { background: var(--alert-paper); color: var(--alert); padding: .7rem .9rem; border-radius: 4px; }
 .correction .cites { color: inherit; }
 
