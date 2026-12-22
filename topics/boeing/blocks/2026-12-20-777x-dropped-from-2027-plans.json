@@ -1,0 +1,64 @@
+{
+  "happened_on": "2026-12-20",
+  "added_on": "2026-12-22",
+  "headline": "Emirates and Lufthansa drop Boeing’s 777X from 2027 after an engine fix fails",
+  "follows": "2026-05-28-777x-approval-slips",
+  "edit": {
+    "subject": "Emirates’ first 777X jets",
+    "was": "By the end of 2027",
+    "now": "Not in 2027",
+    "sources": [
+      "aerotelegraph",
+      "aviacionline"
+    ]
+  },
+  "body": [
+    {
+      "text": "Emirates, the biggest customer with 270 of the jets on order, said on December 18 that it could not plan on them in 2027 without firm delivery dates. Two days later Lufthansa said it would not fly the 777X in 2027 either. In October it had expected its first one between April and June.",
+      "sources": [
+        "aviacionline",
+        "aerotelegraph"
+      ]
+    },
+    {
+      "text": "The cause is a seal inside the jet’s GE9X engine that can crack. On December 13 the maker, GE Aerospace, said its planned fix had failed testing and that it was moving to another design. GE calls this a durability problem, not a safety one.",
+      "sources": [
+        "agn",
+        "aviacionline"
+      ]
+    },
+    {
+      "text": "As of December 22, Boeing had not said whether its own target of a first delivery in 2027 would change. It said solving the engine problem was critical to finishing the program.",
+      "sources": [
+        "benzinga"
+      ]
+    }
+  ],
+  "sources": {
+    "aviacionline": {
+      "publisher": "Aviacionline, citing The Air Current",
+      "title": "Emirates drops Boeing 777X from 2027 over GE9X engine",
+      "url": "https://www.aviacionline.com/english/commercial-aviation/middle-east/emirates-no-longer-expects-the-boeing-777x-in-2027-after-the-ge9x-engine-fix-fails_a6b287bdeaac3bf61355454c8",
+      "date": "2026-12-20"
+    },
+    "aerotelegraph": {
+      "publisher": "aeroTELEGRAPH",
+      "title": "Nach Emirates plant jetzt auch Lufthansa 2027 ohne die Boeing 777X",
+      "url": "https://www.aerotelegraph.com/airlines/lufthansa-plant-2027-ohne-die-boeing-777x/0s73j3d",
+      "date": "2026-12-20",
+      "language": "German"
+    },
+    "agn": {
+      "publisher": "Aerospace Global News",
+      "title": "Boeing 777X engine setback: Emirates drops 2027 plans",
+      "url": "https://aerospaceglobalnews.com/news/boeing-777x-engine-setback-emirates-2027/",
+      "date": "2026-12-22"
+    },
+    "benzinga": {
+      "publisher": "Benzinga",
+      "title": "Boeing’s 777X Is Already Nearly 7 Years Behind Schedule — Now a GE Aerospace Engine Setback Raises Fears of Further Delays",
+      "url": "https://www.benzinga.com/news/travel/26/12/64365865/boeings-777x-is-already-nearly-7-years-behind-schedule-now-a-ge-aerospace-engine-setback-raises-fears-of-further-delays",
+      "date": "2026-12-22"
+    }
+  }
+}

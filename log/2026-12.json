@@ -66,5 +66,45 @@
         "note": "New section. The first 54 papers, published December 16 to 18: 30 in Nature, 20 in Science and 4 in Cell."
       }
     }
+  },
+  {
+    "checked_at": "2026-12-22T17:57:18-05:00",
+    "topics": {
+      "boeing": {
+        "outcome": "added",
+        "note": "Emirates and Lufthansa no longer expect to fly the 777X in 2027, so the date the May block left standing has moved for its main customers.",
+        "set_aside": [
+          {
+            "title": "Boeing wins a $131 billion Air Force contract for the F-15",
+            "url": "https://defensenews.com/news/your-military/2026/08/28/air-force-awards-boeing-131-billion-ceiling-contract-for-f-15-production-modernization",
+            "reason": "From August. The sum is a ceiling on years of F-15 work, not an order of that size."
+          },
+          {
+            "title": "Boeing says 75% of the 777-9’s certification flight tests are done",
+            "url": "https://www.everettpost.com/local-news/boeing-approaching-90-of-777-9-testing-completion-waits-on-engine-maker-for-corrections/",
+            "reason": "Progress within a program whose approval still waits on the engine fix."
+          }
+        ]
+      },
+      "rapidus": {
+        "outcome": "nothing",
+        "note": "No cabinet decision on the budget, no bank loan and no customer order was found since the last check.",
+        "set_aside": [
+          {
+            "title": "Industry ministry set to get more than ¥4.6 trillion in a new investment budget",
+            "url": "https://dempa-digital.com/article/734681",
+            "reason": "The figures were still being negotiated, and the part that could be read gave no new amount for Rapidus."
+          }
+        ]
+      },
+      "science": {
+        "outcome": "added",
+        "note": "1 paper in Cell from December 14, which the first list had missed. None in Nature or Science."
+      }
+    },
+    "weather": {
+      "outcome": "failed",
+      "note": "The National Weather Service page could not be opened in two tries seven minutes apart, so the note written at 5:15 PM was left as it was."
+    }
   }
 ]
