@@ -104,6 +104,12 @@ export function logProblems(entries, now = Date.now()) {
   return problems;
 }
 
+// Blocks are linked by name on one page, so two topics cannot share one.
+export function sharedNameProblems(topics) {
+  const names = topics.flatMap((topic) => topic.blocks.map((block) => block.id));
+  return [...new Set(names.filter((name, i) => names.indexOf(name) !== i))].map((name) => `${name}: used by two topics; give one a more specific name`);
+}
+
 const jsonFiles = async (folder) => (await readdir(folder)).filter((file) => file.endsWith(".json")).sort();
 
 export async function loadContent(root) {
@@ -126,6 +132,10 @@ export async function loadContent(root) {
     if (blocks.length === 0) problems.push(`${id}: no blocks yet`);
     topics.push({id, brief, blocks: blocks.reverse()}); // newest first, as readers see them
   }
+
+  problems.push(...sharedNameProblems(topics));
+  // The topic with the latest development comes first.
+  topics.sort((a, b) => (b.blocks[0]?.id ?? "").localeCompare(a.blocks[0]?.id ?? ""));
 
   const log = [];
   for (const file of await jsonFiles(path.join(root, "log"))) log.push(...await readJson(path.join(root, "log", file)));

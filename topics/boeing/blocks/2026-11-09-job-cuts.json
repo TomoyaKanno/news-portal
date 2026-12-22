@@ -1,0 +1,35 @@
+{
+  "happened_on": "2026-11-09",
+  "added_on": "2026-12-22",
+  "headline": "Boeing cuts 5% of the jobs in its airliner business",
+  "follows": "2026-10-27-737-ramp-slips",
+  "body": [
+    {
+      "text": "About 2,500 jobs go, through layoffs and by leaving posts empty when people quit. Stephanie Pope, who runs the business, told staff that building fewer aircraft than planned had left it overstaffed.",
+      "sources": [
+        "ibtimes",
+        "layoffs"
+      ]
+    },
+    {
+      "text": "Nearly 500 engineers, technical workers and machinists got layoff notices on December 9. Boeing said it was keeping the people it needs to raise production.",
+      "sources": [
+        "layoffs"
+      ]
+    }
+  ],
+  "sources": {
+    "ibtimes": {
+      "publisher": "International Business Times UK",
+      "title": "Boeing Commercial Chief Attributes Upcoming 5% Workforce Layoffs to an Unexpected 'Overstaffed Position'",
+      "url": "https://www.ibtimes.co.uk/boeing-cuts-commercial-aircraft-jobs-production-slows-1831428",
+      "date": "2026-11-10"
+    },
+    "layoffs": {
+      "publisher": "Reuters, via Global Banking & Finance",
+      "title": "Boeing prepares to issue layoff notices amid 737 production problems",
+      "url": "https://www.globalbankingandfinance.com/boeing-prepares-issue-layoff-notices-amid-737-production/",
+      "date": "2026-12-09"
+    }
+  }
+}

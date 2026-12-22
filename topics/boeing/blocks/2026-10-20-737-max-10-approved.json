@@ -1,0 +1,47 @@
+{
+  "happened_on": "2026-10-20",
+  "added_on": "2026-12-22",
+  "headline": "The largest 737 MAX is approved, about six years late",
+  "body": [
+    {
+      "text": "US regulators approved the 737 MAX 10, which was first meant to enter service in 2020. Two fatal crashes of an earlier MAX, the stricter rules that followed, and an engine anti-ice system that could overheat all held it up.",
+      "sources": [
+        "max10"
+      ]
+    },
+    {
+      "text": "Airlines have ordered 1,555 of them. As of mid-December, Boeing was still waiting for approval in Europe and Canada before delivering the first ones.",
+      "sources": [
+        "max10",
+        "ryanair"
+      ]
+    },
+    {
+      "text": "The smallest version, the MAX 7, was approved in August. Southwest received the first one on December 15.",
+      "sources": [
+        "max10",
+        "southwest"
+      ]
+    }
+  ],
+  "sources": {
+    "max10": {
+      "publisher": "MiGFlug",
+      "title": "Boeing 737 MAX 10 Certified: FAA Clears the Largest MAX at Last",
+      "url": "https://migflug.com/afterburner/boeing-737-max-10-faa-certified-2026/",
+      "date": "2026-10-22"
+    },
+    "ryanair": {
+      "publisher": "Simple Flying",
+      "title": "Ryanair Expecting 1st Boeing 737 MAX 10 Delivery In January, CEO Says",
+      "url": "https://simpleflying.com/ryanair-expecting-1st-boeing-737-max-10-delivery-january-ceo",
+      "date": "2026-12-19"
+    },
+    "southwest": {
+      "publisher": "Boeing",
+      "title": "Boeing delivers first 737-7 to Southwest Airlines",
+      "url": "https://boeing.mediaroom.com/2026-12-15-Boeing-delivers-first-737-7-to-Southwest-Airlines",
+      "date": "2026-12-15"
+    }
+  }
+}

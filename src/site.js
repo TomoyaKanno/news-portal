@@ -18,34 +18,49 @@ for (const line of document.querySelectorAll("[data-checked]")) {
 }
 
 // Mark blocks added since this browser first came here, until they are opened.
+// A topic seen for the first time is not marked: all of it would be.
 const blocks = [...document.querySelectorAll(".block")];
-let seen = null;
+let seen = [];
 try {
-  seen = JSON.parse(localStorage.getItem("stet-seen-blocks"));
+  seen = JSON.parse(localStorage.getItem("stet-seen-blocks")) ?? [];
 } catch { /* private windows can refuse storage */ }
-const known = new Set(seen ?? blocks.map((block) => block.id));
+const known = new Set(seen);
+for (const topic of document.querySelectorAll(".topic")) {
+  const ids = [...topic.querySelectorAll(".block")].map((block) => block.id);
+  if (!ids.some((id) => known.has(id))) ids.forEach((id) => known.add(id));
+}
 const remember = () => {
   try {
     localStorage.setItem("stet-seen-blocks", JSON.stringify([...known]));
   } catch { /* the mark is a nicety */ }
 };
+const mark = () => {
+  for (const block of blocks) block.querySelector(".fresh").hidden = known.has(block.id);
+  for (const more of document.querySelectorAll(".more")) {
+    more.querySelector(":scope > summary .fresh").hidden = [...more.querySelectorAll(".block")].every((block) => known.has(block.id));
+  }
+};
 for (const block of blocks) {
-  const mark = block.querySelector(".fresh");
-  mark.hidden = known.has(block.id);
   block.addEventListener("toggle", () => {
     if (!block.open || known.has(block.id)) return;
     known.add(block.id);
     remember();
   });
 }
-if (blocks.length > 0) remember();
+if (blocks.length > 0) {
+  mark();
+  remember();
+}
 
-// A link to a block opens it.
+// A link to a block opens it, and the "Show more" it may sit behind.
 const openTarget = () => {
   const target = document.getElementById(location.hash.slice(1));
   if (!target?.matches(".block")) return;
+  const more = target.closest(".more");
+  if (more) more.open = true;
   target.open = true;
   target.scrollIntoView({block: "start"});
 };
 addEventListener("hashchange", openTarget);
+for (const link of document.querySelectorAll(".thread a")) link.addEventListener("click", () => setTimeout(openTarget));
 openTarget();

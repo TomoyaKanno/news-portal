@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, logProblems} from "../src/content.mjs";
+import {blockProblems, logProblems, sharedNameProblems} from "../src/content.mjs";
 import {esc} from "../src/render.mjs";
 
 const ID = "2027-01-04-first-order";
@@ -45,6 +45,12 @@ test("a correction needs its own source and may be later than the block", () => 
   const correction = {date: "2027-01-10", text: "The figure was wrong.", sources: ["b"]};
   assert.deepEqual(blockProblems(make({correction, sources: {a: source("https://example.com/a"), b: source("https://example.com/b", "2027-01-10")}}), ID), []);
   fails(make({correction: {...correction, sources: []}}), /correction has no source/);
+});
+
+test("two topics cannot share a block name", () => {
+  const topic = (...ids) => ({blocks: ids.map((id) => ({id}))});
+  assert.deepEqual(sharedNameProblems([topic("2027-01-04-job-cuts"), topic("2027-01-05-job-cuts")]), []);
+  assert.match(sharedNameProblems([topic("2027-01-04-job-cuts"), topic("2027-01-04-job-cuts")]).join(), /used by two topics/);
 });
 
 test("long quotes are refused", () => {

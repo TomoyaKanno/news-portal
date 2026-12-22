@@ -1,0 +1,21 @@
+{
+  "id": "boeing",
+  "name": "Boeing",
+  "about": "America’s biggest planemaker, trying to build more jets after years of safety and production trouble.",
+  "adds_a_block": [
+    "A delayed aircraft is approved by regulators, or its approval or first delivery date moves, above all the 777X",
+    "The pace of 737 or 787 production is raised, held back or capped, or a yearly delivery target is dropped",
+    "A fatal accident, a grounding or an official finding points to how Boeing designs or builds aircraft",
+    "A major defense contract is won, lost or cancelled",
+    "An order stands out by its size, or reopens a market that was closed",
+    "Large job cuts, a strike, a change of chief executive, a major loss or a government settlement"
+  ],
+  "leaves_it_alone": [
+    "Ordinary airline orders and options, however many are announced at an air show",
+    "Monthly delivery counts that fit what a block already says",
+    "Incidents on Boeing aircraft with no sign that design or manufacturing was to blame",
+    "Share price moves, analyst ratings and law firms advertising class actions",
+    "Extra detail or reaction on something a block already tells"
+  ],
+  "searches": ["Boeing news", "Boeing 737 production FAA", "Boeing 777X certification", "Boeing defense contract", "Boeing NTSB investigation"]
+}

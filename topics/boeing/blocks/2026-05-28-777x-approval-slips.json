@@ -1,0 +1,54 @@
+{
+  "happened_on": "2026-05-28",
+  "added_on": "2026-12-22",
+  "headline": "Boeing’s giant 777X is unlikely to be approved in 2026, says the head of the FAA",
+  "edit": {
+    "subject": "US approval of the 777X",
+    "was": "October 2026",
+    "now": "Unlikely before 2027",
+    "sources": [
+      "777x"
+    ]
+  },
+  "body": [
+    {
+      "text": "Bryan Bedford, who runs the Federal Aviation Administration, said the 777X would come after the last two versions of the 737 MAX. The jet was originally due to enter service in 2020.",
+      "sources": [
+        "aeronautics",
+        "777x"
+      ]
+    },
+    {
+      "text": "About 30 have already been built, and they will probably need major rework before they can be delivered.",
+      "sources": [
+        "777x"
+      ]
+    },
+    {
+      "text": "Boeing kept its own target. In October it said the first delivery was still on track for 2027.",
+      "sources": [
+        "results"
+      ]
+    }
+  ],
+  "sources": {
+    "aeronautics": {
+      "publisher": "Aeronautics Magazine",
+      "title": "Boeing 777X Certification Delayed: FAA Puts 737 MAX Ahead",
+      "url": "https://aeronauticsmagazine.com/news/boeing-777x-certification-delayed-again-as-faa-clears-path-for-737-max-7-and-max-10-first",
+      "date": "2026-06-03"
+    },
+    "777x": {
+      "publisher": "Simple Flying",
+      "title": "Delayed Again: Boeing 777X Certification Setback Puts 2027 Deliveries At Risk",
+      "url": "https://simpleflying.com/boeing-777x-certification-delay-2027-delivery-risk/",
+      "date": "2026-06-02"
+    },
+    "results": {
+      "publisher": "Boeing results",
+      "title": "Boeing Reports Third Quarter Results",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000012927/000162828026067411/a202609sep308kprex991.htm",
+      "date": "2026-10-27"
+    }
+  }
+}

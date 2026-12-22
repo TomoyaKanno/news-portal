@@ -2,7 +2,7 @@
 
 [Open the site](https://tomoyakanno.github.io/news-portal/)
 
-A news page for people who follow a few things closely and don't want a daily report about them. Each topic is one running list of major developments, collapsed to their headlines. A new one appears only when something meaningful happens.
+A news page for people who follow a few things closely and don't want a daily report about them. Each topic is one running list of major developments, collapsed to their headlines. The three newest are on show and older ones sit behind "Show more". A new one appears only when something meaningful happens.
 
 *Stet* is a proofreader's mark. It means "let it stand".
 

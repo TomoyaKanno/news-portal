@@ -1,0 +1,27 @@
+{
+  "happened_on": "2026-11-24",
+  "added_on": "2026-12-22",
+  "headline": "A Chinese airline orders 50 Boeing jets, the first big order in nearly a decade",
+  "body": [
+    {
+      "text": "Xiamen Airlines agreed to buy 50 of the 737 MAX 8 at a list price of about $7.4 billion, though airlines usually pay far less than that. The jets would arrive from 2031 to 2034. When it was announced, the deal still needed approval from shareholders and the Chinese government.",
+      "sources": [
+        "bnn"
+      ]
+    },
+    {
+      "text": "Boeing had been largely shut out of new Chinese orders since 2017. In May, China committed to 200 jets during a summit between Presidents Trump and Xi, and analysts at Jefferies said this looked like the first firm order from that promise.",
+      "sources": [
+        "bnn"
+      ]
+    }
+  ],
+  "sources": {
+    "bnn": {
+      "publisher": "Reuters, via BNN Bloomberg",
+      "title": "China Southern orders 50 jets in Boeing’s biggest China deal in nearly a decade",
+      "url": "https://www.bnnbloomberg.ca/business/international/2026/11/25/china-southern-orders-50-jets-in-boeings-biggest-china-deal-in-nearly-a-decade/",
+      "date": "2026-11-25"
+    }
+  }
+}

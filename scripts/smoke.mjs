@@ -54,6 +54,15 @@ for (const {name, scheme, ...device} of [
     await shot(file.replace(/\W+/g, "") || "home");
     if (file !== "") continue;
     if (await page.locator(".block[open]").count() > 0) problems.push(`${where}: a block is open before anyone opened it`);
+    for (const topic of await page.locator(".topic").all()) {
+      const total = await topic.locator(".block").count();
+      const visible = await topic.locator(".block:visible").count();
+      if (visible !== Math.min(total, 3)) problems.push(`${where}: ${await topic.getAttribute("id")} shows ${visible} of ${total} blocks before "Show more"`);
+      if (total <= 3) continue;
+      await topic.locator(".more > summary").click();
+      if (await topic.locator(".block:visible").count() !== total) problems.push(`${where}: "Show more" does not show every block of ${await topic.getAttribute("id")}`);
+    }
+    await shot("home-more");
     await page.evaluate(() => document.querySelectorAll(".block").forEach((block) => { block.open = true; }));
     if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen with every block open`);
     await shot("home-open");
@@ -80,6 +89,12 @@ if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: a b
 await late.goto("about:blank");
 await late.goto(`${origin}#${newest}`);
 if (await late.locator(".block[open]").count() !== 1) problems.push("home: a link to a block does not open it");
+const oldest = await late.locator(".more .block").last().getAttribute("id").catch(() => null);
+if (oldest) {
+  await late.goto("about:blank");
+  await late.goto(`${origin}#${oldest}`);
+  if (await late.locator(`[id="${oldest}"][open]:visible`).count() !== 1) problems.push('home: a link to an older block does not open it behind "Show more"');
+}
 
 await browser.close();
 server.close();

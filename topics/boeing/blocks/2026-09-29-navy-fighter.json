@@ -1,0 +1,34 @@
+{
+  "happened_on": "2026-09-29",
+  "added_on": "2026-12-22",
+  "headline": "Boeing wins the US Navy’s next fighter jet, worth more than $20 billion",
+  "body": [
+    {
+      "text": "The contract is to develop the F/A-XX, which will fly from aircraft carriers and replace the F/A-18 Super Hornet. Boeing beat Northrop Grumman.",
+      "sources": [
+        "stripes",
+        "fighter"
+      ]
+    },
+    {
+      "text": "Boeing was already developing the Air Force’s next fighter, the F-47. Winning both leaves it as the only company building America’s next generation of fighters.",
+      "sources": [
+        "stripes"
+      ]
+    }
+  ],
+  "sources": {
+    "stripes": {
+      "publisher": "Stars and Stripes",
+      "title": "Navy awards $20 billion contract for sixth-generation fighter jet",
+      "url": "https://www.stripes.com/branches/navy/2026-09-30/navy-sixth-generation-fighter-jet-boeing-23014028.html",
+      "date": "2026-09-30"
+    },
+    "fighter": {
+      "publisher": "Boeing",
+      "title": "U.S. Navy Selects Boeing for F/A-XX Program",
+      "url": "https://investors.boeing.com/investors/news/press-release-details/2026/U-S--Navy-Selects-Boeing-for-FA-XX-Program/default.aspx",
+      "date": "2026-09-29"
+    }
+  }
+}

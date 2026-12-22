@@ -81,6 +81,19 @@ ${before ? `          <p class="thread">Before this: ${link(before)}</p>\n` : ""
       </details>`;
 }
 
+const SHOWN = 3; // the newest blocks in each topic; the rest wait behind "Show more"
+
+function renderBlocks(blocks) {
+  const render = (items) => items.map((block) => renderBlock(block, blocks)).join("\n");
+  const older = blocks.slice(SHOWN);
+  return `      <div class="blocks">
+${render(blocks.slice(0, SHOWN))}
+${older.length === 0 ? "" : `      <details class="more">
+        <summary><span class="closed">Show ${older.length} more</span><span class="opened">Show fewer</span><span class="fresh" hidden>New</span></summary>
+${render(older)}
+      </details>\n`}      </div>`;
+}
+
 export function homePage({topics, checkedAt}) {
   return layout({
     title: SITE, description: TAGLINE, root: "", page: "home", checkedAt,
@@ -88,7 +101,7 @@ export function homePage({topics, checkedAt}) {
 ${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
       <h2>${esc(brief.name)}</h2>
       <p class="about">${esc(brief.about)}</p>
-${blocks.map((block) => renderBlock(block, blocks)).join("\n")}
+${renderBlocks(blocks)}
     </section>`).join("\n")}`,
   });
 }

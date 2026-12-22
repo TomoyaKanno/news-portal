@@ -34,17 +34,24 @@ nav a { text-decoration: none; color: var(--soft); padding-block: .5rem; }
 nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline 2px currentColor; text-underline-offset: .35em; }
 
 .topic { padding-block: 1.75rem 1rem; }
+.topic + .topic { padding-top: 3rem; }
+.blocks { border-bottom: 1px solid var(--rule); }
 .topic > h2 { font-size: clamp(2.75rem, 2.1rem + 3.2vw, 4.25rem); font-weight: 780; font-stretch: 88%; letter-spacing: -.025em; line-height: 1; }
 .about { margin-block: .7rem 1.6rem; max-width: 36rem; color: var(--soft); }
 
 .block { border-top: 1px solid var(--rule); scroll-margin-top: .5rem; }
-.block:last-child { border-bottom: 1px solid var(--rule); }
 .block > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; column-gap: 1rem; row-gap: .3rem; padding-block: 1.05rem 1.15rem; }
 .block > summary::-webkit-details-marker { display: none; }
 .block > summary::after { content: ""; grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; width: .6rem; height: .6rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
 .block[open] > summary::after { transform: translateY(.15rem) rotate(225deg); }
 .block h3 { font-size: 1.3125rem; font-weight: 660; font-stretch: 92%; letter-spacing: -.008em; line-height: 1.22; }
 .block > summary:hover h3 { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; }
+.more { border-top: 1px solid var(--rule); }
+.more > summary { list-style: none; padding-block: .95rem; font: 600 1rem/1.5 var(--head); }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary span:not(.fresh) { text-decoration: underline 1px var(--soft); text-underline-offset: .22em; }
+.more > summary:hover span:not(.fresh) { text-decoration: underline 2px currentColor; }
+.more[open] > summary .closed, .more:not([open]) > summary .opened { display: none; }
 .when { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
 .fresh { color: var(--new); font-weight: 700; margin-left: .7rem; }
 .inside { padding-bottom: 1.6rem; max-width: 38rem; }

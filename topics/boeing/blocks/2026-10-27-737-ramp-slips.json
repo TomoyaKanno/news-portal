@@ -1,0 +1,61 @@
+{
+  "happened_on": "2026-10-27",
+  "added_on": "2026-12-22",
+  "headline": "Boeing’s plan to build more 737s slips into 2027",
+  "edit": {
+    "subject": "Building 47 of the 737 a month",
+    "was": "During 2026",
+    "now": "Not steadily until 2027",
+    "sources": [
+      "q1",
+      "q3"
+    ]
+  },
+  "body": [
+    {
+      "text": "Boeing said it was taking longer than expected to build 47 of its best-selling jet a month reliably. It also expected to fall short of its target of delivering 500 of them in 2026.",
+      "sources": [
+        "call"
+      ]
+    },
+    {
+      "text": "Chief executive Kelly Ortberg mainly blamed wing production. Work on safety and quality had also slowed the factory in Wichita, Kansas, that makes the fuselages.",
+      "sources": [
+        "call"
+      ]
+    },
+    {
+      "text": "Boeing needs more 737s to recover financially. On the same day it set a goal of $10 billion in yearly free cash flow by 2029, up from about $2 billion in 2026.",
+      "sources": [
+        "call",
+        "layoffs"
+      ]
+    }
+  ],
+  "sources": {
+    "call": {
+      "publisher": "Boeing earnings call, via Benzinga",
+      "title": "Boeing Q3 2026 Earnings Call Transcript",
+      "url": "https://www.benzinga.com/news/26/10/62625658/boeing-q3-2026-earnings-call-transcript",
+      "date": "2026-10-27"
+    },
+    "layoffs": {
+      "publisher": "Reuters, via Global Banking & Finance",
+      "title": "Boeing prepares to issue layoff notices amid 737 production problems",
+      "url": "https://www.globalbankingandfinance.com/boeing-prepares-issue-layoff-notices-amid-737-production/",
+      "date": "2026-12-09"
+    },
+    "q1": {
+      "publisher": "Boeing filing, April",
+      "title": "Boeing Form 10-Q for the first quarter of 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000012927/000162828026026458/ba-20260331.htm",
+      "date": "2026-04-22"
+    },
+    "q3": {
+      "publisher": "Boeing filing, October",
+      "title": "Boeing Form 10-Q for the third quarter of 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/0000012927/000162828026067508/ba-20260930.htm",
+      "date": "2026-10-27"
+    }
+  }
+}
