@@ -7,6 +7,10 @@
       "author": "Zhongyang Zhang",
       "lab": "Qi Chen",
       "org": "Beijing Institute of Technology",
+      "fields": [
+        "physics",
+        "computing"
+      ],
       "summary": "Machine learning helped pick an additive that brings a flexible two-layer solar cell to a certified efficiency of 27 percent."
     }
   ]

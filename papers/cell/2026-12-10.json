@@ -7,6 +7,9 @@
       "author": "Anastasia P. Grigorenko",
       "lab": "Evgeny I. Rogaev",
       "org": "Sirius University of Science and Technology",
+      "fields": [
+        "genes"
+      ],
       "summary": "A jellyfish that can return to an earlier life stage does so by reprogramming its genes so body cells change type, and blocking one growth pathway triggers it."
     },
     {
@@ -15,6 +18,9 @@
       "author": "Zhihao Xu",
       "lab": "Boyi Gan",
       "org": "MD Anderson Cancer Center",
+      "fields": [
+        "health"
+      ],
       "summary": "In lab experiments, L-DOPA and dopamine, both approved drugs, raised a reactive form of copper in cancer cells and made radiation-resistant tumors respond better to radiotherapy."
     },
     {
@@ -23,6 +29,10 @@
       "author": "Maha Shady",
       "lab": "Eliezer M. Van Allen",
       "org": "Harvard Medical School",
+      "fields": [
+        "computing",
+        "health"
+      ],
       "summary": "An AI model finds cancer patients with genetically similar tumors and compares how they fared on treatment, which could guide care when no clear target exists."
     }
   ]

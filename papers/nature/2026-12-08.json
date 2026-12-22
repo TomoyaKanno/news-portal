@@ -7,6 +7,10 @@
       "author": "Ayush Noori",
       "lab": "Marinka Zitnik",
       "org": "Harvard Medical School",
+      "fields": [
+        "computing",
+        "health"
+      ],
       "summary": "A proposed standard record for every use of medical AI, tried in the United States, Switzerland and Vietnam, showed one model getting worse during severe weather."
     },
     {
@@ -15,6 +19,9 @@
       "author": "Yu-Kun Lin",
       "lab": "Jin-Quan Yu",
       "org": "Scripps Research",
+      "fields": [
+        "physics"
+      ],
       "summary": "A one-step reaction makes azetidines, small rings that can improve medicines but were hard to produce, and helped make a non-opioid painkiller in two steps."
     }
   ]

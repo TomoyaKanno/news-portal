@@ -32,6 +32,10 @@ The blocks live on `main` next to the code, because every one is meant to be kep
 
 If no fresh forecast could be read, there is no note that day. "The weather note" in [EDITOR.md](EDITOR.md) says how it is written. Change that if it speaks too often, too rarely, or picks the wrong color.
 
+## Science
+
+`/science/` lists every research paper in the main *Nature*, *Science* and *Cell*. The buttons at the top narrow it to chosen fields, and the choice is remembered on each device. The fields are set in `src/papers.mjs`, and [EDITOR.md](EDITOR.md) says what belongs in each.
+
 ## Common changes
 
 **Follow something new.** Add a folder in `topics/` with a `brief.json`, at least one block, and an entry in the log.

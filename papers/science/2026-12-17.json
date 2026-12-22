@@ -6,6 +6,9 @@
       "title": "A stalled 100,000-year-old human expansion wave out of Africa",
       "author": "Jeffrey I. Rose",
       "org": "Universidade do Algarve",
+      "fields": [
+        "genes"
+      ],
       "summary": "Stone tools in Oman point to early humans who left Africa more than 80,000 years ago and disappeared when the climate dried out."
     },
     {
@@ -14,6 +17,9 @@
       "author": "Jilong Ma",
       "lab": "Mikkel Heide Schierup",
       "org": "Aarhus University",
+      "fields": [
+        "genes"
+      ],
       "summary": "Spiders that evolved to live in groups have about half the mutation rate of their relatives, the opposite of what a leading theory predicts."
     },
     {
@@ -22,6 +28,10 @@
       "author": "Jiancheng An",
       "lab": "Kazuki Kato",
       "org": "Institute of Science Tokyo",
+      "fields": [
+        "cells",
+        "genes"
+      ],
       "summary": "When this bacterial defense spots a virus’s RNA, it cuts a protein that punches holes in the cell, killing it before the virus can spread."
     },
     {
@@ -30,6 +40,10 @@
       "author": "Jianheng Fox Liu",
       "lab": "Samie R. Jaffrey",
       "org": "Weill Cornell Medicine",
+      "fields": [
+        "genes",
+        "cells"
+      ],
       "summary": "Cells add extra letters to the front of their genetic messages when one building block is plentiful, and this turns up gene activity."
     },
     {
@@ -38,6 +52,10 @@
       "author": "Alessandro Foti",
       "lab": "Arturo Zychlinsky",
       "org": "Max Planck Institute for Infection Biology",
+      "fields": [
+        "cells",
+        "health"
+      ],
       "summary": "Bleach-like chemicals made by immune cells turn a germ-killing peptide into a signal that steers the immune response."
     },
     {
@@ -46,6 +64,10 @@
       "author": "Kunihiko Araki",
       "lab": "Heinz Beck",
       "org": "University of Bonn",
+      "fields": [
+        "brain",
+        "health"
+      ],
       "summary": "A natural chemical that builds up in some people with epilepsy keeps common drugs from working, and correcting it restored their effect in lab models."
     },
     {
@@ -54,6 +76,9 @@
       "author": "Yi Xiao",
       "lab": "Samuel K. McBrayer",
       "org": "UT Southwestern Medical Center",
+      "fields": [
+        "health"
+      ],
       "summary": "A mutation common in some brain tumors pushes young brain cells toward cancer by silencing one gene, and restoring that gene held tumors back in mice."
     },
     {
@@ -62,6 +87,9 @@
       "author": "Teng Han",
       "lab": "Charles L. Sawyers",
       "org": "Memorial Sloan Kettering Cancer Center",
+      "fields": [
+        "health"
+      ],
       "summary": "When prostate cancer cells lose contact signals from their surroundings, they can turn into a type that resists hormone therapy."
     },
     {
@@ -70,6 +98,10 @@
       "author": "Xinheng Yan",
       "lab": "Huisheng Peng",
       "org": "Fudan University",
+      "fields": [
+        "physics",
+        "health"
+      ],
       "summary": "Noodles with batteries inside can be swallowed, attach to implants in the gut and power them, which could avoid surgery to replace batteries."
     },
     {
@@ -77,6 +109,9 @@
       "title": "Lander observations of a rock with centimeter-sized olivine clasts sourced from the lunar mantle",
       "author": "Makiko Ohtake",
       "org": "Okayama University",
+      "fields": [
+        "earth"
+      ],
       "summary": "Japan’s Moon lander studied a rock whose crystals appear to come from the mantle, a rare direct look at the Moon’s interior."
     },
     {
@@ -85,6 +120,9 @@
       "author": "Adam G. G. Smith",
       "lab": "Jingtao Lai",
       "org": "University of Glasgow",
+      "fields": [
+        "earth"
+      ],
       "summary": "Worldwide data suggest that climate, and hardly at all the movement of Earth’s crust, sets the shape of rivers that cut through rock."
     },
     {
@@ -93,6 +131,9 @@
       "author": "Ling Li",
       "lab": "Lei Cheng",
       "org": "Biogas Institute of the Ministry of Agriculture and Rural Affairs, China",
+      "fields": [
+        "earth"
+      ],
       "summary": "A microbe that turns underground oil into methane leaves an unusual carbon signature, which may explain gas deposits that had puzzled geologists."
     },
     {
@@ -101,6 +142,9 @@
       "author": "Yang Hong",
       "lab": "Takuzo Aida",
       "org": "The University of Tokyo",
+      "fields": [
+        "physics"
+      ],
       "summary": "Carbon dioxide, even straight from the air, forms a plastic within seconds when mixed with simple compounds, which can then be recovered and reused."
     },
     {
@@ -109,6 +153,9 @@
       "author": "Moiz Khalil",
       "lab": "Emmanuel Defay",
       "org": "Luxembourg Institute of Science and Technology",
+      "fields": [
+        "physics"
+      ],
       "summary": "A lead-free device turns swings in waste heat into electricity, with nearly twice the power per kilogram of the best lead-based one."
     },
     {
@@ -117,6 +164,9 @@
       "author": "Yuanhao Li",
       "lab": "Zhongmin Liu",
       "org": "Dalian Institute of Chemical Physics",
+      "fields": [
+        "physics"
+      ],
       "summary": "A new electron-imaging method shows how porous minerals flex as they soak up gas, which could guide better materials for capturing it."
     },
     {
@@ -125,6 +175,9 @@
       "author": "Fan Xu",
       "lab": "Tingxin Li",
       "org": "Shanghai Jiao Tong University",
+      "fields": [
+        "physics"
+      ],
       "summary": "Two slightly twisted sheets of an ultrathin material show signs of superconductivity right beside exotic states where electrons act as if split into fractions."
     },
     {
@@ -133,6 +186,9 @@
       "author": "Tianheng Wei",
       "lab": "Jian Wang",
       "org": "Peking University",
+      "fields": [
+        "physics"
+      ],
       "summary": "Atom-scale imaging of iron-based superconductors supports one explanation of how their electrons pair up, a long-debated question."
     },
     {
@@ -141,6 +197,9 @@
       "author": "A. Hunter",
       "lab": "F. Baumberger",
       "org": "University of Geneva",
+      "fields": [
+        "physics"
+      ],
       "summary": "When a metal is squeezed to a tipping point, its electrons scatter in an unusual way but still behave like well-defined particles."
     },
     {
@@ -149,6 +208,9 @@
       "author": "Luojia Zhang",
       "lab": "Valla Fatemi",
       "org": "Cornell University",
+      "fields": [
+        "physics"
+      ],
       "summary": "A new setup traps very low-frequency light with electrons in graphene near absolute zero, opening a way to study materials altered by trapped light."
     },
     {
@@ -157,6 +219,9 @@
       "author": "Habitamu Y. Walelign",
       "lab": "John M. Nichol",
       "org": "University of Rochester",
+      "fields": [
+        "physics"
+      ],
       "summary": "Physicists made the nuclei of silicon atoms line up in step using only the chip’s own electrons, a possible tool for quantum computers."
     }
   ]

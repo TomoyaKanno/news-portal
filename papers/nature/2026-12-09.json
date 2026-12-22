@@ -6,6 +6,9 @@
       "title": "The oldest known elephant butchery event",
       "author": "David R. Braun",
       "org": "Max Planck Institute for Evolutionary Anthropology",
+      "fields": [
+        "genes"
+      ],
       "summary": "At a site in Ethiopia, early human relatives made stone tools beside an elephant carcass and butchered it 2.6 million years ago, the oldest known case."
     },
     {
@@ -13,6 +16,9 @@
       "title": "Lineages leading to European dog breeds diverged by the high Middle Ages",
       "author": "Laura Botigué",
       "org": "Centre for Research in Agricultural Genomics",
+      "fields": [
+        "genes"
+      ],
       "summary": "DNA from 51 ancient European dogs shows that the lines behind breeds such as dachshunds and greyhound types had split by about 1,000 years ago, long before modern breeding."
     },
     {
@@ -20,6 +26,9 @@
       "title": "The contribution of animal pollinators to world crops",
       "author": "Diana Obregon",
       "org": "Cornell University",
+      "fields": [
+        "earth"
+      ],
       "summary": "An analysis of 893 studies finds that nearly 90 percent of crops grow more or better with animal pollinators, which account for about 13 percent of world crop production."
     },
     {
@@ -28,6 +37,9 @@
       "author": "Ahyoung Lim",
       "lab": "Oliver J. Brady",
       "org": "London School of Hygiene & Tropical Medicine",
+      "fields": [
+        "health"
+      ],
       "summary": "Reported dengue cases rose about 34-fold between 1990 and 2024, much faster than an earlier estimate, and epidemics increasingly peak at the same time around the world."
     },
     {
@@ -36,6 +48,9 @@
       "author": "Li Zhao",
       "lab": "Hong Shang",
       "org": "First Hospital of China Medical University",
+      "fields": [
+        "health"
+      ],
       "summary": "A protein in resting immune cells holds back hidden HIV; blocking it made the virus show itself, so engineered immune cells could better clear infected cells."
     },
     {
@@ -44,6 +59,9 @@
       "author": "Jingcheng Zhu",
       "lab": "Michael J. Mitchell",
       "org": "University of Pennsylvania",
+      "fields": [
+        "health"
+      ],
       "summary": "Tiny particles shed by young donors’ immune cells made mRNA vaccines work better in old mice, and had a similar effect on older adults’ cells in the lab."
     },
     {
@@ -52,6 +70,10 @@
       "author": "Seoyeon Lee",
       "lab": "Bing Ren",
       "org": "University of California San Diego",
+      "fields": [
+        "brain",
+        "health"
+      ],
       "summary": "As mice age, an immune alarm makes the brain’s cleanup cells worse at clearing Alzheimer’s plaques; blocking it in old mice reduced plaques and improved memory."
     },
     {
@@ -60,6 +82,10 @@
       "author": "Maya K. Weigel",
       "lab": "J. Bradley Zuchero",
       "org": "Stanford University",
+      "fields": [
+        "brain",
+        "health"
+      ],
       "summary": "A growth signal can push the cells that insulate nerves into a harmful but reversible state; blocking it held this back in mice with a multiple sclerosis-like disease."
     },
     {
@@ -68,6 +94,10 @@
       "author": "William Menegas",
       "lab": "Guoping Feng",
       "org": "Massachusetts Institute of Technology",
+      "fields": [
+        "brain",
+        "health"
+      ],
       "summary": "In an early study, one dose of gene therapy improved behavior and brain connections in marmoset monkeys with a mutation that causes severe autism in people."
     },
     {
@@ -75,6 +105,9 @@
       "title": "Bridging the surgical gap in an FDA IDE transcontinental telesurgery trial",
       "author": "Vipul Patel",
       "org": "AdventHealth",
+      "fields": [
+        "health"
+      ],
       "summary": "A trial of robotic surgery performed between the United States and Angola completed every operation without a network interruption or a serious complication."
     },
     {
@@ -83,6 +116,9 @@
       "author": "Aiping Jiang",
       "lab": "Robert T. Manguso",
       "org": "Broad Institute of MIT and Harvard",
+      "fields": [
+        "health"
+      ],
       "summary": "Deleting two proteins that back each other up made several tumor types respond better to immunotherapy in mice, by leaving more immune-signal receivers on the tumor cells."
     },
     {
@@ -90,6 +126,9 @@
       "title": "Lipid kinase PI5P4Kγ suppresses dendritic cell-driven anti-tumour immunity",
       "author": "Karen O. Dixon",
       "org": "University of Basel",
+      "fields": [
+        "health"
+      ],
       "summary": "In mice, deleting one fat-modifying enzyme from certain immune cells led to smaller tumors, and a drug-like molecule that destroys the enzyme slowed tumor growth."
     },
     {
@@ -98,6 +137,10 @@
       "author": "Zhaolin Cheng",
       "lab": "Chenqi Xu",
       "org": "Shanghai Institute of Biochemistry and Cell Biology",
+      "fields": [
+        "health",
+        "cells"
+      ],
       "summary": "Killer T cells attack tumors and infected cells with fatty molecules as well as proteins, a newly described weapon that works even without the usual ones."
     },
     {
@@ -106,6 +149,10 @@
       "author": "Luochen Liu",
       "lab": "Hao Wu",
       "org": "Harvard Medical School",
+      "fields": [
+        "cells",
+        "health"
+      ],
       "summary": "The immune sensor Pyrin gathers into droplets before it sets off inflammation, and mutations behind an inherited fever disorder make those droplets form more easily."
     },
     {
@@ -114,6 +161,10 @@
       "author": "Natanael Spisak",
       "lab": "Molly Przeworski",
       "org": "Columbia University",
+      "fields": [
+        "genes",
+        "health"
+      ],
       "summary": "A mutation pattern seen across human tissues, long unexplained, appears to come from DNA-copying errors that many different kinds of damage set off, modeling suggests."
     },
     {
@@ -122,6 +173,9 @@
       "author": "Kirill Petriukov",
       "lab": "Helle D. Ulrich",
       "org": "Institute of Molecular Biology, Mainz",
+      "fields": [
+        "cells"
+      ],
       "summary": "When DNA copying runs into trouble, cells put branched protein tags on the clamp that holds the copying machinery, which removes it and clears the way for repair."
     },
     {
@@ -130,6 +184,9 @@
       "author": "Nimesh Chahare",
       "lab": "Marino Arroyo",
       "org": "Institute for Bioengineering of Catalonia",
+      "fields": [
+        "cells"
+      ],
       "summary": "When thin shells of living cells are deflated, the cells’ inner skeleton controls how they wrinkle and fold, which may help explain how tissues take shape."
     },
     {
@@ -137,6 +194,9 @@
       "title": "Diffusion-limited redox catalysis in covalently constrained protein interfaces",
       "author": "Wonseok Lee",
       "org": "Korea University",
+      "fields": [
+        "cells"
+      ],
       "summary": "An artificial copper enzyme clears superoxide, a toxic by-product of breathing oxygen, at about 80 percent of a natural enzyme’s rate, the fastest reported for an artificial one."
     },
     {
@@ -144,6 +204,9 @@
       "title": "AMOC weakening unlikely to cool large parts of Europe in a warming climate",
       "author": "Eduardo Alastrué de Asenjo",
       "org": "University of Hamburg",
+      "fields": [
+        "earth"
+      ],
       "summary": "Even if a major Atlantic current weakens, most of Europe is unlikely to be colder late this century than before industrialization, simulations suggest, though Ireland and Britain could be."
     },
     {
@@ -151,6 +214,9 @@
       "title": "Origin of Earth's volatiles from mercury isotopes in Ryugu and Bennu",
       "author": "Frédéric Moynier",
       "org": "Institut de Physique du Globe de Paris",
+      "fields": [
+        "earth"
+      ],
       "summary": "Mercury in asteroid samples and meteorites hints that about 10 percent of the material that formed Earth came from the outer Solar System, though the estimate is uncertain."
     },
     {
@@ -158,6 +224,9 @@
       "title": "Superbubble breakout shapes the Milky Way and the Radcliffe Wave",
       "author": "Tao Wang",
       "org": "Beijing Normal University",
+      "fields": [
+        "earth"
+      ],
       "summary": "A 3D dust map shows 30 giant bubbles, blown by massive stars, breaking through the Milky Way’s disk, and suggests the famous Radcliffe Wave is several of them seen together."
     },
     {
@@ -166,6 +235,9 @@
       "author": "Zhoucheng Xu",
       "lab": "Minggao Ouyang",
       "org": "Tsinghua University",
+      "fields": [
+        "physics"
+      ],
       "summary": "Two-layer solar panels kept about 90 percent of their output in field tests on vehicles, and simulations suggest they could add 20 kilometers a day to an SUV’s range."
     },
     {
@@ -174,6 +246,9 @@
       "author": "Yunjian Ling",
       "lab": "Fan Yang",
       "org": "ShanghaiTech University",
+      "fields": [
+        "physics"
+      ],
       "summary": "Adding just the right amount of water keeps a copper-zinc catalyst in its best form, so it turns carbon dioxide into methanol with no detectable carbon monoxide."
     },
     {
@@ -182,6 +257,9 @@
       "author": "Alper K. Soydan",
       "lab": "Heiko O. Jacobs",
       "org": "Ilmenau University of Technology",
+      "fields": [
+        "physics"
+      ],
       "summary": "LEDs 18 micrometers wide put themselves in place on solder dots in a liquid, more than 12,000 a minute with a 99.8 percent success rate, to make a display."
     },
     {
@@ -190,6 +268,9 @@
       "author": "Yonghun Lee",
       "lab": "Harold Y. Hwang",
       "org": "Stanford University",
+      "fields": [
+        "physics"
+      ],
       "summary": "Under extreme pressure, a thin nickel-based film starts to superconduct at about −199°C, close to the temperature of liquid nitrogen, with no sign yet of a limit."
     },
     {
@@ -198,6 +279,9 @@
       "author": "Ryo Misawa",
       "lab": "Max Hirschberger",
       "org": "The University of Tokyo",
+      "fields": [
+        "physics"
+      ],
       "summary": "X-ray and neutron measurements give a direct view of the hidden electron pattern that defines an altermagnet, a recently recognized third class of magnet."
     },
     {
@@ -206,6 +290,9 @@
       "author": "Angana Mondal",
       "lab": "Hans Jakob Wörner",
       "org": "ETH Zurich",
+      "fields": [
+        "physics"
+      ],
       "summary": "Physicists timed electrons in water, alcohol and salt solutions on a scale of billionths of a billionth of a second, a way to watch very fast changes in liquids."
     }
   ]

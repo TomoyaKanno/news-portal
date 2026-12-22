@@ -33,7 +33,7 @@ for (const file of process.argv.slice(2)) {
     const [first, last] = [record.authors[0], record.authors.at(-1)];
     const date = dayOf(record);
     const key = `${journalOf(doi)} ${date}`;
-    added.set(key, [...added.get(key) ?? [], {doi, title: record.title.replace(/\.$/, ""), author: nameOf(first), lab: nameOf(last), org: "", summary: ""}]);
+    added.set(key, [...added.get(key) ?? [], {doi, title: record.title.replace(/\.$/, ""), author: nameOf(first), lab: nameOf(last), org: "", fields: [], summary: ""}]);
     console.log(`${date} ${journalOf(doi)} ${doi}\n${record.title}\nFirst: ${nameOf(first)}, ${first?.affiliations?.[0] ?? "?"}\nLast: ${nameOf(last)}, ${last?.affiliations?.[0] ?? "?"}\n${abstract}\n`);
   }
 }

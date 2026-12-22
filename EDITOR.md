@@ -46,7 +46,15 @@ The Science page has a section for each of three journals, the main *Nature*, *S
 4. **Fill in each draft.**
    - `summary` is one sentence of at most 30 words, written from the abstract you just read, never from the title alone. Say what was found, in words a curious person outside the field would use. Say so when it was only seen in mice, in a model or under extreme conditions. No hype and no "groundbreaking".
    - `author` is the first author. `lab` is the last author, who usually runs the lab. Remove `lab` when the first author leads the work or the two are at different institutions. `org` is the first author's institution, by its everyday name.
-   - Put related papers next to each other.
+   - `fields` is what the reader filters by: the field the paper is mainly about, then a second only if someone following that field would be sorry to miss it. The page groups papers under the first.
+     - `health`: disease, treatment, immunity, aging, public health.
+     - `genes`: genomes, gene control, evolution, and the human and animal past.
+     - `cells`: how cells, proteins, plants and microbes work, and tools to study them.
+     - `brain`: the nervous system, thinking and behavior.
+     - `computing`: AI and computation, when the method itself is the news.
+     - `earth`: climate, oceans, ecology, geology and space.
+     - `physics`: physics, chemistry, materials, energy and devices.
+   - Within a field, put related papers next to each other.
 5. **Write a `headline` for each journal's day**, 90 characters at most: two or three findings a reader would want to open the day for. When a late paper joins a day, keep the headline unless it no longer fits.
 
 A paper is never removed once listed. If a summary was wrong, correct it in place and say so in the log.

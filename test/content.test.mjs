@@ -71,7 +71,7 @@ test("text from the web cannot become markup", () => {
   assert.equal(esc(`<img src=x onerror="a('b')">`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;");
 });
 
-const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", summary: "It found a thing.", ...changes});
+const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", fields: ["genes"], summary: "It found a thing.", ...changes});
 const day = (...papers) => ({journal: "Nature", date: "2027-01-06", headline: "A finding, and another", papers});
 
 test("only the main journals are listed", () => {
@@ -89,6 +89,12 @@ test("a draft paper cannot be published, and a finished one can", () => {
   assert.match(paperProblems(day(paper({summary: "", org: ""})), "2027-01-07").join(), /organization.*summary/);
   assert.match(paperProblems(day(paper({summary: `${"word ".repeat(31).trim()}.`})), "2027-01-07").join(), /at most 30 words/);
   assert.match(paperProblems(day(paper()), "2027-01-05").join(), /in the future/);
+});
+
+test("a paper has one or two known fields", () => {
+  const problems = (fields) => paperProblems(day(paper({fields})), "2027-01-07").join();
+  assert.equal(problems(["genes", "computing"]), "");
+  for (const fields of [undefined, [], ["biology"], ["genes", "genes"], ["genes", "cells", "brain"]]) assert.match(problems(fields), /one or two fields/);
 });
 
 test("a paper is listed once", () => {

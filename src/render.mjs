@@ -1,3 +1,5 @@
+import {FIELDS, issueOf} from "./papers.mjs";
+
 // Turns checked content into plain HTML pages. Every page works without scripts.
 const SITE = "Stet";
 const TAGLINE = "A few things worth following, updated only when something real happens.";
@@ -112,29 +114,45 @@ ${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}
 const scientific = (text) => esc(text).replace(/_([^_\s]+)_/g, "<sub>$1</sub>").replace(/\^([^^\s]+)\^/g, "<sup>$1</sup>");
 const DAYS = 30; // for each journal, two or three months; older days stay in the repository
 
-// One block for each day of publication. Its mark changes when a late paper
-// joins, so the day counts as new again.
-function renderDay({journal, date, headline, papers}) {
-  const id = `${journal.toLowerCase()}-${date}`;
-  return `      <details class="block" id="${id}" data-mark="${id}-${papers.length}">
-        <summary>
-          <span class="when">${time(date)}<span class="fresh" hidden>New</span></span>
-          <h3>${esc(headline)} <span class="tally">${papers.length} paper${papers.length === 1 ? "" : "s"}</span></h3>
-        </summary>
-        <div class="inside">
-          <ul class="papers">
-${papers.map(({doi, title, author, lab, org, summary}) => `            <li>
+const paperItem = ({doi, title, author, lab, org, fields, summary}) => `            <li data-fields="${fields.join(" ")}">
               <p class="title"><a href="https://doi.org/${esc(doi)}">${scientific(title)}</a></p>
               <p>${esc(summary)}</p>
               <p class="who">${esc([author, lab && `${lab} lab`, org].filter(Boolean).join(", "))}</p>
-            </li>`).join("\n")}
+            </li>`;
+
+// One block for each day of publication, its papers grouped by field. Its mark
+// changes when a late paper joins, so the day counts as new again.
+function renderDay({journal, date, headline, papers}) {
+  const id = `${journal.toLowerCase()}-${date}`;
+  const groups = Object.entries(FIELDS).map(([field, label]) => ({label, list: papers.filter(({fields}) => fields[0] === field)})).filter(({list}) => list.length > 0);
+  return `      <details class="block" id="${id}" data-mark="${id}-${papers.length}">
+        <summary>
+          <span class="when">${time(date)}<span class="fresh" hidden>New</span></span>
+          <h3><span class="teaser">${esc(headline)}</span> <span class="tally">${papers.length} paper${papers.length === 1 ? "" : "s"}</span></h3>
+        </summary>
+        <div class="inside">
+${groups.map(({label, list}) => `          <div class="group">
+          <h4>${label}</h4>
+          <ul class="papers">
+${list.map(paperItem).join("\n")}
           </ul>
+          </div>`).join("\n")}
         </div>
       </details>`;
 }
 
+// Shown by the script, since the buttons do nothing without it.
+function fieldPicker(papers) {
+  const count = (field) => papers.filter(({fields}) => fields.includes(field)).length;
+  return `    <div class="fields" role="group" aria-label="Show only these fields" hidden>
+      <button type="button" data-field="" aria-pressed="true">All</button>
+${Object.entries(FIELDS).map(([field, label]) => `      <button type="button" data-field="${field}" aria-pressed="false">${label} <span>${count(field)}</span></button>`).join("\n")}
+    </div>`;
+}
+
 export function sciencePage({science}) {
   const about = "New research papers in Nature, Science and Cell, by the day they came out, each summed up in one sentence.";
+  const journals = science.journals.map(({journal, days}) => ({journal, days: days.slice(0, DAYS)})).filter(({days}) => days.length > 0);
   return layout({
     title: `Science | ${SITE}`, description: about, root: "../", page: "science",
     footer: `${checkedLine(science.checkedAt)}
@@ -142,9 +160,12 @@ export function sciencePage({science}) {
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>
     <p class="lead">${about}</p>
-${science.journals.filter(({days}) => days.length > 0).map(({journal, days}) => `    <section class="topic" id="${journal.toLowerCase()}">
+${fieldPicker(journals.flatMap(({days}) => days.flatMap(({papers}) => papers)))}
+${journals.map(({journal, days}) => `    <section class="topic" id="${journal.toLowerCase()}">
       <h2>${journal}</h2>
-${renderBlocks(days.slice(0, DAYS).map(renderDay))}
+      <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
+${renderBlocks(days.map(renderDay))}
+      <p class="none" hidden>No recent papers in these fields.</p>
     </section>`).join("\n")}`,
   });
 }

@@ -7,6 +7,9 @@
       "author": "Olga Rosspopoff",
       "lab": "Didier Trono",
       "org": "EPFL",
+      "fields": [
+        "genes"
+      ],
       "summary": "A piece of a jumping gene became part of some human gene-controlling proteins, where it affects which DNA they bind and how they steer stem cells’ fates."
     },
     {
@@ -15,6 +18,10 @@
       "author": "Nicholas J. Wright",
       "lab": "Bryan L. Roth",
       "org": "University of North Carolina at Chapel Hill",
+      "fields": [
+        "cells",
+        "brain"
+      ],
       "summary": "Receptors that dampen the brain signal glutamate look different when taken straight from mouse brains than when made in the lab, detailed images show."
     }
   ]

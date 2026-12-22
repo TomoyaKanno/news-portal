@@ -7,6 +7,9 @@
       "author": "Michael Weber",
       "lab": "Jan Huisken",
       "org": "Morgridge Institute for Research",
+      "fields": [
+        "cells"
+      ],
       "summary": "Flamingo, a portable microscope built from swappable parts, lets biologists take high-quality images of living samples in their own labs or in the field."
     },
     {
@@ -15,6 +18,9 @@
       "author": "Xiaohua Luo",
       "lab": "Ming Joo Koh",
       "org": "National University of Singapore",
+      "fields": [
+        "physics"
+      ],
       "summary": "A light-driven reaction splits common compounds called alkenes and uses one of their carbons to form new bonds, giving simpler routes to complex bioactive molecules."
     }
   ]

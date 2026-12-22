@@ -7,6 +7,9 @@
       "author": "Jonathan Cotton",
       "lab": "Bernd J. Pichler",
       "org": "University of Tübingen",
+      "fields": [
+        "health"
+      ],
       "summary": "A new PET scan tracer lights up aged cells that have stopped dividing inside tumors, and early trial results match what tissue samples show."
     },
     {
@@ -15,6 +18,9 @@
       "author": "Nikki Tjahjono",
       "lab": "Lin Tian",
       "org": "Max Planck Florida Institute for Neuroscience",
+      "fields": [
+        "brain"
+      ],
       "summary": "New red-glowing sensors track the brain signal glutamate alongside dopamine in living animals, and show that learning ties the two together to drive motivation."
     }
   ]

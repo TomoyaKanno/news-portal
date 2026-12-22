@@ -6,6 +6,9 @@
       "title": "Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon",
       "author": "Laura Pereira Furquim",
       "org": "University of São Paulo",
+      "fields": [
+        "genes"
+      ],
       "summary": "Buried breads show that Indigenous people in the Amazon were making and storing bread underground at least 750 years ago, and kept doing so through colonial times."
     },
     {
@@ -14,6 +17,9 @@
       "author": "Ming Li",
       "lab": "Axel Meyer",
       "org": "University of Konstanz",
+      "fields": [
+        "genes"
+      ],
       "summary": "Some gold-type Midas cichlid fish keep their drab young coloring and choose mates to match it, which mixes the color types and keeps them from becoming separate species."
     },
     {
@@ -21,6 +27,9 @@
       "title": "Early-life conditions shape lifetime reproductive outcomes in a wild mammal",
       "author": "Lauren Petrullo",
       "org": "University of North Carolina at Chapel Hill",
+      "fields": [
+        "genes"
+      ],
       "summary": "Wild red squirrels that had a hard start in life changed when they put effort into breeding, and ended up with about the same lifetime success as others."
     },
     {
@@ -29,6 +38,9 @@
       "author": "Tao Hong",
       "lab": "William R. Stauffer",
       "org": "University of Pittsburgh",
+      "fields": [
+        "brain"
+      ],
       "summary": "Monkeys solving a puzzle with many possible combinations kept track of the best result still within reach, and single neurons at the front of the brain reflected that calculation."
     },
     {
@@ -37,6 +49,9 @@
       "author": "Tianyuan Teng",
       "lab": "Peter Dayan",
       "org": "Max Planck Institute for Biological Cybernetics",
+      "fields": [
+        "brain"
+      ],
       "summary": "In navigation tasks, people broke the problem into smaller parts more often when the map was larger, the route longer or the goal uncertain."
     },
     {
@@ -45,6 +60,10 @@
       "author": "James T. Okoh",
       "lab": "Mauro Costa-Mattioli",
       "org": "Altos Labs",
+      "fields": [
+        "brain",
+        "health"
+      ],
       "summary": "In mice with a genetic form of epilepsy, seizures and memory problems arose by separate routes, and one gene-targeting drug reversed both and lengthened the animals’ lives."
     },
     {
@@ -53,6 +72,10 @@
       "author": "Xupeng Yang",
       "lab": "Qiang Gao",
       "org": "Fudan University",
+      "fields": [
+        "health",
+        "brain"
+      ],
       "summary": "In mice, tumors with a mutation in the BAP1 gene connect through nerves to the brainstem, which strains the heart; breaking that loop slowed tumor growth."
     },
     {
@@ -61,6 +84,9 @@
       "author": "Claudie Bosc",
       "lab": "Navdeep S. Chandel",
       "org": "Northwestern University",
+      "fields": [
+        "health"
+      ],
       "summary": "In animal experiments, removing one energy-making enzyme left healthy lungs unharmed but held back a common type of lung cancer, which depends on it more than normal tissue."
     },
     {
@@ -69,6 +95,9 @@
       "author": "Weiping Li",
       "lab": "Michael M. Shen",
       "org": "Columbia University",
+      "fields": [
+        "health"
+      ],
       "summary": "Without male hormones, healthy and cancerous prostate cells die by an iron-dependent process, work in mice and human tissue cultures shows, which may suggest new treatments."
     },
     {
@@ -77,6 +106,9 @@
       "author": "Diana Reis-Barata",
       "lab": "Elena Baena-González",
       "org": "NOVA University Lisbon",
+      "fields": [
+        "cells"
+      ],
       "summary": "Researchers found the proteins that sense when a plant has plenty of sugar and release a brake on growth; without them, plants grew poorly, especially their roots."
     },
     {
@@ -85,6 +117,9 @@
       "author": "Yongqi Yu",
       "lab": "Kun-Hsiang Liu",
       "org": "Northwest A&F University",
+      "fields": [
+        "cells"
+      ],
       "summary": "When nitrate reaches a plant’s shoots, a sensor protein sets off a calcium signal that speeds up growth there, which helps explain how this nutrient feeds crops."
     },
     {
@@ -92,6 +127,9 @@
       "title": "Structural basis of CO_2_/HCO_3_^-^ perception by plant protein kinase heterodimer",
       "author": "Toshiaki Hosaka",
       "org": "RIKEN",
+      "fields": [
+        "cells"
+      ],
       "summary": "A detailed structure shows how two plant proteins appear to sense carbon dioxide together, which leads leaves to close their pores when levels rise."
     },
     {
@@ -100,6 +138,9 @@
       "author": "Lena Appel",
       "lab": "Matthias Boll",
       "org": "University of Freiburg",
+      "fields": [
+        "cells"
+      ],
       "summary": "A giant enzyme complex lets a bacterium open up very stable carbon rings by linking two electron-sorting units, part of how microbes break down such pollutants."
     },
     {
@@ -108,6 +149,9 @@
       "author": "Ru Qiao",
       "lab": "Qi Zhang",
       "org": "East China University of Science and Technology",
+      "fields": [
+        "physics"
+      ],
       "summary": "A specially designed plastic falls apart into its building blocks when exposed to carbon dioxide, with no added solvent or catalyst, so it can be made again."
     },
     {
@@ -116,6 +160,9 @@
       "author": "Mostafa Othman",
       "lab": "Christian M. Wolff",
       "org": "EPFL",
+      "fields": [
+        "physics"
+      ],
       "summary": "An additive that guides crystal growth made perovskite solar cells last longer: test cells kept 97 percent of their average peak output through 2,400 hours at 85°C."
     },
     {
@@ -124,6 +171,9 @@
       "author": "Jinhui Fan",
       "lab": "Hui Li",
       "org": "Harbin Institute of Technology",
+      "fields": [
+        "physics"
+      ],
       "summary": "Pressing on crystals during processing gave a see-through material that converts extremely well between pressure and electricity, used in a wearable blood pressure and oxygen sensor."
     },
     {
@@ -131,6 +181,9 @@
       "title": "Geometric-phase resonators",
       "author": "Daria Smirnova",
       "org": "Australian National University",
+      "fields": [
+        "physics"
+      ],
       "summary": "Physicists built a device that resonates with light at a frequency that does not depend on its size or shape, which could make optical components more reliable."
     }
   ]

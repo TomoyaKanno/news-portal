@@ -7,6 +7,9 @@
       "author": "Bin Jiang",
       "lab": "Jianbin Yan",
       "org": "Chinese Academy of Agricultural Sciences",
+      "fields": [
+        "cells"
+      ],
       "summary": "Researchers mapped how yew trees make the cancer drug paclitaxel, then rebuilt the steps in tobacco plants, which made about as much as yew needles."
     },
     {
@@ -15,6 +18,9 @@
       "author": "Srishti Dar",
       "lab": "Alba Diz-Muñoz",
       "org": "European Molecular Biology Laboratory",
+      "fields": [
+        "cells"
+      ],
       "summary": "When proteins that tie a cell’s outer skin to its skeleton get trapped, small disturbances can grow until the cell picks a direction to spread."
     }
   ]

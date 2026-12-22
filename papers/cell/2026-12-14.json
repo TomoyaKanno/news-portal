@@ -6,6 +6,10 @@
       "title": "A common missense variant in the ketone body receptor HCAR2 is a prevalent contributor to human metabolic dysfunction",
       "author": "Alexandra R. Yesian",
       "org": "Pfizer",
+      "fields": [
+        "genes",
+        "health"
+      ],
       "summary": "A common gene variant that dulls fat cells’ ketone sensor is linked to larger waists relative to hips and poor metabolic health in people, and to insulin resistance in mice."
     }
   ]
