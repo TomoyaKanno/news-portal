@@ -59,11 +59,14 @@ Log it under `topics` as `science`: `added` with how many from each journal, `no
 
 **Read the forecast first.** Use the National Weather Service, by the first of these that works:
 
-1. A browser, if you have one. Open the [forecast for the city](https://forecast.weather.gov/MapClick.php?lat=39.9526&lon=-75.1652&unit=1&lg=english&FcstType=text&TextType=1), then the [forecasters' discussion](https://forecast.weather.gov/product.php?site=PHI&issuedby=PHI&product=AFD&format=txt&version=1&glossary=0), which says how sure they are and why.
-2. `api.weather.gov` from the shell, if this session's network allows it. If it is refused, move on.
-3. A page fetch of [this address](https://forecast.weather.gov/zipcity.php?inputstring=Philadelphia%2CPA&Go2=Go). If it fails, do the news first and try once more at least five minutes later. Do not fetch the two pages in step 1 this way. They come back as old stored copies: one was ten weeks old and one was from two years earlier, and both looked perfectly normal.
+1. The official data, from the shell with `curl`. Send a user agent, such as `-A "news-portal (github.com/TomoyaKanno/news-portal)"`. All three are at `https://api.weather.gov`:
+   - `/gridpoints/PHI/50,76/forecast?units=si` is the week in Philadelphia. `updateTime` is when it was issued.
+   - `/alerts/active?point=39.9526,-75.1652` lists the warnings in force, by their exact names.
+   - `/products/types/AFD/locations/PHI/latest` is the forecasters' discussion, which says how sure they are and why.
+2. A browser, if you have one. Open the [forecast for the city](https://forecast.weather.gov/MapClick.php?lat=39.9526&lon=-75.1652&unit=1&lg=english&FcstType=text&TextType=1), then the [forecasters' discussion](https://forecast.weather.gov/product.php?site=PHI&issuedby=PHI&product=AFD&format=txt&version=1&glossary=0).
+3. A page fetch of [this address](https://forecast.weather.gov/zipcity.php?inputstring=Philadelphia%2CPA&Go2=Go). If it fails, do the news first and try once more at least five minutes later. Do not fetch the two pages in step 2 this way. They come back as old stored copies: one was ten weeks old and one was from two years earlier, and both looked perfectly normal.
 
-**Check the issue time printed on the page before you use a word of it.**
+**Check the issue time before you use a word of it.** The API gives times in UTC.
 
 If you cannot read a forecast issued in the last 18 hours, do not write a note. Leave the old one alone, log the weather as `failed`, and carry on. The page takes an old note down by itself. Never write one from memory, from another weather site, or from yesterday's note.
 
@@ -73,7 +76,7 @@ If you cannot read a forecast issued in the last 18 hours, do not write a note. 
   - `yellow`: worth planning around. A sensible person would move a trip, leave earlier or dress differently.
   - `red`: going out could be dangerous, or damage is likely, today or tomorrow. Keep it for a handful of days a year, or it stops meaning anything.
 - `official_warnings` lists every watch, warning and advisory in force for Philadelphia, named exactly as issued. Leave it empty if there are none. The page uses it to grey out your note when a newer warning appears.
-- `forecast_issued_at` is the time printed on the forecast. `written_at` is now, from the clock.
+- `forecast_issued_at` is when the forecast was issued. `written_at` is now, from the clock.
 
 Weigh the timing, the day of the week, holidays, and how sure the forecasters are. Do not simply copy the official level: a warning that barely touches the city can be yellow, and a dangerous day can be red without one. But never play a warning down. A day with an official watch, warning or advisory cannot be green, and the check refuses it.
 
