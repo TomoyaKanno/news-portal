@@ -7,7 +7,8 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - One topic is one segment. Do not split a topic into several stories.
 - `src/content.mjs` is the one place that decides whether content is valid. Put new content rules there, with a test.
 - Published blocks are permanent. The only edit they can receive is a `correction`.
-- Pages are plain HTML and must read fully without scripts. Keep runtime dependencies at zero; fonts ship with the build.
+- News pages are plain HTML and must read fully without scripts. Keep runtime dependencies at zero; fonts ship with the build.
+- The weather page is the one exception: it reads the National Weather Service in the visitor's browser, so it is never stale. What it says is decided in `src/weather.js`, which is pure and tested. No AI writes any of it, and warnings are shown exactly as issued.
 - Blue (`--new`) means new. Do not use it for anything else.
 - Design for a phone first. The page must be useful with every block closed.
 - Pull requests build and test but never publish. Only `main` publishes, and only after every page opens cleanly in a browser. Do not weaken that check to get something out.

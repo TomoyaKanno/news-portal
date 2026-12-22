@@ -18,9 +18,14 @@ A news page for people who follow a few things closely and don't want a daily re
 | `topics/<topic>/brief.json` | What the topic is, and what does and does not earn a block |
 | `topics/<topic>/blocks/` | One file per development |
 | `log/` | What each morning looked at and decided |
+| `src/weather.js` | What counts as noteworthy weather |
 | `src/`, `scripts/` | Content rules, page templates, build and checks |
 
 The blocks live on `main` next to the code, because every one is meant to be kept and read. The built site is never committed.
+
+## Weather
+
+`/weather/` shows today in Philadelphia and anything worth knowing about in the coming days. It reads the National Weather Service directly each time it is opened, so the morning run has nothing to do with it. "Coming up" is quiet unless a limit in `NOTABLE`, at the top of `src/weather.js`, is passed. Change those numbers if it speaks too often or too rarely.
 
 ## Common changes
 

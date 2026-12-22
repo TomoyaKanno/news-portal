@@ -7,6 +7,7 @@ import {readFile, readdir} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {chromium} from "playwright-core";
+import {QUIET, SNOWY} from "../test/weather-fixture.mjs";
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
 const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml"};
@@ -26,11 +27,20 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
+const expected = (page) => (page === "weather/" ? ["#title", "#retry"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
 const browser = await chromium.launch({channel: "chrome"});
+
+// The weather page never meets the real service here: a test must not fail
+// because of an outage, or pass because today happens to be calm.
+const serveWeather = (page, answers) => page.route("https://api.weather.gov/**", (route) => {
+  const url = route.request().url();
+  if (!answers) return route.fulfill({status: 503, body: "{}"});
+  const name = url.includes("/points/") ? "points" : url.includes("/alerts/") ? "alerts" : url.includes("/hourly") ? "hourly" : url.includes("/forecast") ? "forecast" : "grid";
+  return route.fulfill({json: answers[name], headers: {"access-control-allow-origin": "*"}});
+});
 
 for (const {name, scheme, ...device} of [
   {name: "phone", scheme: "light", viewport: {width: 375, height: 812}, deviceScaleFactor: 2, isMobile: true, hasTouch: true},
@@ -40,6 +50,7 @@ for (const {name, scheme, ...device} of [
   const context = await browser.newContext({...device, colorScheme: scheme});
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(Date.parse(checkedAt) + 3_600_000));
+  await serveWeather(page, QUIET());
   let where = "";
   page.on("pageerror", (error) => problems.push(`${where}: ${error.message}`));
   page.on("response", (response) => response.status() >= 400 && !response.url().endsWith("favicon.ico") && problems.push(`${where}: ${response.status()} for ${response.url()}`));
@@ -67,8 +78,37 @@ for (const {name, scheme, ...device} of [
     if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen with every block open`);
     await shot("home-open");
   }
+  for (const [label, now, answers, wanted] of [
+    ["snowy", "2027-01-12T11:20:00-05:00", SNOWY(), {title: "Today", warnings: 1, items: 5}],
+    ["evening", "2027-01-12T20:10:00-05:00", SNOWY("2027-01-12T20:10:00-05:00"), {title: "Tonight", warnings: 1, items: 5}],
+    ["quiet", "2027-01-12T11:20:00-05:00", QUIET(), {title: "Today", warnings: 0, items: 0}],
+  ]) {
+    where = `${name} ${scheme} weather, ${label}`;
+    await page.unroute("https://api.weather.gov/**");
+    await serveWeather(page, answers);
+    await page.clock.setFixedTime(new Date(now));
+    await page.goto(`${origin}weather/`);
+    await page.waitForSelector('[data-state="ready"]', {timeout: 10_000}).catch(() => problems.push(`${where}: the forecast never appears`));
+    const found = {title: await page.locator("#title").textContent(), warnings: await page.locator(".warning").count(), items: await page.locator("#outlook li").count()};
+    if (JSON.stringify(found) !== JSON.stringify(wanted)) problems.push(`${where}: expected ${JSON.stringify(wanted)}, found ${JSON.stringify(found)}`);
+    if (await page.locator("#hours td").count() !== 21) problems.push(`${where}: the hours are incomplete`);
+    if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen`);
+    if (screenshots) await page.screenshot({path: path.join(screenshots, `${name}-${scheme}-weather-${label}.png`), fullPage: true});
+  }
   await context.close();
 }
+
+// When the service is down the page says so, and recovers when asked.
+const outage = await browser.newPage();
+await serveWeather(outage, null);
+await outage.goto(`${origin}weather/`);
+await outage.waitForSelector('[data-state="failed"] .failed', {timeout: 20_000}).catch(() => problems.push("weather: an outage is not explained"));
+if (screenshots) await outage.screenshot({path: path.join(screenshots, "desktop-light-weather-outage.png")});
+await outage.unroute("https://api.weather.gov/**");
+await serveWeather(outage, QUIET(new Date().toISOString()));
+await outage.locator("#retry").click();
+await outage.waitForSelector('[data-state="ready"]', {timeout: 10_000}).catch(() => problems.push("weather: does not recover after an outage"));
+await outage.close();
 
 // When the mornings stop, the page must say so.
 const late = await browser.newPage();

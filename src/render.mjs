@@ -20,8 +20,12 @@ function cites(item, sources) {
 
 const checkedLine = (checkedAt) => `<p class="checked" data-checked="${esc(checkedAt)}">Last checked ${checkTime.format(new Date(checkedAt))} Eastern.</p>`;
 
-function layout({title, description, root, page, body, checkedAt}) {
-  const nav = [["", "News", "home"], ["log/", "Editor’s log", "log"]]
+const newsFooter = (root, checkedAt) => `${checkedLine(checkedAt)}
+    <p>${SITE} is a proofreader’s mark that means “let it stand”. Claude, an AI, checks the news each morning and adds a story only when something meaningful has happened. It works from the linked reports, which can be wrong, and so can it.</p>
+    <p><a href="${root}feed.xml">RSS feed</a> <a href="${root}log/">Editor’s log</a></p>`;
+
+function layout({title, description, root, page, body, footer, script = "site.js"}) {
+  const nav = [["", "News", "home"], ["weather/", "Weather", "weather"]]
     .map(([href, label, id]) => `<a href="${root}${href || "./"}"${page === id ? ' aria-current="page"' : ""}>${label}</a>`).join("\n      ");
   return `<!doctype html>
 <html lang="en">
@@ -39,7 +43,7 @@ function layout({title, description, root, page, body, checkedAt}) {
   <link rel="icon" href="${root}icon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="${SITE}" href="${root}feed.xml">
   <link rel="stylesheet" href="${root}site.css">
-  <script src="${root}site.js" defer></script>
+  <script type="module" src="${root}${script}"></script>
 </head>
 <body>
   <header class="masthead">
@@ -52,9 +56,7 @@ function layout({title, description, root, page, body, checkedAt}) {
 ${body}
   </main>
   <footer>
-    ${checkedLine(checkedAt)}
-    <p>${SITE} is a proofreader’s mark that means “let it stand”. Claude, an AI, checks the news each morning and adds a story only when something meaningful has happened. It works from the linked reports, which can be wrong, and so can it.</p>
-    <p><a href="${root}feed.xml">RSS feed</a></p>
+    ${footer}
   </footer>
 </body>
 </html>
@@ -96,13 +98,50 @@ ${render(older)}
 
 export function homePage({topics, checkedAt}) {
   return layout({
-    title: SITE, description: TAGLINE, root: "", page: "home", checkedAt,
+    title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
 ${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
       <h2>${esc(brief.name)}</h2>
       <p class="about">${esc(brief.about)}</p>
 ${renderBlocks(blocks)}
     </section>`).join("\n")}`,
+  });
+}
+
+// The weather is read live when the page opens, so nothing here can go stale.
+export function weatherPage() {
+  const official = "https://forecast.weather.gov/MapClick.php?lat=39.9526&amp;lon=-75.1652";
+  return layout({
+    title: `Weather | ${SITE}`, description: "Today in Philadelphia, and anything worth knowing about in the coming days.", root: "../", page: "weather", script: "weather-page.js",
+    body: `    <div class="weather" id="weather" data-state="loading">
+      <h1>Philadelphia</h1>
+      <p class="loading" role="status">Getting the forecast…</p>
+      <div class="failed" role="alert">
+        <p>The National Weather Service isn’t answering right now.</p>
+        <p><button type="button" id="retry">Try again</button> <a href="${official}">Open its own forecast page</a></p>
+      </div>
+      <noscript><p>This page needs JavaScript to read the forecast. <a href="${official}">Open the National Weather Service forecast</a></p></noscript>
+      <div class="ready">
+        <div id="warnings"></div>
+        <section class="today">
+          <h2 id="title">Today</h2>
+          <p class="date" id="date"></p>
+          <p class="temperature" id="temperature"></p>
+          <p class="headline" id="summary"></p>
+          <p id="detail"></p>
+          <p class="next" id="next"></p>
+          <table><tbody id="hours"></tbody></table>
+          <p class="key">Percentages are the chance of rain or snow.</p>
+        </section>
+        <section class="outlook">
+          <h2>Coming up</h2>
+          <div id="outlook"></div>
+        </section>
+      </div>
+    </div>`,
+    footer: `<p id="updated"></p>
+    <p>Temperatures are in Celsius. This page reads the official forecast directly each time you open it, and no AI writes any of it. “Coming up” mentions only snow, ice, heavy rain, strong wind, dangerous heat or cold, and big temperature swings.</p>
+    <p><a href="${official}">Full forecast</a></p>`,
   });
 }
 
@@ -127,7 +166,7 @@ ${result.set_aside.map((item) => `              <li><a href="${esc(item.url)}">$
             </ul></details>\n`}          </div>`).join("\n")}
         </li>`);
   return layout({
-    title: `Editor’s log | ${SITE}`, description: "What each morning check looked at, and why it did or did not add a story.", root: "../", page: "log", checkedAt,
+    title: `Editor’s log | ${SITE}`, description: "What each morning check looked at, and why it did or did not add a story.", root: "../", page: "log", footer: newsFooter("../", checkedAt),
     body: `    <div class="desk">
       <header>
         <h1>Editor’s log</h1>
