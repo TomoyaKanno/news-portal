@@ -47,9 +47,11 @@ test("long quotes are refused", () => {
 
 test("the log needs a verdict and a note for each story", () => {
   const entry = {checked_at: "2027-01-05T05:41:00-05:00", stories: {x: {outcome: "unchanged", note: "Nothing new."}}};
-  assert.deepEqual(logProblems([entry], ["x"]), []);
-  assert.match(logProblems([{...entry, stories: {x: {outcome: "fine", note: ""}}}], ["x"]).join(), /needs an outcome.*needs a note/);
-  assert.match(logProblems([entry, entry], ["x"]).join(), /oldest to newest/);
+  const now = Date.parse("2027-01-05T06:00:00-05:00");
+  assert.deepEqual(logProblems([entry], ["x"], now), []);
+  assert.match(logProblems([entry], ["x"], now - 3_600_000).join(), /in the future/);
+  assert.match(logProblems([{...entry, stories: {x: {outcome: "fine", note: ""}}}], ["x"], now).join(), /needs an outcome.*needs a note/);
+  assert.match(logProblems([entry, entry], ["x"], now).join(), /oldest to newest/);
 });
 
 test("text from the web cannot become markup", () => {

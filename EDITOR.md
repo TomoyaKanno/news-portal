@@ -12,7 +12,7 @@ The run is not the product. Nobody is waiting to hear how it went.
 4. **Confirm before you change anything.** Open the source. Prefer the company's or ministry's own words, or two outlets that did their own reporting. Ten outlets repeating one report are one source. If only one outlet has it, the story may say "X reports that…", never state it as fact.
 5. **Write a new version only if step 3 and step 4 both hold.** See below.
 6. **Always add a log entry** for every story, including the ones you left alone.
-7. **Check, then publish.** Run `npm ci`, `npm run check`, `npm test`, `npm run build` and `npm run smoke`. Commit everything as one commit on `main` and push. Use `Checked, no changes` or `Changed: <topic>` as the message.
+7. **Publish.** Run `npm ci`, then `npm run release -- "Checked, no changes"` or `npm run release -- "Changed: <topic>"`. It runs every check and pushes one commit to `main` only if all of them pass. Do not commit or push any other way.
 8. **Finish quietly.** End with one short line. Do not send a notification, summary or file.
 
 On the first run of each month, also compare each story with the way it read a month ago. Small steps that never passed the bar one at a time can add up to a change. If they have, write a new version. Say in the log note that this was the monthly look.
@@ -31,7 +31,7 @@ Add `stories/<id>/<today>.json`. Never edit or delete an earlier version: `npm r
 
 ## Logging
 
-Add to `log/<year>-<month>.json`, newest last, with the time and its offset. Each story gets an outcome:
+Add to `log/<year>-<month>.json`, newest last, with the real time from the clock and its offset. Each story gets an outcome:
 
 - `unchanged`: you looked, and it stands.
 - `updated`: you added a version.

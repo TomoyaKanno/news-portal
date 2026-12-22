@@ -40,4 +40,5 @@ npm run check    # content rules
 npm test
 npm run build    # writes dist/
 npm run smoke    # opens every page
+npm run release -- "message"   # all of the above, then commit and push
 ```

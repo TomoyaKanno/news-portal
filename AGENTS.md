@@ -12,4 +12,4 @@ Stet is a small public news site. Each story stays the same until something in i
 - Pull requests build and test but never publish. Only `main` publishes, and only after every page opens cleanly in a browser. Do not weaken that check to get something out.
 - The repository is public. Keep anything personal, including private news leads, out of it.
 
-Before pushing: `npm run check && npm test && npm run build && npm run smoke`. Look at the screenshots too (`SMOKE_SCREENSHOTS=shots`); the check cannot tell whether a page reads well.
+Publish with `npm run release -- "message"`, which stops before committing if any check fails. Look at the screenshots too (`SMOKE_SCREENSHOTS=shots`); the check cannot tell whether a page reads well.

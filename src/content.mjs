@@ -85,11 +85,12 @@ export function briefProblems(brief, id) {
   return problems;
 }
 
-export function logProblems(entries, ids) {
+export function logProblems(entries, ids, now = Date.now()) {
   const problems = [];
   entries.forEach((entry, i) => {
     const where = `check ${i + 1}`;
     if (Number.isNaN(Date.parse(entry.checked_at)) || !/[+-]\d{2}:\d{2}$/.test(entry.checked_at)) problems.push(`${where}: checked_at needs a time with its offset`);
+    if (Date.parse(entry.checked_at) > now + 300_000) problems.push(`${where}: checked_at is in the future; use the real time`);
     if (i > 0 && Date.parse(entry.checked_at) <= Date.parse(entries[i - 1].checked_at)) problems.push(`${where}: checks must run oldest to newest`);
     for (const [id, result] of Object.entries(entry.stories ?? {})) {
       if (!ids.includes(id)) problems.push(`${where}: unknown story "${id}"`);
