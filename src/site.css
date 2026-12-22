@@ -67,7 +67,9 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .filtered .tally { margin-top: 0; font-size: 1.125rem; font-weight: 600; color: var(--ink); }
 .issue, .none { font: 400 .9375rem/1.45 var(--head); color: var(--soft); margin-top: .7rem; }
 .none { padding-block: .95rem; }
-.topic > .issue + .blocks { margin-top: 1.4rem; }
+.topic > figure + .blocks { margin-top: 1.4rem; }
+.topic > figure { margin-top: 1rem; max-width: 34rem; }
+.art { display: block; width: 100%; height: auto; color: var(--soft); }
 .fields { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1.25rem; }
 .fields button { margin: 0; padding: .55rem .8rem; font-weight: 500; font-size: .9375rem; color: var(--ink); background: none; box-shadow: inset 0 0 0 1px var(--rule); }
 .fields button span { color: var(--soft); margin-left: .2rem; }

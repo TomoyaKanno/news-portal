@@ -4,6 +4,7 @@ import {copyFile, mkdir, readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {loadContent} from "../src/content.mjs";
+import {JOURNAL_NAMES} from "../src/papers.mjs";
 import {feed, homePage, logPage, sciencePage, weatherPage} from "../src/render.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -13,7 +14,8 @@ const siteUrl = process.env.SITE_URL ?? "https://tomoyakanno.github.io/news-port
 const {topics, science, log, note} = await loadContent(root);
 // The news page is only as fresh as the topic that was checked longest ago.
 const checkedAt = topics.map((topic) => topic.checkedAt).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
-const site = {topics, science, log, note, checkedAt};
+const art = Object.fromEntries(await Promise.all(JOURNAL_NAMES.map(async (name) => [name, await readFile(path.join(root, "src/art", `${name.toLowerCase()}.svg`), "utf8")])));
+const site = {topics, science, log, note, checkedAt, art};
 
 // Browsers keep files for ten minutes. A stamp that changes with their contents
 // means a page never runs with a mix of old and new ones.

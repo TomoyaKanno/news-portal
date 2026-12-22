@@ -5,7 +5,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - The blocks are the product. The morning run, the log and the code exist to serve them.
 - Do not add features that report activity. "Nothing changed" must never reach the reader as a message.
 - The Science page is a complete list, not a selection: every research paper in the main *Nature*, *Science* and *Cell*, with a section for each journal and a block for each day. It stays off the News page, which is for developments. Readers narrow it with the field buttons, so do not thin the list to make it shorter.
-- Journal covers are copyrighted. Link to the current issue; never copy or embed a cover. `src/papers.mjs` holds its rules. Drafts come from `npm run papers`, so titles and links are never typed by hand.
+- Journal covers are copyrighted and this site is public, so link to the current issue and never copy or embed a cover here. The bad pencil drawings in `src/art/` hold the place until the site moves to a private server. They are meant to look like that. `src/papers.mjs` holds its rules. Drafts come from `npm run papers`, so titles and links are never typed by hand.
 - One topic is one segment. Do not split a topic into several stories.
 - `src/content.mjs` is the one place that decides whether content is valid. Put new content rules there, with a test.
 - Published blocks are permanent. The only edit they can receive is a `correction`.

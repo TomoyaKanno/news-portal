@@ -150,7 +150,9 @@ ${Object.entries(FIELDS).map(([field, label]) => `      <button type="button" da
     </div>`;
 }
 
-export function sciencePage({science}) {
+// `art` holds a stand-in drawing for each journal. The covers themselves belong
+// to the journals, so they wait until the site is private.
+export function sciencePage({science, art}) {
   const about = "New research papers in Nature, Science and Cell, by the day they came out, each summed up in one sentence.";
   const journals = science.journals.map(({journal, days}) => ({journal, days: days.slice(0, DAYS)})).filter(({days}) => days.length > 0);
   return layout({
@@ -163,7 +165,10 @@ export function sciencePage({science}) {
 ${fieldPicker(journals.flatMap(({days}) => days.flatMap(({papers}) => papers)))}
 ${journals.map(({journal, days}) => `    <section class="topic" id="${journal.toLowerCase()}">
       <h2>${journal}</h2>
-      <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
+      <figure>
+        ${art[journal].trim()}
+        <figcaption class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></figcaption>
+      </figure>
 ${renderBlocks(days.map(renderDay))}
       <p class="none" hidden>No recent papers in these fields.</p>
     </section>`).join("\n")}`,
