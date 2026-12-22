@@ -51,6 +51,6 @@ export const SNOWY = (now = "2027-01-12T11:20:00-05:00") => weatherFixture(now, 
   {high: 4, low: -2},
   {high: 6, low: 1, chance: 40, text: "Chance Rain And Snow"},
   {high: 5, low: 0},
-], [{event: "Winter Storm Warning", severity: "Severe", headline: "Winter Storm Warning issued January 12 at 10:41AM EST until January 14 at 7:00AM EST by NWS Mount Holly NJ", description: "* WHAT...Heavy snow expected. Total snow accumulations between 8 and 12 cm.\n\n* WHERE...Philadelphia and nearby counties.", instruction: "If you must travel, keep an extra flashlight, food and water in your vehicle.", expires: "2027-01-14T12:00:00+00:00", ends: "2027-01-14T12:00:00+00:00"}]);
+], [{event: "Winter Storm Warning", severity: "Severe", headline: "Winter Storm Warning issued January 12 at 10:41AM EST until January 14 at 7:00AM EST by NWS Mount Holly NJ", description: "* WHAT...Heavy snow expected. Total snow accumulations between 8 and 12 cm.\n\n* WHERE...Philadelphia and nearby counties.", instruction: "If you must travel, keep an extra flashlight, food\nand water in your vehicle.", onset: "2027-01-13T10:00:00+00:00", expires: "2027-01-14T12:00:00+00:00", ends: "2027-01-14T12:00:00+00:00"}]);
 
 export const QUIET = (now = "2027-01-12T11:20:00-05:00") => weatherFixture(now, [7, 8, 6, 9, 10, 8, 7].map((high) => ({high, low: high - 7})));

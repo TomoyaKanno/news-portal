@@ -29,8 +29,8 @@ async function get(url, waits = [1500, 5000]) {
 }
 
 function showWarnings(list) {
-  $("warnings").replaceChildren(...list.map(({event, headline, text}) => make("details", "warning",
-    make("summary", "", make("strong", "", event), headline ? make("span", "", headline) : ""),
+  $("warnings").replaceChildren(...list.map(({event, when, text}) => make("details", "warning",
+    make("summary", "", make("strong", "", event), make("span", "", when)),
     make("p", "official", text))));
 }
 

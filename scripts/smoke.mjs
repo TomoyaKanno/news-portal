@@ -79,8 +79,8 @@ for (const {name, scheme, ...device} of [
     await shot("home-open");
   }
   for (const [label, now, answers, wanted] of [
-    ["snowy", "2027-01-12T11:20:00-05:00", SNOWY(), {title: "Today", warnings: 1, items: 5}],
-    ["evening", "2027-01-12T20:10:00-05:00", SNOWY("2027-01-12T20:10:00-05:00"), {title: "Tonight", warnings: 1, items: 5}],
+    ["snowy", "2027-01-12T11:20:00-05:00", SNOWY(), {title: "Today", warnings: 1, items: 6}],
+    ["evening", "2027-01-12T20:10:00-05:00", SNOWY("2027-01-12T20:10:00-05:00"), {title: "Tonight", warnings: 1, items: 6}],
     ["quiet", "2027-01-12T11:20:00-05:00", QUIET(), {title: "Today", warnings: 0, items: 0}],
   ]) {
     where = `${name} ${scheme} weather, ${label}`;
