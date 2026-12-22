@@ -158,14 +158,6 @@
       "lab": "John M. Nichol",
       "org": "University of Rochester",
       "summary": "Physicists made the nuclei of silicon atoms line up in step using only the chip’s own electrons, a possible tool for quantum computers."
-    },
-    {
-      "doi": "10.1038/s41586-026-11536-x",
-      "title": "Descriptor-guided coordination engineering for perovskite–CIGS tandems",
-      "author": "Zhongyang Zhang",
-      "lab": "Qi Chen",
-      "org": "Beijing Institute of Technology",
-      "summary": "Machine learning helped pick an additive that brings a flexible two-layer solar cell to a certified efficiency of 27 percent."
     }
   ]
 }

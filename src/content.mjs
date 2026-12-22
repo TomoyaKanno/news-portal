@@ -163,10 +163,12 @@ export async function loadContent(root) {
   const note = await readJson(path.join(root, "weather/note.json"));
   problems.push(...noteProblems(note).map((problem) => `weather note: ${problem}`));
 
-  const science = {id: "science", days: await loadPapers(path.join(root, "papers"))};
+  const journals = await loadPapers(path.join(root, "papers"));
+  const days = journals.flatMap((journal) => journal.days);
+  const science = {id: "science", journals, total: days.flatMap(({papers}) => papers ?? []).length};
   const today = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
-  for (const day of science.days) problems.push(...paperProblems(day, today).map((problem) => `papers/${day.date}: ${problem}`));
-  problems.push(...repeatedPapers(science.days));
+  for (const day of days) problems.push(...paperProblems(day, today).map((problem) => `papers/${day.journal.toLowerCase()}/${day.date}: ${problem}`));
+  problems.push(...repeatedPapers(days));
 
   // A failed check does not count: the page must not claim a topic was looked at.
   for (const topic of [...topics, science]) {

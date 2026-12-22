@@ -36,13 +36,13 @@ try {
     if (!existsSync(path.join(root, file))) problems.push(`${file} was removed`);
     else if (!isDeepStrictEqual(withoutCorrection(JSON.parse(git("show", `${base}:${file}`))), withoutCorrection(JSON.parse(await readFile(path.join(root, file), "utf8"))))) problems.push(`${file} was rewritten`);
   }
-  // A day's papers may grow when one is found late, but never shrink.
-  for (const file of known ? git("ls-tree", "--name-only", base, "papers/").split("\n").filter(Boolean) : []) {
-    const kept = existsSync(path.join(root, file)) ? await readFile(path.join(root, file), "utf8") : "";
-    for (const {doi} of JSON.parse(git("show", `${base}:${file}`)).papers) if (!kept.includes(`"${doi}"`)) problems.push(`${doi} was removed from ${file}`);
+  // A listed paper stays listed, wherever its file goes.
+  const kept = new Set(science.journals.flatMap(({days}) => days.flatMap(({papers}) => papers.map(({doi}) => doi))));
+  for (const file of known ? git("ls-tree", "-r", "--name-only", base, "papers/").split("\n").filter(Boolean) : []) {
+    for (const {doi} of JSON.parse(git("show", `${base}:${file}`)).papers) if (!kept.has(doi)) problems.push(`${doi} was listed in ${file} and is gone`);
   }
   if (problems.length > 0) throw new Error(`Published blocks are permanent. Add a new block, or a correction:\n  ${problems.join("\n  ")}`);
-  console.log(`Content passes: ${topics.length} topics, ${science.days.flatMap(({papers}) => papers).length} papers.`);
+  console.log(`Content passes: ${topics.length} topics, ${science.total} papers.`);
 } catch (error) {
   console.error(error.message);
   process.exit(1);

@@ -1,0 +1,13 @@
+{
+  "headline": "Machine learning helps a flexible solar cell reach 27 percent efficiency",
+  "papers": [
+    {
+      "doi": "10.1038/s41586-026-11536-x",
+      "title": "Descriptor-guided coordination engineering for perovskite–CIGS tandems",
+      "author": "Zhongyang Zhang",
+      "lab": "Qi Chen",
+      "org": "Beijing Institute of Technology",
+      "summary": "Machine learning helped pick an additive that brings a flexible two-layer solar cell to a certified efficiency of 27 percent."
+    }
+  ]
+}

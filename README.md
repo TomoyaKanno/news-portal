@@ -19,7 +19,7 @@ A news page for people who follow a few things closely and don't want a daily re
 | --- | --- |
 | `topics/<topic>/brief.json` | What the topic is, and what does and does not earn a block |
 | `topics/<topic>/blocks/` | One file per development |
-| `papers/<date>.json` | Research papers in *Nature*, *Science* and *Cell* published that day |
+| `papers/<journal>/<date>.json` | Research papers *Nature*, *Science* or *Cell* published that day, shown on `/science/` |
 | `log/` | What each morning looked at and decided |
 | `weather/note.json` | This morning's weather note and its color |
 | `src/`, `scripts/` | Content rules, page templates, build and checks |

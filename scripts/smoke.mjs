@@ -27,13 +27,13 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a", "#science .papers .title a", "#science .papers .who"]);
+const expected = (page) => (page === "science/" ? ["#nature .papers .title a", "#science .papers .title a", "#cell .papers .title a", ".papers .who"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
 
 // Every script and style must carry its version, or browsers mix old and new.
-for (const file of ["index.html", "log/index.html", "weather/index.html", "weather-page.js"]) {
+for (const file of ["index.html", "science/index.html", "log/index.html", "weather/index.html", "weather-page.js"]) {
   const loose = (await readFile(path.join(dist, file), "utf8")).match(/[\w./-]+\.(?:css|js)"/g);
   if (loose) problems.push(`${file}: loads ${loose.join(", ")} without a version`);
 }
@@ -69,7 +69,8 @@ for (const {name, scheme, ...device} of [
     if (await page.locator(".checked.late").count() > 0) problems.push(`${where}: warns that the check is late when it is not`);
     const shot = async (label) => screenshots && page.screenshot({path: path.join(screenshots, `${name}-${scheme}-${label}.png`), fullPage: true});
     await shot(file.replace(/\W+/g, "") || "home");
-    if (file !== "") continue;
+    if (file !== "" && file !== "science/") continue;
+    const label = file === "" ? "home" : "science";
     if (await page.locator(".block[open]").count() > 0) problems.push(`${where}: a block is open before anyone opened it`);
     for (const topic of await page.locator(".topic").all()) {
       const total = await topic.locator(".block").count();
@@ -79,10 +80,10 @@ for (const {name, scheme, ...device} of [
       await topic.locator(".more > summary").click();
       if (await topic.locator(".block:visible").count() !== total) problems.push(`${where}: "Show more" does not show every block of ${await topic.getAttribute("id")}`);
     }
-    await shot("home-more");
+    await shot(`${label}-more`);
     await page.evaluate(() => document.querySelectorAll(".block").forEach((block) => { block.open = true; }));
     if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen with every block open`);
-    await shot("home-open");
+    await shot(`${label}-open`);
   }
   for (const [label, now, answers, wanted] of [
     ["snowy", "2027-01-12T11:20:00-05:00", SNOWY(), {title: "Today", warnings: 1}],
@@ -162,10 +163,6 @@ await late.locator(".block summary").first().click();
 await late.waitForFunction((id) => JSON.parse(localStorage.getItem("stet-seen-blocks")).includes(id), newest, {timeout: 5000}).catch(() => problems.push("home: opening a block is not remembered"));
 await late.reload();
 if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: a block that was read is still marked as new");
-// A paper that joins a day already read makes that day new again.
-await late.evaluate(() => localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).map((item) => (item === document.querySelector("#science .block").dataset.mark ? item.replace(/\d+$/, "0") : item)))));
-await late.reload();
-if (await late.locator("#science .block:first-child .fresh:visible").count() !== 1) problems.push("home: a day that gained a paper is not marked as new");
 await late.goto("about:blank");
 await late.goto(`${origin}#${newest}`);
 if (await late.locator(".block[open]").count() !== 1) problems.push("home: a link to a block does not open it");
@@ -175,6 +172,15 @@ if (oldest) {
   await late.goto(`${origin}#${oldest}`);
   if (await late.locator(`[id="${oldest}"][open]:visible`).count() !== 1) problems.push('home: a link to an older block does not open it behind "Show more"');
 }
+
+// A paper that joins a day already read makes that day new again, and reading
+// one page never changes what is new on the other.
+await late.goto(`${origin}science/`);
+await late.evaluate(() => localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).map((item) => (item === document.querySelector(".block").dataset.mark ? item.replace(/\d+$/, "0") : item)))));
+await late.reload();
+if (await late.locator(".fresh:visible").count() !== 1) problems.push("science: a day that gained a paper is not marked as new");
+await late.goto(origin);
+if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: visiting the science page changed what is new here");
 
 await browser.close();
 server.close();
