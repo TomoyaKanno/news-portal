@@ -75,6 +75,23 @@ export function blockProblems(block, id, earlier = []) {
   return problems;
 }
 
+const LONGEST_NOTE = 45; // words: one glance
+
+export function noteProblems(note, now = Date.now()) {
+  const problems = [];
+  if (!["green", "yellow", "red"].includes(note.level)) problems.push("level must be green, yellow or red");
+  if (!Array.isArray(note.official_warnings) || !note.official_warnings.every(isText)) problems.push("official_warnings must list the watches, warnings and advisories in force, or be empty");
+  else if (note.level === "green" && note.official_warnings.some((name) => !name.endsWith("Statement"))) problems.push("a day with an official watch, warning or advisory cannot be green");
+  const timed = (field) => !Number.isNaN(Date.parse(note[field])) && /[+-]\d{2}:\d{2}$/.test(note[field]);
+  if (!isText(note.text) || note.text.includes("\n")) problems.push("text must be one paragraph");
+  else if (words(note.text) > LONGEST_NOTE) problems.push(`text is longer than ${LONGEST_NOTE} words`);
+  for (const field of ["written_at", "forecast_issued_at"]) if (!timed(field)) problems.push(`${field} needs a time with its offset`);
+  if (Date.parse(note.written_at) > now + 300_000) problems.push("written_at is in the future; use the real time");
+  const age = Date.parse(note.written_at) - Date.parse(note.forecast_issued_at);
+  if (age < 0 || age > 18 * 3_600_000) problems.push("the note must rest on a forecast issued in the 18 hours before it");
+  return problems;
+}
+
 export function briefProblems(brief, id) {
   const problems = [];
   if (brief.id !== id) problems.push(`id must be "${id}"`);
@@ -99,7 +116,8 @@ export function logProblems(entries, now = Date.now()) {
         if (!isText(item.title) || !isText(item.reason) || !/^https:\/\//.test(item.url ?? "")) problems.push(`${where}: ${id} has a set-aside item without title, link or reason`);
       }
     }
-    if (Object.keys(entry.topics ?? {}).length === 0) problems.push(`${where}: no topics`);
+    if (entry.weather && !(["written", "failed"].includes(entry.weather.outcome) && isText(entry.weather.note))) problems.push(`${where}: weather needs an outcome, written or failed, and a note`);
+    if (Object.keys(entry.topics ?? {}).length === 0 && !entry.weather) problems.push(`${where}: nothing was checked`);
   });
   return problems;
 }
@@ -141,11 +159,14 @@ export async function loadContent(root) {
   for (const file of await jsonFiles(path.join(root, "log"))) log.push(...await readJson(path.join(root, "log", file)));
   problems.push(...logProblems(log).map((problem) => `log: ${problem}`));
 
+  const note = await readJson(path.join(root, "weather/note.json"));
+  problems.push(...noteProblems(note).map((problem) => `weather note: ${problem}`));
+
   // A failed check does not count: the page must not claim a topic was looked at.
   for (const topic of topics) {
     topic.checkedAt = log.findLast((entry) => topic.id in (entry.topics ?? {}) && entry.topics[topic.id].outcome !== "failed")?.checked_at;
     if (!topic.checkedAt) problems.push(`${topic.id}: never checked, so it cannot be published`);
   }
   if (problems.length > 0) throw new Error(`Content problems:\n  ${problems.join("\n  ")}`);
-  return {topics, log};
+  return {topics, log, note};
 }

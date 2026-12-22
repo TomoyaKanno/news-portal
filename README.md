@@ -11,21 +11,24 @@ A news page for people who follow a few things closely and don't want a daily re
 1. Every morning a scheduled Claude run looks for news on each topic, following [EDITOR.md](EDITOR.md).
 2. It compares what it finds with the blocks already there and the topic's own rules for what counts. Usually nothing does, and only the "last checked" time moves.
 3. When something has happened, it adds one block with its sources. Published blocks are never rewritten, only corrected.
-4. GitHub checks the content, builds the site, opens every page in a browser and publishes only if all of that works.
+4. It reads the week's forecast and writes the day's weather note.
+5. GitHub checks the content, builds the site, opens every page in a browser and publishes only if all of that works.
 
 | Location | Contents |
 | --- | --- |
 | `topics/<topic>/brief.json` | What the topic is, and what does and does not earn a block |
 | `topics/<topic>/blocks/` | One file per development |
 | `log/` | What each morning looked at and decided |
-| `src/weather.js` | What counts as noteworthy weather |
+| `weather/note.json` | This morning's weather note and its color |
 | `src/`, `scripts/` | Content rules, page templates, build and checks |
 
 The blocks live on `main` next to the code, because every one is meant to be kept and read. The built site is never committed.
 
 ## Weather
 
-`/weather/` shows today in Philadelphia and anything worth knowing about in the coming days. It reads the National Weather Service directly each time it is opened, so the morning run has nothing to do with it. "Coming up" is quiet unless a limit in `NOTABLE`, at the top of `src/weather.js`, is passed. Change those numbers if it speaks too often or too rarely.
+`/weather/` shows today in Philadelphia, any official warnings, and one short note on what to plan around. Today and the warnings are read from the National Weather Service each time the page is opened. The note is written every morning by the same Claude run that edits the news, after it reads the week's forecast. It is a judgement, not a rule, and so is its color: green for nothing to plan around, yellow for something that is, red for danger.
+
+If no fresh forecast could be read, there is no note that day. "The weather note" in [EDITOR.md](EDITOR.md) says how it is written. Change that if it speaks too often, too rarely, or picks the wrong color.
 
 ## Common changes
 

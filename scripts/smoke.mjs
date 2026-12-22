@@ -27,7 +27,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "weather/" ? ["#title", "#retry"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
+const expected = (page) => (page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -44,7 +44,7 @@ const browser = await chromium.launch({channel: "chrome"});
 const serveWeather = (page, answers) => page.route("https://api.weather.gov/**", (route) => {
   const url = route.request().url();
   if (!answers) return route.fulfill({status: 503, body: "{}"});
-  const name = url.includes("/points/") ? "points" : url.includes("/alerts/") ? "alerts" : url.includes("/hourly") ? "hourly" : url.includes("/forecast") ? "forecast" : "grid";
+  const name = url.includes("/points/") ? "points" : url.includes("/alerts/") ? "alerts" : url.includes("/hourly") ? "hourly" : "forecast";
   return route.fulfill({json: answers[name], headers: {"access-control-allow-origin": "*"}});
 });
 
@@ -85,9 +85,9 @@ for (const {name, scheme, ...device} of [
     await shot("home-open");
   }
   for (const [label, now, answers, wanted] of [
-    ["snowy", "2027-01-12T11:20:00-05:00", SNOWY(), {title: "Today", warnings: 1, items: 6}],
-    ["evening", "2027-01-12T20:10:00-05:00", SNOWY("2027-01-12T20:10:00-05:00"), {title: "Tonight", warnings: 1, items: 6}],
-    ["quiet", "2027-01-12T11:20:00-05:00", QUIET(), {title: "Today", warnings: 0, items: 0}],
+    ["snowy", "2027-01-12T11:20:00-05:00", SNOWY(), {title: "Today", warnings: 1}],
+    ["evening", "2027-01-12T20:10:00-05:00", SNOWY("2027-01-12T20:10:00-05:00"), {title: "Tonight", warnings: 1}],
+    ["quiet", "2027-01-12T11:20:00-05:00", QUIET(), {title: "Today", warnings: 0}],
   ]) {
     where = `${name} ${scheme} weather, ${label}`;
     await page.unroute("https://api.weather.gov/**");
@@ -95,13 +95,43 @@ for (const {name, scheme, ...device} of [
     await page.clock.setFixedTime(new Date(now));
     await page.goto(`${origin}weather/`);
     await page.waitForSelector('[data-state="ready"]', {timeout: 10_000}).catch(() => problems.push(`${where}: the forecast never appears`));
-    const found = {title: await page.locator("#title").textContent(), warnings: await page.locator(".warning").count(), items: await page.locator("#outlook li").count()};
+    const found = {title: await page.locator("#title").textContent(), warnings: await page.locator(".warning").count()};
     if (JSON.stringify(found) !== JSON.stringify(wanted)) problems.push(`${where}: expected ${JSON.stringify(wanted)}, found ${JSON.stringify(found)}`);
     if (await page.locator("#hours td").count() !== 21) problems.push(`${where}: the hours are incomplete`);
     if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen`);
     if (screenshots) await page.screenshot({path: path.join(screenshots, `${name}-${scheme}-weather-${label}.png`), fullPage: true});
   }
   await context.close();
+}
+
+// The note follows the day it was written for. Each level is drawn from the real
+// page with only its level changed, so the pictures show all three.
+{
+  const written = JSON.parse(await readFile(new URL("../weather/note.json", import.meta.url), "utf8"));
+  const at = Date.parse(written.written_at) + 3_600_000;
+  const page = await browser.newPage({viewport: {width: 375, height: 812}, deviceScaleFactor: 2});
+  const open = async (time, alerts) => {
+    await page.unroute("https://api.weather.gov/**");
+    const answers = QUIET(new Date(time).toISOString());
+    await serveWeather(page, {...answers, alerts: {features: alerts.map((event) => ({properties: {event, status: "Actual", severity: "Severe", description: "Test.", expires: new Date(time + 7_200_000).toISOString()}}))}});
+    await page.clock.setFixedTime(new Date(time));
+    await page.goto(`${origin}weather/`);
+    await page.waitForSelector('[data-state="ready"]', {timeout: 10_000});
+    return page.locator("#note").getAttribute("data-level");
+  };
+  if (await open(at, written.official_warnings) !== written.level) problems.push("weather note: loses its level on the day it was written");
+  if (await open(at, [...written.official_warnings, "Tornado Warning"]) !== "none") problems.push("weather note: keeps its color when a newer warning is out");
+  if (screenshots) await page.screenshot({path: path.join(screenshots, "note-overtaken.png")});
+  if (await open(at + 40 * 3_600_000, []) !== "none" || await page.locator("#text").count() !== 0) problems.push("weather note: yesterday's advice is still shown");
+  for (const scheme of ["light", "dark"]) {
+    await page.emulateMedia({colorScheme: scheme});
+    for (const [level, label] of [["green", "All clear"], ["yellow", "Plan around it"], ["red", "Be careful"]]) {
+      await open(at, []);
+      await page.evaluate(([to, words]) => { document.getElementById("note").dataset.level = to; document.getElementById("level").textContent = words; }, [level, label]);
+      if (screenshots) await page.locator("#note").screenshot({path: path.join(screenshots, `note-${scheme}-${level}.png`)});
+    }
+  }
+  await page.close();
 }
 
 // When the service is down the page says so, and recovers when asked.

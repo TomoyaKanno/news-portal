@@ -108,13 +108,23 @@ ${renderBlocks(blocks)}
   });
 }
 
-// The weather is read live when the page opens, so nothing here can go stale.
-export function weatherPage() {
+// The color of the note, in words: color alone would leave some readers out.
+const LEVELS = {green: "All clear", yellow: "Plan around it", red: "Be careful"};
+
+// Today and any warnings are read live when the page opens. The note is written
+// each morning, and the page drops it when it gets old.
+export function weatherPage({note}) {
   const official = "https://forecast.weather.gov/MapClick.php?lat=39.9526&amp;lon=-75.1652";
   return layout({
     title: `Weather | ${SITE}`, description: "Today in Philadelphia, and anything worth knowing about in the coming days.", root: "../", page: "weather", script: "weather-page.js",
     body: `    <div class="weather" id="weather" data-state="loading">
       <h1>Philadelphia</h1>
+      <div id="warnings"></div>
+      <section class="note" id="note" data-level="${note.level}" data-written="${esc(note.written_at)}" data-knew="${esc(note.official_warnings.join("|"))}">
+        <h2 id="level">${LEVELS[note.level]}</h2>
+        <p id="text">${esc(note.text)}</p>
+        <p class="byline" id="byline">Claude, ${checkTime.format(new Date(note.written_at))}</p>
+      </section>
       <p class="loading" role="status">Getting the forecast…</p>
       <div class="failed" role="alert">
         <p>The National Weather Service isn’t answering right now.</p>
@@ -122,7 +132,6 @@ export function weatherPage() {
       </div>
       <noscript><p>This page needs JavaScript to read the forecast. <a href="${official}">Open the National Weather Service forecast</a></p></noscript>
       <div class="ready">
-        <div id="warnings"></div>
         <section class="today">
           <h2 id="title">Today</h2>
           <p class="date" id="date"></p>
@@ -133,14 +142,10 @@ export function weatherPage() {
           <table><tbody id="hours"></tbody></table>
           <p class="key">Percentages are the chance of rain or snow.</p>
         </section>
-        <section class="outlook">
-          <h2>Coming up</h2>
-          <div id="outlook"></div>
-        </section>
       </div>
     </div>`,
     footer: `<p id="updated"></p>
-    <p>Temperatures are in Celsius. This page reads the official forecast directly each time you open it, and no AI writes any of it. “Coming up” mentions only snow, ice, heavy rain, strong wind, dangerous heat or cold, and big temperature swings.</p>
+    <p>Temperatures are in Celsius. Today’s forecast and any warnings come straight from the National Weather Service each time you open this page. The note is written each morning by Claude, an AI, after reading the forecast. It can be wrong or overtaken by a newer forecast, so trust an official warning over it.</p>
     <p><a href="${official}">Full forecast</a></p>`,
   });
 }
@@ -156,15 +161,19 @@ export function logPage({topics, log, checkedAt}) {
           <h3>Leaves it alone</h3>
           <ul>${brief.leaves_it_alone.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>
         </details>`);
+  const WEATHER = {written: "Note written", failed: "Could not be written"};
   const checks = log.slice(-30).reverse().map((entry) => `        <li>
           <h3><time datetime="${esc(entry.checked_at)}">${checkTime.format(new Date(entry.checked_at))}</time></h3>
-${Object.entries(entry.topics).map(([id, result]) => `          <div class="verdict">
+${Object.entries(entry.topics ?? {}).map(([id, result]) => `          <div class="verdict">
             <p>${esc(names[id] ?? id)} <strong class="${result.outcome}">${OUTCOME[result.outcome]}</strong></p>
             <p>${esc(result.note)}</p>
 ${(result.set_aside ?? []).length === 0 ? "" : `            <details><summary>${result.set_aside.length} set aside</summary><ul>
 ${result.set_aside.map((item) => `              <li><a href="${esc(item.url)}">${esc(item.title)}</a> ${esc(item.reason)}</li>`).join("\n")}
             </ul></details>\n`}          </div>`).join("\n")}
-        </li>`);
+${entry.weather ? `          <div class="verdict">
+            <p>Weather <strong class="${entry.weather.outcome}">${WEATHER[entry.weather.outcome]}</strong></p>
+            <p>${esc(entry.weather.note)}</p>
+          </div>\n` : ""}        </li>`);
   return layout({
     title: `Editor’s log | ${SITE}`, description: "What each morning check looked at, and why it did or did not add a story.", root: "../", page: "log", footer: newsFooter("../", checkedAt),
     body: `    <div class="desk">

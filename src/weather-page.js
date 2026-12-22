@@ -1,10 +1,11 @@
 // Fetches the forecast when the page opens and writes it in. All text from the
 // service is set as text, never as markup.
-import {TIME_ZONE, current, hours, noteworthy, warnings} from "./weather.js";
+import {TIME_ZONE, current, hours, warnings} from "./weather.js";
 
 const API = "https://api.weather.gov";
 const PLACE = "39.9526,-75.1652"; // Philadelphia City Hall
 const STALE = 18 * 3_600_000;
+const NOTE_LASTS = 30 * 3_600_000; // a day, and a morning run that is a few hours late
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, className, ...children) => {
@@ -49,23 +50,18 @@ function showToday({title, main, next}, steps, now) {
   );
 }
 
-function showOutlook({items, until}) {
-  $("outlook").replaceChildren(...(items.length === 0
-    ? [make("p", "", `Nothing unusual in the forecast through ${until}.`)]
-    : [make("ul", "", ...items.map(({when, kind, text}) => make("li", "", make("span", "when", when), make("strong", "", kind), make("span", "", text))))]));
-}
-
 async function load() {
   $("weather").dataset.state = "loading";
   try {
     const now = Date.now();
     const {properties: place} = await get(`${API}/points/${PLACE}`);
-    const [forecast, hourly, grid, alerts] = await Promise.all([
-      get(`${place.forecast}?units=si`), get(`${place.forecastHourly}?units=si`), get(place.forecastGridData), get(`${API}/alerts/active?point=${PLACE}`),
+    const [forecast, hourly, alerts] = await Promise.all([
+      get(`${place.forecast}?units=si`), get(`${place.forecastHourly}?units=si`), get(`${API}/alerts/active?point=${PLACE}`),
     ]);
-    showWarnings(warnings(alerts, now));
+    const official = warnings(alerts, now);
+    showWarnings(official);
+    checkNote(official);
     showToday(current(forecast, now), hours(hourly, now), now);
-    showOutlook(noteworthy(forecast, grid, now));
     const updated = new Date(forecast.properties.updateTime);
     const stale = now - updated > STALE;
     $("updated").classList.toggle("late", stale);
@@ -77,12 +73,41 @@ async function load() {
   }
 }
 
+const setNote = (level, heading) => {
+  $("note").dataset.level = level;
+  $("level").textContent = heading;
+};
+
+// Yesterday's advice about today is worse than none.
+function dateNote() {
+  if ($("note").dataset.level === "none") return;
+  const written = new Date($("note").dataset.written);
+  if (Date.now() - written > NOTE_LASTS) {
+    setNote("none", "No note yet today");
+    $("text").remove();
+    $("byline").remove();
+    return;
+  }
+  const day = (time) => new Intl.DateTimeFormat("en-US", {timeZone: TIME_ZONE, dateStyle: "short"}).format(time);
+  const clock = written.toLocaleTimeString("en-US", {timeZone: TIME_ZONE, hour: "numeric", minute: "2-digit"});
+  $("byline").textContent = `Claude, ${day(written) === day(Date.now()) ? "today" : "yesterday"} at ${clock}`;
+}
+
+// A note written this morning cannot know about a warning from this afternoon,
+// and must not go on calling the day clear.
+function checkNote(list) {
+  const knew = $("note").dataset.knew.split("|");
+  if ($("note").dataset.level !== "none" && list.some(({event}) => !knew.includes(event))) setNote("none", "Written before the warning above");
+}
+
 $("retry").addEventListener("click", load);
+dateNote();
 load();
 // A tab left open overnight should not show yesterday.
 let opened = Date.now();
 document.addEventListener("visibilitychange", () => {
   if (document.hidden || Date.now() - opened < 1_800_000) return;
   opened = Date.now();
+  dateNote();
   load();
 });

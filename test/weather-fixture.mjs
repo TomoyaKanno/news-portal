@@ -1,6 +1,6 @@
 // Answers shaped like the National Weather Service's, for one made-up week.
-// `days` lists each day from today: high and low in C, with optional snow (cm),
-// rain (mm), ice (mm), gust (km/h), chance (%), text and feels.
+// `days` lists each day from today: high and low in C, with an optional chance
+// of rain or snow (%) and a few words of forecast.
 const HOUR = 3_600_000;
 const iso = (time) => new Date(time).toISOString().replace(".000Z", "+00:00");
 const WEEKDAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
@@ -25,29 +25,19 @@ export function weatherFixture(now, days, alerts = []) {
     const warmth = Math.cos((((time - midnight) / HOUR) % 24 - 15) / 24 * 2 * Math.PI);
     return {startTime: iso(time), endTime: iso(time + HOUR), temperature: Math.round((day.high + day.low) / 2 + warmth * (day.high - day.low) / 2), probabilityOfPrecipitation: percent(day.chance ?? 0)};
   });
-  const series = (uom, field, hour, length, value = (day) => day[field] ?? 0) => ({uom, values: days.map((day, i) => ({validTime: `${iso(at(i, hour))}/${length}`, value: value(day)}))});
   return {
-    points: {properties: {forecast: "https://api.weather.gov/gridpoints/PHI/50,76/forecast", forecastHourly: "https://api.weather.gov/gridpoints/PHI/50,76/forecast/hourly", forecastGridData: "https://api.weather.gov/gridpoints/PHI/50,76"}},
+    points: {properties: {forecast: "https://api.weather.gov/gridpoints/PHI/50,76/forecast", forecastHourly: "https://api.weather.gov/gridpoints/PHI/50,76/forecast/hourly"}},
     forecast: {properties: {updateTime: iso(start - HOUR), periods}},
     hourly: {properties: {periods: hourly}},
-    grid: {properties: {
-      maxTemperature: series("wmoUnit:degC", "high", 7, "PT13H"),
-      apparentTemperature: series("wmoUnit:degC", "feels", 5, "PT6H", (day) => day.feels ?? day.low),
-      windGust: series("wmoUnit:km_h-1", "gust", 12, "PT6H", (day) => day.gust ?? 20),
-      quantitativePrecipitation: series("wmoUnit:mm", "rain", 13, "PT6H"),
-      iceAccumulation: series("wmoUnit:mm", "ice", 13, "PT6H"),
-      // Amounts come only for the first three days, in two halves.
-      snowfallAmount: {uom: "wmoUnit:mm", values: days.slice(0, 3).flatMap((day, i) => [7, 13].map((hour) => ({validTime: `${iso(at(i, hour))}/PT6H`, value: (day.snow ?? 0) * 5})))},
-    }},
     alerts: {features: alerts.map((properties) => ({properties: {status: "Actual", ...properties}}))},
   };
 }
 
 export const SNOWY = (now = "2027-01-12T11:20:00-05:00") => weatherFixture(now, [
   {high: 7, low: -1, chance: 20, text: "Partly Sunny"},
-  {high: 1, low: -4, chance: 90, snow: 9, gust: 72, text: "Snow"},
-  {high: -3, low: -9, chance: 60, snow: 2, feels: -15, text: "Snow Showers Likely"},
-  {high: -5, low: -11, feels: -17},
+  {high: 1, low: -4, chance: 90, text: "Snow"},
+  {high: -3, low: -9, chance: 60, text: "Snow Showers Likely"},
+  {high: -5, low: -11},
   {high: 4, low: -2},
   {high: 6, low: 1, chance: 40, text: "Chance Rain And Snow"},
   {high: 5, low: 0},

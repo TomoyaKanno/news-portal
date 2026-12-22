@@ -10,10 +10,10 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const out = path.join(root, "dist");
 const siteUrl = process.env.SITE_URL ?? "https://tomoyakanno.github.io/news-portal/";
 
-const {topics, log} = await loadContent(root);
+const {topics, log, note} = await loadContent(root);
 // The page is only as fresh as the topic that was checked longest ago.
 const checkedAt = topics.map((topic) => topic.checkedAt).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
-const site = {topics, log, checkedAt};
+const site = {topics, log, note, checkedAt};
 
 // Browsers keep files for ten minutes. A stamp that changes with their contents
 // means a page never runs with a mix of old and new ones.
@@ -28,7 +28,7 @@ await mkdir(path.join(out, "weather"));
 await mkdir(path.join(out, "fonts"));
 await writeFile(path.join(out, "index.html"), stamped(homePage(site)));
 await writeFile(path.join(out, "log/index.html"), stamped(logPage(site)));
-await writeFile(path.join(out, "weather/index.html"), stamped(weatherPage()));
+await writeFile(path.join(out, "weather/index.html"), stamped(weatherPage(site)));
 await writeFile(path.join(out, "feed.xml"), feed(site, siteUrl));
 const fonts = path.join(root, "node_modules/@fontsource-variable");
 await copyFile(path.join(fonts, "archivo/files/archivo-latin-wdth-normal.woff2"), path.join(out, "fonts/archivo.woff2"));
