@@ -7,7 +7,7 @@ The run is not the product. Nobody is waiting to hear how it went.
 ## Each morning
 
 1. **Read what stands.** For each folder in `stories/`, read `brief.json` and the newest dated file. Read the last entry in `log/` to see when the last successful check was.
-2. **Look for news since then.** Run the brief's `searches`, plus any private leads the scheduled task gives you. Follow up on anything in the story's `watch` list that is due.
+2. **Look for news since then.** Run the brief's `searches`, plus any private leads the scheduled task gives you. Leads are extra and miss things, so never let them replace the searches. Follow up on anything in the story's `watch` list that is due.
 3. **Decide, one story at a time.** Name the sentence in the current version that is now wrong, or the fact a reader would now be missing. Then check it against the brief's two lists. If you cannot name one, leave the story alone.
 4. **Confirm before you change anything.** Open the source. Prefer the company's or ministry's own words, or two outlets that did their own reporting. Ten outlets repeating one report are one source. If only one outlet has it, the story may say "X reports that…", never state it as fact.
 5. **Write a new version only if step 3 and step 4 both hold.** See below.

@@ -6,22 +6,81 @@
         "outcome": "first",
         "note": "Written from Rapidus’s own statement and the December 3 reports. The last real change was the split into two launch dates.",
         "set_aside": [
-          {"title": "Rapidus launches the DREAM digital twin platform", "url": "https://fourweekmba.com/ai-rapidus-unveils-a-digital-twin-fab-days-after-its-2nm-delay/", "reason": "A design tool. It moves no date."},
-          {"title": "Rapidus delays 2nm AI chip production to fiscal 2028", "url": "https://chipdispatch.com/articles/rapidus-delays-high-performance-2nm-ai-chips-to-fiscal-or-later", "reason": "Repeats the December 3 news the story already tells."}
+          {
+            "title": "Rapidus launches the DREAM digital twin platform",
+            "url": "https://fourweekmba.com/ai-rapidus-unveils-a-digital-twin-fab-days-after-its-2nm-delay/",
+            "reason": "A design tool. It moves no date."
+          },
+          {
+            "title": "Rapidus delays 2nm AI chip production to fiscal 2028",
+            "url": "https://chipdispatch.com/articles/rapidus-delays-high-performance-2nm-ai-chips-to-fiscal-or-later",
+            "reason": "Repeats the December 3 news the story already tells."
+          }
         ]
       },
       "rapidus-money": {
         "outcome": "first",
         "note": "Written from the ministry’s October papers and Rapidus’s funding announcements. A budget decision is due soon, so this story may change next.",
         "set_aside": [
-          {"title": "Japan pours $4B into Rapidus to boost semiconductor supply chain", "url": "https://techfundingnews.com/japan-rapidus-4b-funding-semiconductors/", "reason": "The April approval, already counted in the totals."}
+          {
+            "title": "Japan pours $4B into Rapidus to boost semiconductor supply chain",
+            "url": "https://techfundingnews.com/japan-rapidus-4b-funding-semiconductors/",
+            "reason": "The April approval, already counted in the totals."
+          }
         ]
       },
       "rapidus-customers": {
         "outcome": "first",
         "note": "Written around orders, not announcements. By that measure the last real change was Canon in March.",
         "set_aside": [
-          {"title": "Rapidus doubles its ecosystem to 37 partners", "url": "https://futurumgroup.com/insights/rapidus-doubles-its-ecosystem-can-core-challenge-tsmc-at-2nm/", "reason": "Partners help customers design chips. None is announced as a buyer."}
+          {
+            "title": "Rapidus doubles its ecosystem to 37 partners",
+            "url": "https://futurumgroup.com/insights/rapidus-doubles-its-ecosystem-can-core-challenge-tsmc-at-2nm/",
+            "reason": "Partners help customers design chips. None is announced as a buyer."
+          }
+        ]
+      }
+    }
+  },
+  {
+    "checked_at": "2026-12-22T15:14:33-05:00",
+    "stories": {
+      "rapidus-2nm": {
+        "outcome": "unchanged",
+        "note": "Nothing since December 3 moves a date or settles the SRAM question.",
+        "set_aside": [
+          {
+            "title": "TSMC in 2027: Intel, Samsung and Rapidus challenge its hold on chipmaking",
+            "url": "https://kalkine.com/news/technology/tsmc-nysetsm-in-2027-intel-samsung-and-rapidus-challenge-its-hold-on-advanced-chipmaking",
+            "reason": "Investment commentary that repeats the 2027 plan."
+          },
+          {
+            "title": "Rapidus splits its 2-nanometre chip rollout as AI customers raise the bar",
+            "url": "https://computing.net/rapidus-splits-its-2-nanometre-chip-rollout-as-ai-customers-raise-the-bar/",
+            "reason": "The December 3 news again."
+          }
+        ]
+      },
+      "rapidus-money": {
+        "outcome": "updated",
+        "note": "The reported draft budget puts a figure on what was only a request. Two outlets carry it, both from one Yomiuri report, so the story attributes it and does not state it as settled.",
+        "set_aside": [
+          {
+            "title": "Japan’s Rapidus lands $1.7 billion to chase 2nm chip production by 2027",
+            "url": "https://theoperatormagazine.com/tech/rapidus-1-7-billion-2nm-chip-production-2027-december-2026/",
+            "reason": "The February funding round, reported again in December."
+          }
+        ]
+      },
+      "rapidus-customers": {
+        "outcome": "unchanged",
+        "note": "No named company has placed a new order.",
+        "set_aside": [
+          {
+            "title": "Rapidus builds a digital twin of its 2nm fab with Nvidia",
+            "url": "https://enkitools.com/news/rapidus-builds-a-digital-twin-of-its-2nm-fab-with-nvidia-c49b0a",
+            "reason": "A partnership. It names no customer."
+          }
         ]
       }
     }
