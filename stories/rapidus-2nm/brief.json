@@ -1,0 +1,18 @@
+{
+  "id": "rapidus-2nm",
+  "topic": "Rapidus: making 2nm chips",
+  "question": "When will Rapidus mass-produce 2nm chips, and is it on track?",
+  "changes_the_story": [
+    "A new target date, or a target the company or the ministry drops or confirms",
+    "A technical milestone that was in doubt is reached or missed, such as working SRAM or a published yield",
+    "The design kit customers need is released, or its date moves",
+    "Mass production starts, or the first production chips ship"
+  ],
+  "leaves_it_alone": [
+    "More outlets repeating a delay the story already tells",
+    "New partners, tools or software platforms that do not move a date",
+    "Executives saying again that everything is on schedule",
+    "Opinion pieces, stock tips, job listings and pages that only mention Rapidus in a sidebar"
+  ],
+  "searches": ["Rapidus 2nm mass production", "Rapidus SRAM yield PDK", "ラピダス 量産 2ナノ"]
+}

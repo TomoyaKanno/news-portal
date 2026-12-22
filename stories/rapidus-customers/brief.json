@@ -1,0 +1,17 @@
+{
+  "id": "rapidus-customers",
+  "topic": "Rapidus: who is buying",
+  "question": "Which companies have actually ordered chips from Rapidus?",
+  "changes_the_story": [
+    "A named company orders test chips or production, or signs a contract to",
+    "A named customer pulls out, or moves its chip to another manufacturer",
+    "Rapidus gives a new, specific number of signed customers"
+  ],
+  "leaves_it_alone": [
+    "Design partners and suppliers joining: they help customers, they are not customers",
+    "Talks, interest and plans without an order",
+    "Agreements to cooperate or study something",
+    "Predictions about who might become a customer"
+  ],
+  "searches": ["Rapidus customer order 2nm", "ラピダス 顧客 受注 製造委託"]
+}

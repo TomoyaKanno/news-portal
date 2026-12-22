@@ -1,0 +1,29 @@
+[
+  {
+    "checked_at": "2026-12-22T15:20:00-05:00",
+    "stories": {
+      "rapidus-2nm": {
+        "outcome": "first",
+        "note": "Written from Rapidus’s own statement and the December 3 reports. The last real change was the split into two launch dates.",
+        "set_aside": [
+          {"title": "Rapidus launches the DREAM digital twin platform", "url": "https://fourweekmba.com/ai-rapidus-unveils-a-digital-twin-fab-days-after-its-2nm-delay/", "reason": "A design tool. It moves no date."},
+          {"title": "Rapidus delays 2nm AI chip production to fiscal 2028", "url": "https://chipdispatch.com/articles/rapidus-delays-high-performance-2nm-ai-chips-to-fiscal-or-later", "reason": "Repeats the December 3 news the story already tells."}
+        ]
+      },
+      "rapidus-money": {
+        "outcome": "first",
+        "note": "Written from the ministry’s October papers and Rapidus’s funding announcements. A budget decision is due soon, so this story may change next.",
+        "set_aside": [
+          {"title": "Japan pours $4B into Rapidus to boost semiconductor supply chain", "url": "https://techfundingnews.com/japan-rapidus-4b-funding-semiconductors/", "reason": "The April approval, already counted in the totals."}
+        ]
+      },
+      "rapidus-customers": {
+        "outcome": "first",
+        "note": "Written around orders, not announcements. By that measure the last real change was Canon in March.",
+        "set_aside": [
+          {"title": "Rapidus doubles its ecosystem to 37 partners", "url": "https://futurumgroup.com/insights/rapidus-doubles-its-ecosystem-can-core-challenge-tsmc-at-2nm/", "reason": "Partners help customers design chips. None is announced as a buyer."}
+        ]
+      }
+    }
+  }
+]

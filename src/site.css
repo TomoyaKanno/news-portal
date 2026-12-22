@@ -1,0 +1,103 @@
+/* Two marks carry the design, both borrowed from proofreading:
+   a blue pencil shows what changed, and dots underneath mean "let it stand".
+   Blue is never used for anything else. */
+@font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+@font-face { font-family: Literata; src: url(fonts/literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+
+:root {
+  color-scheme: light dark;
+  --paper: #ffffff; --ink: #18202f; --soft: #566178; --rule: #d3d9e4;
+  --pencil: #2445c9; --alert: #8c3b00; --alert-paper: #fff0df;
+  --head: Archivo, "Helvetica Neue", Arial, sans-serif;
+  --text: Literata, Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #161c29; --ink: #e9edf5; --soft: #a3aec2; --rule: #323c50; --pencil: #9db2ff; --alert: #ffc58a; --alert-paper: #3a2a1a; }
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); padding: 0 max(1.25rem, env(safe-area-inset-left)); overflow-wrap: break-word; }
+.masthead, main, footer { max-width: 66rem; margin-inline: auto; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: var(--soft); }
+a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+:focus-visible { outline: 3px solid var(--pencil); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.12; text-wrap: pretty; }
+ul, ol { padding: 0; list-style: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+.masthead { display: flex; align-items: baseline; justify-content: space-between; padding-block: 1.1rem .9rem; }
+.wordmark { font: 800 2rem/1 var(--head); font-stretch: 112%; letter-spacing: -.02em; text-decoration: underline dotted; text-decoration-thickness: .13em; text-underline-offset: .2em; text-decoration-color: currentColor; }
+.wordmark:hover { text-decoration-thickness: .13em; }
+nav { display: flex; gap: 1.25rem; font: 500 .9375rem/1.4 var(--head); }
+nav a { text-decoration: none; color: var(--soft); padding-block: .5rem; }
+nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .35em; text-decoration-color: currentColor; }
+
+.intro { padding-block: 1.5rem 2rem; }
+.intro h1 { font-size: 1.0625rem; font-weight: 500; line-height: 1.4; }
+.checked { color: var(--soft); font: 400 .9375rem/1.5 var(--head); }
+.checked.late { color: var(--alert); background: var(--alert-paper); padding: .6rem .8rem; margin-top: .6rem; border-radius: 4px; max-width: 44rem; }
+
+.topic { font: 600 .9375rem/1.4 var(--head); color: var(--soft); margin-bottom: .5rem; }
+.fresh { color: var(--pencil); margin-left: .75rem; }
+.summary { font-size: 1.125rem; line-height: 1.55; max-width: 38rem; }
+.story { border-top: 1px solid var(--rule); padding-block: 1.75rem 2.25rem; display: grid; gap: 1.5rem; }
+.story h2 { font-size: clamp(1.75rem, 1.35rem + 1.7vw, 2.6rem); font-weight: 700; font-stretch: 88%; letter-spacing: -.012em; margin-bottom: .75rem; }
+.story h2 a { text-decoration: none; }
+.story h2 a:hover { text-decoration: underline; text-decoration-thickness: .06em; }
+
+/* The blue pencil: old words struck, new words written in. */
+.edit { font-family: var(--head); font-size: 1.1875rem; line-height: 1.35; }
+.edit dt { font-size: .9375rem; font-weight: 500; color: var(--soft); margin-bottom: .3rem; }
+.edit del { text-decoration: line-through; text-decoration-color: var(--pencil); text-decoration-thickness: .13em; color: var(--soft); }
+.edit ins { text-decoration: none; color: var(--pencil); font-weight: 650; }
+.edit dd + dd { margin-top: .15rem; }
+.stands { font: 500 .9375rem/1.5 var(--head); margin-top: .9rem; text-decoration: underline dotted; text-decoration-thickness: .16em; text-underline-offset: .35em; }
+
+.full { padding-block: 1.5rem 1rem; display: grid; gap: 2.25rem; }
+.full h1 { font-size: clamp(2rem, 1.4rem + 2.9vw, 3.4rem); font-weight: 750; font-stretch: 86%; letter-spacing: -.018em; margin-bottom: 1rem; }
+.full h2, .desk h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .85rem; }
+.full > .latest { border-block: 1px solid var(--rule); padding-block: 1.25rem 1.5rem; }
+.why { margin-top: .9rem; font-size: 1rem; }
+.prose { max-width: 38rem; }
+.prose p + p { margin-top: 1.15rem; }
+.cites { font: 400 .8125rem/1.5 var(--head); color: var(--soft); }
+.cites a { display: inline-block; }
+.facts dl > div { padding-block: .7rem; border-top: 1px solid var(--rule); }
+.facts dt { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
+.watch li { padding-block: .7rem; border-top: 1px solid var(--rule); }
+.when { display: block; font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
+.timeline li { padding-block: .8rem; border-top: 1px solid var(--rule); }
+.timeline time { font: 600 .9375rem/1.4 var(--head); }
+.versions li { padding-block: .6rem; border-top: 1px solid var(--rule); }
+.old { margin-top: 1rem; background: var(--alert-paper); color: var(--alert); padding: .7rem .9rem; border-radius: 4px; font: 500 1rem/1.45 var(--head); }
+
+.desk { padding-block: 1.5rem 1rem; max-width: 44rem; display: grid; gap: 2.25rem; }
+.desk h1 { font-size: 2.25rem; font-weight: 750; font-stretch: 88%; margin-bottom: -1.5rem; }
+.desk h3 { font-size: 1rem; font-weight: 650; margin-block: 1rem .35rem; }
+.desk section > details { border-top: 1px solid var(--rule); padding-block: .7rem; }
+.desk section > details > ul { list-style: disc; padding-left: 1.2rem; }
+summary { font: 600 1rem/1.5 var(--head); cursor: pointer; padding-block: .2rem; }
+.checks > li { border-top: 1px solid var(--rule); padding-block: .4rem 1.1rem; }
+.verdict + .verdict { margin-top: 1rem; }
+.verdict > p:first-child { font: 500 1rem/1.5 var(--head); }
+.verdict strong { display: block; font-weight: 500; color: var(--soft); }
+.verdict strong.updated, .verdict strong.first { color: var(--pencil); }
+.verdict strong.failed { color: var(--alert); }
+.verdict summary { font-weight: 500; font-size: .9375rem; color: var(--soft); }
+.verdict li { padding-block: .4rem; font-size: 1rem; line-height: 1.5; }
+
+footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-block: 1.5rem 3rem; font: 400 .9375rem/1.55 var(--head); color: var(--soft); }
+footer p { max-width: 44rem; }
+footer p + p { margin-top: .7rem; }
+
+@media (min-width: 54rem) {
+  .story { grid-template-columns: minmax(0, 1fr) 17rem; gap: 3.5rem; }
+  .story .latest { padding-top: 1.9rem; }
+  .full { grid-template-columns: minmax(0, 38rem) minmax(0, 1fr); column-gap: 4.5rem; }
+  .full > * { grid-column: 1; }
+  .full > .latest, .full > .facts { grid-column: 2; }
+  .full > .latest { border-block: 0; padding-block: 1.75rem 0; }
+  .full > header, .full > .latest { grid-row: 1; }
+  .full > .prose, .full > .facts { grid-row: 2; }
+}

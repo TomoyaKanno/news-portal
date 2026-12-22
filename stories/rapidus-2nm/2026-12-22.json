@@ -1,0 +1,62 @@
+{
+  "kind": "first",
+  "changed_on": "2026-12-03",
+  "headline": "Rapidus still plans 2nm chips by March 2028, but its AI chips will come later",
+  "summary": "Simpler chips for cars and robots keep the original date. The high-performance chips meant for AI data centers now come in April 2028 at the earliest.",
+  "edit": {
+    "subject": "High-performance AI chips",
+    "was": "Second half of fiscal 2027",
+    "now": "Fiscal 2028 or later",
+    "sources": ["taiwannews", "biggo"]
+  },
+  "why": "One launch date became two, and the chips expected to matter most for AI took the later one.",
+  "body": [
+    {
+      "text": "Rapidus, the chipmaker backed by the Japanese government, still aims to start mass-producing 2-nanometer chips in the second half of fiscal 2027, which means between October 2027 and March 2028. The first ones are expected to be standard chips for products such as cars and robots.",
+      "sources": ["statement", "digitimes", "taiwannews"]
+    },
+    {
+      "text": "The harder chips have slipped. High-performance chips for AI data centers were due in the same window. They are now expected in fiscal 2028, which starts in April 2028, or later. The reason given is that customers keep raising their requirements as AI advances.",
+      "sources": ["taiwannews", "biggo"]
+    },
+    {
+      "text": "Rapidus has been careful about how it says this. News reports on December 3 attributed the two-stage plan to the company. Its own written statement that day said it had not announced the dates in the news, and repeated the fiscal 2027 target without mentioning a split.",
+      "sources": ["statement", "biggo"]
+    },
+    {
+      "text": "Memory is a known sticking point. In November, Bloomberg reported that Rapidus had not yet got its SRAM cells working, a step its sources said was needed by summer 2026 to stay on schedule. SRAM is the fast memory built into processors, and AI chips use a lot of it.",
+      "sources": ["xenospectrum", "biggo"]
+    },
+    {
+      "text": "Even the original date leaves Rapidus about two years behind. TSMC began mass-producing its own 2nm chips in late 2025.",
+      "sources": ["biggo"]
+    }
+  ],
+  "facts": [
+    {"label": "Standard 2nm chips", "value": "October 2027 to March 2028", "sources": ["statement", "digitimes"]},
+    {"label": "High-performance AI chips", "value": "April 2028 or later", "sources": ["biggo"]},
+    {"label": "Design kit for standard chips", "value": "Early 2027", "sources": ["biggo"]},
+    {"label": "Design kit for high-performance chips", "value": "Around 2028", "sources": ["biggo"]},
+    {"label": "Proof so far", "value": "Test transistors have worked since July 2025. SRAM is unconfirmed.", "sources": ["hre", "xenospectrum"]}
+  ],
+  "watch": [
+    {"what": "The standard design kit reaches customers, or doesn’t", "when": "Early 2027"},
+    {"what": "Rapidus shows working SRAM", "when": "No date given"},
+    {"what": "Mass production of standard chips begins", "when": "October 2027 to March 2028"}
+  ],
+  "timeline": [
+    {"date": "2025-07-18", "text": "Rapidus says its first 2nm test transistors work.", "sources": ["hre"]},
+    {"date": "2026-11-10", "text": "Bloomberg reports that the SRAM milestone was missed and the production deadline is at risk.", "sources": ["xenospectrum"]},
+    {"date": "2026-11-13", "text": "President Atsuyoshi Koike says production will start between the end of 2027 and early 2028.", "sources": ["asahi"]},
+    {"date": "2026-12-03", "text": "Reports say AI chips move to fiscal 2028 or later. Standard chips keep their date.", "sources": ["taiwannews", "biggo"]}
+  ],
+  "sources": {
+    "statement": {"publisher": "Rapidus statement", "title": "Statement on news reports about the start of mass production", "url": "https://www.rapidus.inc/news_topics/news-info/20261203-2/", "date": "2026-12-03", "language": "Japanese"},
+    "taiwannews": {"publisher": "Taiwan News", "title": "Japan’s Rapidus delays full-scale AI chip production to 2028", "url": "https://www.taiwannews.com.tw/news/6484202", "date": "2026-12-03"},
+    "biggo": {"publisher": "BigGo Finance", "title": "Japan's Rapidus pushes AI-grade 2nm mass production to fiscal 2028 or later, holds firm on fiscal 2027 for standard chips", "url": "https://finance.biggo.com/news/6a080cf0-8521-47a1-bb22-03fbdf2cd375", "date": "2026-12-03"},
+    "digitimes": {"publisher": "Digitimes", "title": "Rapidus expands alliance to 37 companies for 2nm mass production", "url": "https://www.digitimes.com/news/a20261209PD242/rapidus-2nm-design-production-ip.html", "date": "2026-12-10"},
+    "xenospectrum": {"publisher": "XenoSpectrum, citing Bloomberg", "title": "Rapidus Reportedly Behind on 2nm SRAM Cells, Putting Its ¥700 Billion Funding Plan in Focus", "url": "https://xenospectrum.com/en/rapidus-sram-delay-fy2027-funding/", "date": "2026-11-11"},
+    "asahi": {"publisher": "Asahi Shimbun", "title": "「2ナノ半導体」量産は27年暮れから28年頭　ラピダス社長が明言", "url": "https://news.yahoo.co.jp/articles/9f1fc9ca8f204bbbb6176551bd0d89dbab8d40dd", "date": "2026-11-13", "language": "Japanese"},
+    "hre": {"publisher": "Hokkaido Real Economy", "title": "ラピダスが2nm半導体試作品でトランジスタ動作確認", "url": "https://hre-net.com/pickup/84423/2/", "date": "2025-07-18", "language": "Japanese"}
+  }
+}
