@@ -1,0 +1,21 @@
+{
+  "headline": "A shared logbook for medical AI, and a shortcut to small rings that improve medicines",
+  "papers": [
+    {
+      "doi": "10.1038/s41586-026-11510-7",
+      "title": "A universal log for medical AI",
+      "author": "Ayush Noori",
+      "lab": "Marinka Zitnik",
+      "org": "Harvard Medical School",
+      "summary": "A proposed standard record for every use of medical AI, tried in the United States, Switzerland and Vietnam, showed one model getting worse during severe weather."
+    },
+    {
+      "doi": "10.1038/s41586-026-11516-1",
+      "title": "One-step azetidine synthesis by C(sp^3^)-H amination of free amines",
+      "author": "Yu-Kun Lin",
+      "lab": "Jin-Quan Yu",
+      "org": "Scripps Research",
+      "summary": "A one-step reaction makes azetidines, small rings that can improve medicines but were hard to produce, and helped make a non-opioid painkiller in two steps."
+    }
+  ]
+}

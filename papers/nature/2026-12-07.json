@@ -1,0 +1,21 @@
+{
+  "headline": "A high-end microscope that travels, and light that splits molecules to build new ones",
+  "papers": [
+    {
+      "doi": "10.1038/s41586-026-11504-5",
+      "title": "Modular, portable, high-end microscopy inside and outside the lab",
+      "author": "Michael Weber",
+      "lab": "Jan Huisken",
+      "org": "Morgridge Institute for Research",
+      "summary": "Flamingo, a portable microscope built from swappable parts, lets biologists take high-quality images of living samples in their own labs or in the field."
+    },
+    {
+      "doi": "10.1038/s41586-026-11502-7",
+      "title": "Photochemical deconstruction of alkenes into alkylating reagents",
+      "author": "Xiaohua Luo",
+      "lab": "Ming Joo Koh",
+      "org": "National University of Singapore",
+      "summary": "A light-driven reaction splits common compounds called alkenes and uses one of their carbons to form new bonds, giving simpler routes to complex bioactive molecules."
+    }
+  ]
+}

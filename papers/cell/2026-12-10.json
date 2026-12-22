@@ -1,0 +1,29 @@
+{
+  "headline": "How a jellyfish grows young again, and an AI that finds similar cancer patients",
+  "papers": [
+    {
+      "doi": "10.1016/j.cell.2026.10.048",
+      "title": "Genome reprogramming drives life cycle reversal and organismal rejuvenation",
+      "author": "Anastasia P. Grigorenko",
+      "lab": "Evgeny I. Rogaev",
+      "org": "Sirius University of Science and Technology",
+      "summary": "A jellyfish that can return to an earlier life stage does so by reprogramming its genes so body cells change type, and blocking one growth pathway triggers it."
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.024",
+      "title": "Catecholamines confer cuproptosis susceptibility for cancer therapy",
+      "author": "Zhihao Xu",
+      "lab": "Boyi Gan",
+      "org": "MD Anderson Cancer Center",
+      "summary": "In lab experiments, L-DOPA and dopamine, both approved drugs, raised a reactive form of copper in cancer cells and made radiation-resistant tumors respond better to radiotherapy."
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.017",
+      "title": "Learning patient similarity from tumor genomics for precision oncology",
+      "author": "Maha Shady",
+      "lab": "Eliezer M. Van Allen",
+      "org": "Harvard Medical School",
+      "summary": "An AI model finds cancer patients with genetically similar tumors and compares how they fared on treatment, which could guide care when no clear target exists."
+    }
+  ]
+}

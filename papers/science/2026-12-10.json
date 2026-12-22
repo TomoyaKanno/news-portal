@@ -1,0 +1,137 @@
+{
+  "headline": "Bread buried in the Amazon 750 years ago, and a plastic that carbon dioxide takes apart",
+  "papers": [
+    {
+      "doi": "10.1126/science.aee9865",
+      "title": "Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon",
+      "author": "Laura Pereira Furquim",
+      "org": "University of São Paulo",
+      "summary": "Buried breads show that Indigenous people in the Amazon were making and storing bread underground at least 750 years ago, and kept doing so through colonial times."
+    },
+    {
+      "doi": "10.1126/science.aei5158",
+      "title": "Evolution and maintenance of a transspecies color polymorphism in Midas cichlid fishes",
+      "author": "Ming Li",
+      "lab": "Axel Meyer",
+      "org": "University of Konstanz",
+      "summary": "Some gold-type Midas cichlid fish keep their drab young coloring and choose mates to match it, which mixes the color types and keeps them from becoming separate species."
+    },
+    {
+      "doi": "10.1126/science.aed6509",
+      "title": "Early-life conditions shape lifetime reproductive outcomes in a wild mammal",
+      "author": "Lauren Petrullo",
+      "org": "University of North Carolina at Chapel Hill",
+      "summary": "Wild red squirrels that had a hard start in life changed when they put effort into breeding, and ended up with about the same lifetime success as others."
+    },
+    {
+      "doi": "10.1126/science.aeh5125",
+      "title": "Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex",
+      "author": "Tao Hong",
+      "lab": "William R. Stauffer",
+      "org": "University of Pittsburgh",
+      "summary": "Monkeys solving a puzzle with many possible combinations kept track of the best result still within reach, and single neurons at the front of the brain reflected that calculation."
+    },
+    {
+      "doi": "10.1126/science.aeg1460",
+      "title": "Meta-decision-making in hierarchical planning",
+      "author": "Tianyuan Teng",
+      "lab": "Peter Dayan",
+      "org": "Max Planck Institute for Biological Cybernetics",
+      "summary": "In navigation tasks, people broke the problem into smaller parts more often when the map was larger, the route longer or the goal uncertain."
+    },
+    {
+      "doi": "10.1126/science.aej0828",
+      "title": "Decoupling the molecular origins of epilepsy and cognitive dysfunction in mTORC1-mediated disease",
+      "author": "James T. Okoh",
+      "lab": "Mauro Costa-Mattioli",
+      "org": "Altos Labs",
+      "summary": "In mice with a genetic form of epilepsy, seizures and memory problems arose by separate routes, and one gene-targeting drug reversed both and lengthened the animals’ lives."
+    },
+    {
+      "doi": "10.1126/science.aed1271",
+      "title": "A tumor-to-brainstem circuit drives sympathetic outflow and myelopoiesis in BAP1-deficient cancers",
+      "author": "Xupeng Yang",
+      "lab": "Qiang Gao",
+      "org": "Fudan University",
+      "summary": "In mice, tumors with a mutation in the BAP1 gene connect through nerves to the brainstem, which strains the heart; breaking that loop slowed tumor growth."
+    },
+    {
+      "doi": "10.1126/science.ads2079",
+      "title": "Distinct tricarboxylic acid cycle dependencies in normal lung tissue and lung adenocarcinoma",
+      "author": "Claudie Bosc",
+      "lab": "Navdeep S. Chandel",
+      "org": "Northwestern University",
+      "summary": "In animal experiments, removing one energy-making enzyme left healthy lungs unharmed but held back a common type of lung cancer, which depends on it more than normal tissue."
+    },
+    {
+      "doi": "10.1126/science.aei8587",
+      "title": "Androgen deprivation induces prostate epithelial ferroptosis",
+      "author": "Weiping Li",
+      "lab": "Michael M. Shen",
+      "org": "Columbia University",
+      "summary": "Without male hormones, healthy and cancerous prostate cells die by an iron-dependent process, work in mice and human tissue cultures shows, which may suggest new treatments."
+    },
+    {
+      "doi": "10.1126/science.aei9115",
+      "title": "Trehalose 6-phosphate-sensing proteins couple sucrose availability to plant growth",
+      "author": "Diana Reis-Barata",
+      "lab": "Elena Baena-González",
+      "org": "NOVA University Lisbon",
+      "summary": "Researchers found the proteins that sense when a plant has plenty of sugar and release a brake on growth; without them, plants grew poorly, especially their roots."
+    },
+    {
+      "doi": "10.1126/science.aed2894",
+      "title": "Cytoplasmic NLP7 nitrate sensor activates Ca^2+^-CPK-TOR circuitry to remodel shoot growth",
+      "author": "Yongqi Yu",
+      "lab": "Kun-Hsiang Liu",
+      "org": "Northwest A&F University",
+      "summary": "When nitrate reaches a plant’s shoots, a sensor protein sets off a calcium signal that speeds up growth there, which helps explain how this nutrient feeds crops."
+    },
+    {
+      "doi": "10.1126/science.aei5238",
+      "title": "Structural basis of CO_2_/HCO_3_^-^ perception by plant protein kinase heterodimer",
+      "author": "Toshiaki Hosaka",
+      "org": "RIKEN",
+      "summary": "A detailed structure shows how two plant proteins appear to sense carbon dioxide together, which leads leaves to close their pores when levels rise."
+    },
+    {
+      "doi": "10.1126/science.aei0873",
+      "title": "Coupling of electron-bifurcation modules powers aromatic ring reduction",
+      "author": "Lena Appel",
+      "lab": "Matthias Boll",
+      "org": "University of Freiburg",
+      "summary": "A giant enzyme complex lets a bacterium open up very stable carbon rings by linking two electron-sorting units, part of how microbes break down such pollutants."
+    },
+    {
+      "doi": "10.1126/science.aef3421",
+      "title": "CO_2_-driven chemical recycling of dynamic polymers",
+      "author": "Ru Qiao",
+      "lab": "Qi Zhang",
+      "org": "East China University of Science and Technology",
+      "summary": "A specially designed plastic falls apart into its building blocks when exposed to carbon dioxide, with no added solvent or catalyst, so it can be made again."
+    },
+    {
+      "doi": "10.1126/science.aee1827",
+      "title": "Uniformly strained stable phase-pure FAPbI_3_ perovskite photovoltaics",
+      "author": "Mostafa Othman",
+      "lab": "Christian M. Wolff",
+      "org": "EPFL",
+      "summary": "An additive that guides crystal growth made perovskite solar cells last longer: test cells kept 97 percent of their average peak output through 2,400 hours at 85°C."
+    },
+    {
+      "doi": "10.1126/science.aeg6262",
+      "title": "Mechanically assisted symmetry reconstruction for extraordinary piezoelectricity",
+      "author": "Jinhui Fan",
+      "lab": "Hui Li",
+      "org": "Harbin Institute of Technology",
+      "summary": "Pressing on crystals during processing gave a see-through material that converts extremely well between pressure and electricity, used in a wearable blood pressure and oxygen sensor."
+    },
+    {
+      "doi": "10.1126/science.aej9101",
+      "title": "Geometric-phase resonators",
+      "author": "Daria Smirnova",
+      "org": "Australian National University",
+      "summary": "Physicists built a device that resonates with light at a frequency that does not depend on its size or shape, which could make optical components more reliable."
+    }
+  ]
+}
