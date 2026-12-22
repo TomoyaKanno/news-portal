@@ -25,8 +25,9 @@ try {
   seen = JSON.parse(localStorage.getItem("stet-seen-blocks")) ?? [];
 } catch { /* private windows can refuse storage */ }
 const known = new Set(seen);
+const markOf = (block) => block.dataset.mark ?? block.id;
 for (const topic of document.querySelectorAll(".topic")) {
-  const ids = [...topic.querySelectorAll(".block")].map((block) => block.id);
+  const ids = [...topic.querySelectorAll(".block")].map(markOf);
   if (!ids.some((id) => known.has(id))) ids.forEach((id) => known.add(id));
 }
 const remember = () => {
@@ -35,15 +36,15 @@ const remember = () => {
   } catch { /* the mark is a nicety */ }
 };
 const mark = () => {
-  for (const block of blocks) block.querySelector(".fresh").hidden = known.has(block.id);
+  for (const block of blocks) block.querySelector(".fresh").hidden = known.has(markOf(block));
   for (const more of document.querySelectorAll(".more")) {
-    more.querySelector(":scope > summary .fresh").hidden = [...more.querySelectorAll(".block")].every((block) => known.has(block.id));
+    more.querySelector(":scope > summary .fresh").hidden = [...more.querySelectorAll(".block")].every((block) => known.has(markOf(block)));
   }
 };
 for (const block of blocks) {
   block.addEventListener("toggle", () => {
-    if (!block.open || known.has(block.id)) return;
-    known.add(block.id);
+    if (!block.open || known.has(markOf(block))) return;
+    known.add(markOf(block));
     remember();
   });
 }

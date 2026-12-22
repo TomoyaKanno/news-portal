@@ -1,4 +1,6 @@
 // Turns checked content into plain HTML pages. Every page works without scripts.
+import {JOURNAL_NAMES, journalOf} from "./papers.mjs";
+
 const SITE = "Stet";
 const TAGLINE = "A few things worth following, updated only when something real happens.";
 
@@ -21,7 +23,7 @@ function cites(item, sources) {
 const checkedLine = (checkedAt) => `<p class="checked" data-checked="${esc(checkedAt)}">Last checked ${checkTime.format(new Date(checkedAt))} Eastern.</p>`;
 
 const newsFooter = (root, checkedAt) => `${checkedLine(checkedAt)}
-    <p>${SITE} is a proofreader’s mark that means “let it stand”. Claude, an AI, checks the news each morning and adds a story only when something meaningful has happened. It works from the linked reports, which can be wrong, and so can it.</p>
+    <p>${SITE} is a proofreader’s mark that means “let it stand”. Claude, an AI, checks the news each morning and adds a story only when something meaningful has happened. It works from the linked reports, which can be wrong, and so can it. It lists every new paper it finds in three journals, using PubMed, and writes each summary from the paper’s abstract.</p>
     <p><a href="${root}feed.xml">RSS feed</a> <a href="${root}log/">Editor’s log</a></p>`;
 
 function layout({title, description, root, page, body, footer, script = "site.js"}) {
@@ -83,28 +85,59 @@ ${before ? `          <p class="thread">Before this: ${link(before)}</p>\n` : ""
       </details>`;
 }
 
-const SHOWN = 3; // the newest blocks in each topic; the rest wait behind "Show more"
+const SHOWN = 3; // the newest blocks in each section; the rest wait behind "Show more"
 
+// `blocks` are already markup.
 function renderBlocks(blocks) {
-  const render = (items) => items.map((block) => renderBlock(block, blocks)).join("\n");
   const older = blocks.slice(SHOWN);
   return `      <div class="blocks">
-${render(blocks.slice(0, SHOWN))}
+${blocks.slice(0, SHOWN).join("\n")}
 ${older.length === 0 ? "" : `      <details class="more">
         <summary><span class="closed">Show ${older.length} more</span><span class="opened">Show fewer</span><span class="fresh" hidden>New</span></summary>
-${render(older)}
+${older.join("\n")}
       </details>\n`}      </div>`;
 }
 
-export function homePage({topics, checkedAt}) {
+// PubMed writes H_2_O and ^13^C for lowered and raised characters.
+const scientific = (text) => esc(text).replace(/_([^_\s]+)_/g, "<sub>$1</sub>").replace(/\^([^^\s]+)\^/g, "<sup>$1</sup>");
+const DAYS = 30; // about two months of papers; older days stay in the repository
+
+// One block for each day of publication. Its mark changes when a late paper
+// joins, so the day counts as new again.
+function renderDay({date, headline, papers}) {
+  const journals = JOURNAL_NAMES.map((name) => ({name, list: papers.filter(({doi}) => journalOf(doi) === name)})).filter(({list}) => list.length > 0);
+  return `      <details class="block" id="papers-${date}" data-mark="papers-${date}-${papers.length}">
+        <summary>
+          <span class="when">${time(date)}<span class="fresh" hidden>New</span></span>
+          <h3>${esc(headline)} <span class="tally">${journals.map(({name, list}, i) => `${list.length}${i > 0 ? "" : list.length === 1 ? " paper" : " papers"} in ${name}`).join(", ")}</span></h3>
+        </summary>
+        <div class="inside">
+${journals.map(({name, list}) => `          <h4>${name}</h4>
+          <ul class="papers">
+${list.map(({doi, title, author, lab, org, summary}) => `            <li>
+              <p class="title"><a href="https://doi.org/${esc(doi)}">${scientific(title)}</a></p>
+              <p>${esc(summary)}</p>
+              <p class="who">${esc([author, lab && `${lab} lab`, org].filter(Boolean).join(", "))}</p>
+            </li>`).join("\n")}
+          </ul>`).join("\n")}
+        </div>
+      </details>`;
+}
+
+export function homePage({topics, science, checkedAt}) {
   return layout({
     title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
 ${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
       <h2>${esc(brief.name)}</h2>
       <p class="about">${esc(brief.about)}</p>
-${renderBlocks(blocks)}
-    </section>`).join("\n")}`,
+${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}
+    </section>`).join("\n")}
+    <section class="topic" id="science">
+      <h2>Frontier science</h2>
+      <p class="about">New research papers in the main Nature, Science and Cell, by the day they came out, each summed up in one sentence.</p>
+${renderBlocks(science.days.slice(0, DAYS).map(renderDay))}
+    </section>`,
   });
 }
 
@@ -153,7 +186,7 @@ export function weatherPage({note}) {
 const OUTCOME = {added: "Added to", nothing: "Left alone", failed: "Could not be checked"};
 
 export function logPage({topics, log, checkedAt}) {
-  const names = Object.fromEntries(topics.map((topic) => [topic.id, topic.brief.name]));
+  const names = {science: "Frontier science", ...Object.fromEntries(topics.map((topic) => [topic.id, topic.brief.name]))};
   const rules = topics.map(({brief}) => `        <details>
           <summary>${esc(brief.name)}</summary>
           <h3>Adds a story</h3>

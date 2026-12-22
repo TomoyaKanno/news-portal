@@ -27,7 +27,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
+const expected = (page) => (page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a", "#science .papers .title a", "#science .papers .who"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -162,6 +162,10 @@ await late.locator(".block summary").first().click();
 await late.waitForFunction((id) => JSON.parse(localStorage.getItem("stet-seen-blocks")).includes(id), newest, {timeout: 5000}).catch(() => problems.push("home: opening a block is not remembered"));
 await late.reload();
 if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: a block that was read is still marked as new");
+// A paper that joins a day already read makes that day new again.
+await late.evaluate(() => localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).map((item) => (item === document.querySelector("#science .block").dataset.mark ? item.replace(/\d+$/, "0") : item)))));
+await late.reload();
+if (await late.locator("#science .block:first-child .fresh:visible").count() !== 1) problems.push("home: a day that gained a paper is not marked as new");
 await late.goto("about:blank");
 await late.goto(`${origin}#${newest}`);
 if (await late.locator(".block[open]").count() !== 1) problems.push("home: a link to a block does not open it");

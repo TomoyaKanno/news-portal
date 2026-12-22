@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {blockProblems, logProblems, sharedNameProblems} from "../src/content.mjs";
+import {journalOf, paperProblems, repeatedPapers} from "../src/papers.mjs";
 import {esc} from "../src/render.mjs";
 
 const ID = "2027-01-04-first-order";
@@ -68,4 +69,28 @@ test("the log needs a verdict and a note, in order and in real time", () => {
 
 test("text from the web cannot become markup", () => {
   assert.equal(esc(`<img src=x onerror="a('b')">`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;");
+});
+
+const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", summary: "It found a thing.", ...changes});
+const day = (...papers) => ({date: "2027-01-06", headline: "A finding, and another", papers});
+
+test("only the main journals are listed", () => {
+  assert.equal(journalOf("10.1038/s41586-026-11422-6"), "Nature");
+  assert.equal(journalOf("10.1126/science.aeg3072"), "Science");
+  assert.equal(journalOf("10.1016/j.cell.2026.11.031"), "Cell");
+  // Nature Medicine, Nature's news pages, Science Advances, Cell Reports, Cancer Cell
+  for (const doi of ["10.1038/s41591-026-01234-5", "10.1038/d41586-026-04144-2", "10.1126/sciadv.abc1234", "10.1016/j.celrep.2026.11.031", "10.1016/j.ccell.2026.11.031"]) assert.equal(journalOf(doi), undefined);
+  assert.match(paperProblems(day(paper({doi: "10.1126/sciadv.abc1234"})), "2027-01-07").join(), /not from the main/);
+});
+
+test("a draft paper cannot be published, and a finished one can", () => {
+  assert.deepEqual(paperProblems(day(paper()), "2027-01-07"), []);
+  assert.match(paperProblems(day(paper({summary: "", org: ""})), "2027-01-07").join(), /organization.*summary/);
+  assert.match(paperProblems(day(paper({summary: `${"word ".repeat(31).trim()}.`})), "2027-01-07").join(), /at most 30 words/);
+  assert.match(paperProblems(day(paper()), "2027-01-05").join(), /in the future/);
+});
+
+test("a paper is listed once", () => {
+  assert.deepEqual(repeatedPapers([day(paper()), day(paper({doi: "10.1126/science.aeg3072"}))]), []);
+  assert.match(repeatedPapers([day(paper()), day(paper())]).join(), /listed twice/);
 });

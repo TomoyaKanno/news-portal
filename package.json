@@ -9,6 +9,7 @@
     "test": "node --test",
     "build": "node scripts/build.mjs",
     "smoke": "node scripts/smoke.mjs",
+    "papers": "node scripts/papers.mjs",
     "release": "node scripts/release.mjs"
   },
   "devDependencies": {

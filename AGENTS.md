@@ -4,6 +4,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 
 - The blocks are the product. The morning run, the log and the code exist to serve them.
 - Do not add features that report activity. "Nothing changed" must never reach the reader as a message.
+- Frontier science is a complete list, not a selection: every research paper in the main *Nature*, *Science* and *Cell*, one block per day of publication. `src/papers.mjs` holds its rules. Drafts come from `npm run papers`, so titles and links are never typed by hand.
 - One topic is one segment. Do not split a topic into several stories.
 - `src/content.mjs` is the one place that decides whether content is valid. Put new content rules there, with a test.
 - Published blocks are permanent. The only edit they can receive is a `correction`.

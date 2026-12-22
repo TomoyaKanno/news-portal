@@ -2,6 +2,7 @@
 // rules in EDITOR.md. The site is only ever built from content that passed.
 import {readdir, readFile} from "node:fs/promises";
 import path from "node:path";
+import {loadPapers, paperProblems, repeatedPapers} from "./papers.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const BLOCK = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -162,11 +163,16 @@ export async function loadContent(root) {
   const note = await readJson(path.join(root, "weather/note.json"));
   problems.push(...noteProblems(note).map((problem) => `weather note: ${problem}`));
 
+  const science = {id: "science", days: await loadPapers(path.join(root, "papers"))};
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
+  for (const day of science.days) problems.push(...paperProblems(day, today).map((problem) => `papers/${day.date}: ${problem}`));
+  problems.push(...repeatedPapers(science.days));
+
   // A failed check does not count: the page must not claim a topic was looked at.
-  for (const topic of topics) {
+  for (const topic of [...topics, science]) {
     topic.checkedAt = log.findLast((entry) => topic.id in (entry.topics ?? {}) && entry.topics[topic.id].outcome !== "failed")?.checked_at;
     if (!topic.checkedAt) problems.push(`${topic.id}: never checked, so it cannot be published`);
   }
   if (problems.length > 0) throw new Error(`Content problems:\n  ${problems.join("\n  ")}`);
-  return {topics, log, note};
+  return {topics, science, log, note};
 }

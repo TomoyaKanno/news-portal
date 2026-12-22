@@ -1,0 +1,171 @@
+{
+  "headline": "Batteries you can eat, plastic from the air, and a rock from the Moon’s mantle",
+  "papers": [
+    {
+      "doi": "10.1126/science.aeg9511",
+      "title": "A stalled 100,000-year-old human expansion wave out of Africa",
+      "author": "Jeffrey I. Rose",
+      "org": "Universidade do Algarve",
+      "summary": "Stone tools in Oman point to early humans who left Africa more than 80,000 years ago and disappeared when the climate dried out."
+    },
+    {
+      "doi": "10.1126/science.aeb4028",
+      "title": "Repeated evolution of sociality is associated with reduced mutation rates in spiders",
+      "author": "Jilong Ma",
+      "lab": "Mikkel Heide Schierup",
+      "org": "Aarhus University",
+      "summary": "Spiders that evolved to live in groups have about half the mutation rate of their relatives, the opposite of what a leading theory predicts."
+    },
+    {
+      "doi": "10.1126/science.aej0732",
+      "title": "RNA-guided type III-E CRISPR-Cas protease activates a pore-forming antiphage defense",
+      "author": "Jiancheng An",
+      "lab": "Kazuki Kato",
+      "org": "Institute of Science Tokyo",
+      "summary": "When this bacterial defense spots a virus’s RNA, it cuts a protein that punches holes in the cell, killing it before the virus can spread."
+    },
+    {
+      "doi": "10.1126/science.aef0738",
+      "title": "mRNAs undergo 5' nucleotide additions in response to UTP fluctuations",
+      "author": "Jianheng Fox Liu",
+      "lab": "Samie R. Jaffrey",
+      "org": "Weill Cornell Medicine",
+      "summary": "Cells add extra letters to the front of their genetic messages when one building block is plentiful, and this turns up gene activity."
+    },
+    {
+      "doi": "10.1126/science.aee6948",
+      "title": "Tyrosine halogenation converts α-defensins into potent immunomodulators",
+      "author": "Alessandro Foti",
+      "lab": "Arturo Zychlinsky",
+      "org": "Max Planck Institute for Infection Biology",
+      "summary": "Bleach-like chemicals made by immune cells turn a germ-killing peptide into a signal that steers the immune response."
+    },
+    {
+      "doi": "10.1126/science.aef6278",
+      "title": "Polyamine dysregulation causes resistance to sodium channel-targeting antiseizure medications",
+      "author": "Kunihiko Araki",
+      "lab": "Heinz Beck",
+      "org": "University of Bonn",
+      "summary": "A natural chemical that builds up in some people with epilepsy keeps common drugs from working, and correcting it restored their effect in lab models."
+    },
+    {
+      "doi": "10.1126/science.aeb4238",
+      "title": "Mutant IDH silences GSX2 to reprogram neural progenitor cell fate and promote gliomagenesis",
+      "author": "Yi Xiao",
+      "lab": "Samuel K. McBrayer",
+      "org": "UT Southwestern Medical Center",
+      "summary": "A mutation common in some brain tumors pushes young brain cells toward cancer by silencing one gene, and restoring that gene held tumors back in mice."
+    },
+    {
+      "doi": "10.1126/science.aee0783",
+      "title": "Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD",
+      "author": "Teng Han",
+      "lab": "Charles L. Sawyers",
+      "org": "Memorial Sloan Kettering Cancer Center",
+      "summary": "When prostate cancer cells lose contact signals from their surroundings, they can turn into a type that resists hormone therapy."
+    },
+    {
+      "doi": "10.1126/science.aec8672",
+      "title": "Eating battery noodles for in-body power",
+      "author": "Xinheng Yan",
+      "lab": "Huisheng Peng",
+      "org": "Fudan University",
+      "summary": "Noodles with batteries inside can be swallowed, attach to implants in the gut and power them, which could avoid surgery to replace batteries."
+    },
+    {
+      "doi": "10.1126/science.ads9600",
+      "title": "Lander observations of a rock with centimeter-sized olivine clasts sourced from the lunar mantle",
+      "author": "Makiko Ohtake",
+      "org": "Okayama University",
+      "summary": "Japan’s Moon lander studied a rock whose crystals appear to come from the mantle, a rare direct look at the Moon’s interior."
+    },
+    {
+      "doi": "10.1126/science.aej3898",
+      "title": "Climate controls bedrock river concavity",
+      "author": "Adam G. G. Smith",
+      "lab": "Jingtao Lai",
+      "org": "University of Glasgow",
+      "summary": "Worldwide data suggest that climate, and hardly at all the movement of Earth’s crust, sets the shape of rivers that cut through rock."
+    },
+    {
+      "doi": "10.1126/science.adz3871",
+      "title": "Alkylotrophic methanogenesis imparts a heavy carbon isotope signature on subsurface methane",
+      "author": "Ling Li",
+      "lab": "Lei Cheng",
+      "org": "Biogas Institute of the Ministry of Agriculture and Rural Affairs, China",
+      "summary": "A microbe that turns underground oil into methane leaves an unusual carbon signature, which may explain gas deposits that had puzzled geologists."
+    },
+    {
+      "doi": "10.1126/science.aeg3072",
+      "title": "Supramolecular plastics from carbon dioxide",
+      "author": "Yang Hong",
+      "lab": "Takuzo Aida",
+      "org": "The University of Tokyo",
+      "summary": "Carbon dioxide, even straight from the air, forms a plastic within seconds when mixed with simple compounds, which can then be recovered and reused."
+    },
+    {
+      "doi": "10.1126/science.aek3450",
+      "title": "High-specific-power lead-free nonlinear pyroelectric generator",
+      "author": "Moiz Khalil",
+      "lab": "Emmanuel Defay",
+      "org": "Luxembourg Institute of Science and Technology",
+      "summary": "A lead-free device turns swings in waste heat into electricity, with nearly twice the power per kilogram of the best lead-based one."
+    },
+    {
+      "doi": "10.1126/science.aec6639",
+      "title": "Three-dimensional electron diffraction reveals gas adsorption evolution of flexible zeolites",
+      "author": "Yuanhao Li",
+      "lab": "Zhongmin Liu",
+      "org": "Dalian Institute of Chemical Physics",
+      "summary": "A new electron-imaging method shows how porous minerals flex as they soak up gas, which could guide better materials for capturing it."
+    },
+    {
+      "doi": "10.1126/science.adw7532",
+      "title": "Signatures of superconductivity near reentrant and fractional quantum anomalous Hall insulators",
+      "author": "Fan Xu",
+      "lab": "Tingxin Li",
+      "org": "Shanghai Jiao Tong University",
+      "summary": "Two slightly twisted sheets of an ultrathin material show signs of superconductivity right beside exotic states where electrons act as if split into fractions."
+    },
+    {
+      "doi": "10.1126/science.adx9157",
+      "title": "Direct real-space imaging of sign-reversal superconducting state by scanning Josephson tunneling",
+      "author": "Tianheng Wei",
+      "lab": "Jian Wang",
+      "org": "Peking University",
+      "summary": "Atom-scale imaging of iron-based superconductors supports one explanation of how their electrons pair up, a long-debated question."
+    },
+    {
+      "doi": "10.1126/science.adx4103",
+      "title": "Non-Landau quasiparticles in strain-tuned Sr_2_RuO_4_",
+      "author": "A. Hunter",
+      "lab": "F. Baumberger",
+      "org": "University of Geneva",
+      "summary": "When a metal is squeezed to a tipping point, its electrons scatter in an unusual way but still behave like well-defined particles."
+    },
+    {
+      "doi": "10.1126/science.aej8867",
+      "title": "Strongly coupled ultracompressed self-cavity plasmon polaritons at millikelvin temperatures",
+      "author": "Luojia Zhang",
+      "lab": "Valla Fatemi",
+      "org": "Cornell University",
+      "summary": "A new setup traps very low-frequency light with electrons in graphene near absolute zero, opening a way to study materials altered by trapped light."
+    },
+    {
+      "doi": "10.1126/science.aek1747",
+      "title": "Phase locking nuclear spins in silicon with spin-orbit coupling",
+      "author": "Habitamu Y. Walelign",
+      "lab": "John M. Nichol",
+      "org": "University of Rochester",
+      "summary": "Physicists made the nuclei of silicon atoms line up in step using only the chip’s own electrons, a possible tool for quantum computers."
+    },
+    {
+      "doi": "10.1038/s41586-026-11536-x",
+      "title": "Descriptor-guided coordination engineering for perovskite–CIGS tandems",
+      "author": "Zhongyang Zhang",
+      "lab": "Qi Chen",
+      "org": "Beijing Institute of Technology",
+      "summary": "Machine learning helped pick an additive that brings a flexible two-layer solar cell to a certified efficiency of 27 percent."
+    }
+  ]
+}

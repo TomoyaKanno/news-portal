@@ -11,13 +11,15 @@ A news page for people who follow a few things closely and don't want a daily re
 1. Every morning a scheduled Claude run looks for news on each topic, following [EDITOR.md](EDITOR.md).
 2. It compares what it finds with the blocks already there and the topic's own rules for what counts. Usually nothing does, and only the "last checked" time moves.
 3. When something has happened, it adds one block with its sources. Published blocks are never rewritten, only corrected.
-4. It reads the week's forecast and writes the day's weather note.
-5. GitHub checks the content, builds the site, opens every page in a browser and publishes only if all of that works.
+4. It lists the new research papers in *Nature*, *Science* and *Cell* from PubMed, each with a one-sentence summary.
+5. It reads the week's forecast and writes the day's weather note.
+6. GitHub checks the content, builds the site, opens every page in a browser and publishes only if all of that works.
 
 | Location | Contents |
 | --- | --- |
 | `topics/<topic>/brief.json` | What the topic is, and what does and does not earn a block |
 | `topics/<topic>/blocks/` | One file per development |
+| `papers/<date>.json` | Research papers in *Nature*, *Science* and *Cell* published that day |
 | `log/` | What each morning looked at and decided |
 | `weather/note.json` | This morning's weather note and its color |
 | `src/`, `scripts/` | Content rules, page templates, build and checks |

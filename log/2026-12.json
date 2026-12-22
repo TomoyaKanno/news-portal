@@ -57,5 +57,14 @@
       "outcome": "written",
       "note": "Yellow. The storm will disrupt Christmas Eve travel and may flood low roads, but it starts Wednesday night, so there is still a day to plan around it."
     }
+  },
+  {
+    "checked_at": "2026-12-22T17:33:08-05:00",
+    "topics": {
+      "science": {
+        "outcome": "added",
+        "note": "New section. The first 54 papers, published December 16 to 18: 30 in Nature, 20 in Science and 4 in Cell."
+      }
+    }
   }
 ]

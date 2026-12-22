@@ -1,0 +1,21 @@
+{
+  "headline": "A scan that spots aged cells in tumors, and sensors that watch the brain learn",
+  "papers": [
+    {
+      "doi": "10.1016/j.cell.2026.11.032",
+      "title": "First-in-class positron emission tomography tracer for in vivo imaging of senescence",
+      "author": "Jonathan Cotton",
+      "lab": "Bernd J. Pichler",
+      "org": "University of Tübingen",
+      "summary": "A new PET scan tracer lights up aged cells that have stopped dividing inside tumors, and early trial results match what tissue samples show."
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.033",
+      "title": "Red-shifted chemigenetic glutamate indicators for recording multiplexed neural computation",
+      "author": "Nikki Tjahjono",
+      "lab": "Lin Tian",
+      "org": "Max Planck Florida Institute for Neuroscience",
+      "summary": "New red-glowing sensors track the brain signal glutamate alongside dopamine in living animals, and show that learning ties the two together to drive motivation."
+    }
+  ]
+}

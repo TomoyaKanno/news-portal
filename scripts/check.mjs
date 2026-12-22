@@ -21,7 +21,7 @@ const withoutCorrection = ({correction, sources, ...rest}) => {
 };
 
 try {
-  const {topics} = await loadContent(root);
+  const {topics, science} = await loadContent(root);
   let known = true;
   try {
     git("rev-parse", "--verify", `${base}^{commit}`);
@@ -36,8 +36,13 @@ try {
     if (!existsSync(path.join(root, file))) problems.push(`${file} was removed`);
     else if (!isDeepStrictEqual(withoutCorrection(JSON.parse(git("show", `${base}:${file}`))), withoutCorrection(JSON.parse(await readFile(path.join(root, file), "utf8"))))) problems.push(`${file} was rewritten`);
   }
+  // A day's papers may grow when one is found late, but never shrink.
+  for (const file of known ? git("ls-tree", "--name-only", base, "papers/").split("\n").filter(Boolean) : []) {
+    const kept = existsSync(path.join(root, file)) ? await readFile(path.join(root, file), "utf8") : "";
+    for (const {doi} of JSON.parse(git("show", `${base}:${file}`)).papers) if (!kept.includes(`"${doi}"`)) problems.push(`${doi} was removed from ${file}`);
+  }
   if (problems.length > 0) throw new Error(`Published blocks are permanent. Add a new block, or a correction:\n  ${problems.join("\n  ")}`);
-  console.log(`${topics.length === 1 ? "1 topic passes" : `${topics.length} topics pass`}.`);
+  console.log(`Content passes: ${topics.length} topics, ${science.days.flatMap(({papers}) => papers).length} papers.`);
 } catch (error) {
   console.error(error.message);
   process.exit(1);
