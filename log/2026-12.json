@@ -115,5 +115,55 @@
         "note": "56 papers published December 7 to 10, from a one-time search back to December 7: 31 in Nature, 17 in Science and 8 in Cell."
       }
     }
+  },
+  {
+    "checked_at": "2026-12-22T18:19:13-05:00",
+    "topics": {
+      "boeing": {
+        "outcome": "nothing",
+        "note": "Reports that the 777X is now headed for 2028 rest on the same Emirates and Lufthansa news as the last block, and no new date from Boeing was found.",
+        "set_aside": [
+          {
+            "title": "Boeing 777X deliveries now only expected in 2028",
+            "url": "https://onemileatatime.com/news/boeing-777x-delay/",
+            "reason": "The date is what the two airlines expect, which the last block already covers. Boeing had not announced one."
+          },
+          {
+            "title": "India says the final Air India 171 crash report will be made public",
+            "url": "https://www.airlineratings.com/articles/air-india-171-final-crash-report-will-be-made-public-but-india-wont-say-when",
+            "reason": "No release date, and no new finding about the aircraft."
+          },
+          {
+            "title": "FAA adds the 737 to Boeing’s Everett factory approval",
+            "url": "https://migflug.com/afterburner/boeing-737-north-line-everett-faa-production-certificate-2026/",
+            "reason": "From November. A second place to build the 737, but the monthly rate did not change."
+          }
+        ]
+      },
+      "rapidus": {
+        "outcome": "nothing",
+        "note": "No cabinet decision on the budget, no bank loan and no customer order was found.",
+        "set_aside": [
+          {
+            "title": "Draft budget includes a ¥550 billion loan guarantee for Rapidus",
+            "url": "https://japanreacts.com/2026/12/19/japan-to-earmark-%C2%A51-9-trillion-for-chipmaker-rapidus-and-domestic-ai-noetra-in-fy2027-budget/",
+            "reason": "Adds an amount to the guarantees the December 19 block already mentions."
+          },
+          {
+            "title": "Rapidus shows a prototype package with eight memory stacks",
+            "url": "https://www.trendforce.com/news/2026/12/14/news-rapidus-advances-600mm-panel-level-packaging-unveils-prototype-with-eight-hbm-stacks-reportedly-from-micron/",
+            "reason": "A prototype. It names no customer order and moves no date."
+          }
+        ]
+      },
+      "science": {
+        "outcome": "nothing",
+        "note": "PubMed’s 74 records from the last ten days held no research paper that was not already listed."
+      }
+    },
+    "weather": {
+      "outcome": "written",
+      "note": "Yellow. The storm will disrupt Christmas Eve travel and may flood low roads, but forecasters expect mostly minor flooding in the city and Wednesday is still open for travel."
+    }
   }
 ]
