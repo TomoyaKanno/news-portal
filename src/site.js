@@ -1,4 +1,4 @@
-// Three small helps. The pages read fine without any of them.
+// Three small helps. The page reads fine without any of them.
 const day = 86_400_000;
 
 // Say how long ago the last check was, and warn when the mornings have stopped:
@@ -11,24 +11,41 @@ for (const line of document.querySelectorAll("[data-checked]")) {
   const clock = checked.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
   if (age > 2 * day) {
     line.classList.add("late");
-    line.textContent = `The morning check has not run for ${Math.floor(age / day)} days, so these stories may be out of date. ${line.textContent}`;
+    line.textContent = `The morning check has not worked for ${Math.floor(age / day)} days, so something may be missing here. ${line.textContent}`;
+    document.querySelector("main").prepend(line); // the footer is too easy to miss
   } else if (days === 0) line.textContent = `Last checked today at ${clock}.`;
   else if (days === 1) line.textContent = `Last checked yesterday at ${clock}.`;
 }
 
-// Point out stories that changed since this browser last opened them.
+// Mark blocks added since this browser first came here, until they are opened.
+const blocks = [...document.querySelectorAll(".block")];
 let seen = null;
 try {
-  seen = JSON.parse(localStorage.getItem("stet-seen"));
+  seen = JSON.parse(localStorage.getItem("stet-seen-blocks"));
 } catch { /* private windows can refuse storage */ }
-const known = seen ?? {};
-for (const story of document.querySelectorAll("[data-story]")) {
-  const {story: id, version} = story.dataset;
-  if (!version) continue;
-  const badge = story.querySelector(".fresh");
-  if (badge && seen && known[id] !== version) badge.hidden = false;
-  if (!badge || !seen) known[id] = version;
+const known = new Set(seen ?? blocks.map((block) => block.id));
+const remember = () => {
+  try {
+    localStorage.setItem("stet-seen-blocks", JSON.stringify([...known]));
+  } catch { /* the mark is a nicety */ }
+};
+for (const block of blocks) {
+  const mark = block.querySelector(".fresh");
+  mark.hidden = known.has(block.id);
+  block.addEventListener("toggle", () => {
+    if (!block.open || known.has(block.id)) return;
+    known.add(block.id);
+    remember();
+  });
 }
-try {
-  localStorage.setItem("stet-seen", JSON.stringify(known));
-} catch { /* the badge is a nicety */ }
+if (blocks.length > 0) remember();
+
+// A link to a block opens it.
+const openTarget = () => {
+  const target = document.getElementById(location.hash.slice(1));
+  if (!target?.matches(".block")) return;
+  target.open = true;
+  target.scrollIntoView({block: "start"});
+};
+addEventListener("hashchange", openTarget);
+openTarget();

@@ -2,31 +2,31 @@
 
 [Open the site](https://tomoyakanno.github.io/news-portal/)
 
-A news page for people who follow a few things closely and don't want a daily report about them. Each topic has one story that says where things stand now. It changes only when the facts do.
+A news page for people who follow a few things closely and don't want a daily report about them. Each topic is one running list of major developments, collapsed to their headlines. A new one appears only when something meaningful happens.
 
 *Stet* is a proofreader's mark. It means "let it stand".
 
 ## How it works
 
-1. Every morning a scheduled Claude run reads each story and looks for news, following [EDITOR.md](EDITOR.md).
-2. It compares what it finds with the story's own rules for what counts as a change. Usually nothing does, and only the "last checked" time moves.
-3. When something has changed, it adds a new version of the story with its sources. Earlier versions stay readable.
+1. Every morning a scheduled Claude run looks for news on each topic, following [EDITOR.md](EDITOR.md).
+2. It compares what it finds with the blocks already there and the topic's own rules for what counts. Usually nothing does, and only the "last checked" time moves.
+3. When something has happened, it adds one block with its sources. Published blocks are never rewritten, only corrected.
 4. GitHub checks the content, builds the site, opens every page in a browser and publishes only if all of that works.
 
 | Location | Contents |
 | --- | --- |
-| `stories/<id>/brief.json` | What the story is about, and what does and does not change it |
-| `stories/<id>/<date>.json` | One version of the story. The newest is the current one. |
+| `topics/<topic>/brief.json` | What the topic is, and what does and does not earn a block |
+| `topics/<topic>/blocks/` | One file per development |
 | `log/` | What each morning looked at and decided |
 | `src/`, `scripts/` | Content rules, page templates, build and checks |
 
-The stories live on `main` next to the code, because every version is meant to be kept and read. The built site is never committed.
+The blocks live on `main` next to the code, because every one is meant to be kept and read. The built site is never committed.
 
 ## Common changes
 
-**Follow something new.** Add a folder in `stories/` with a `brief.json`. Keep the question narrow: "When will Rapidus make 2nm chips?" works, "semiconductors" does not. The first version needs a file named after its date and an entry in the log.
+**Follow something new.** Add a folder in `topics/` with a `brief.json`, at least one block, and an entry in the log.
 
-**Too many updates, or too few.** Edit `changes_the_story` and `leaves_it_alone` in that story's brief.
+**Too many blocks, or too few.** Edit `adds_a_block` and `leaves_it_alone` in the topic's brief.
 
 **Stop following something.** Delete its folder.
 

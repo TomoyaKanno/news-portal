@@ -1,0 +1,34 @@
+{
+  "happened_on": "2026-02-27",
+  "added_on": "2026-12-22",
+  "headline": "The government and 32 companies put ¥267.6 billion into Rapidus",
+  "body": [
+    {
+      "text": "The government bought ¥100 billion of shares, and 32 companies put in ¥167.6 billion. They include Canon, Fujitsu, NTT, SoftBank and Sony.",
+      "sources": [
+        "february"
+      ]
+    },
+    {
+      "text": "Rapidus also said it was in talks with more than 60 potential customers, most of them outside Japan.",
+      "sources": [
+        "biggo-february"
+      ]
+    }
+  ],
+  "sources": {
+    "february": {
+      "publisher": "Rapidus",
+      "title": "Rapidus Secures 267.6 Billion Yen in Funding from Japan Government and Private Sector Companies",
+      "url": "https://www.rapidus.inc/en/news_topics/information/rapidus-secures-267-6-billion-yen-in-funding-from-japan-government-and-private-sector-companies/",
+      "date": "2026-02-27"
+    },
+    "biggo-february": {
+      "publisher": "BigGo Finance",
+      "title": "ラピダス、2ナノ量産へ顧客60社超と試作 小池社長「まだ1合目」と厳しい現実",
+      "url": "https://finance.biggo.jp/news/YS3snpwBq7sy_YQMelUR",
+      "date": "2026-02-27",
+      "language": "Japanese"
+    }
+  }
+}

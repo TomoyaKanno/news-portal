@@ -1,0 +1,40 @@
+{
+  "happened_on": "2026-04-11",
+  "added_on": "2026-12-22",
+  "headline": "The government approves another ¥631.5 billion for Rapidus",
+  "body": [
+    {
+      "text": "The money, about $4 billion, pays for research and test production in the year to March 2027. It brought government research support to about $15 billion.",
+      "sources": [
+        "tfn",
+        "reuters"
+      ]
+    },
+    {
+      "text": "In June the government also bought another ¥150 billion of shares.",
+      "sources": [
+        "june"
+      ]
+    }
+  ],
+  "sources": {
+    "tfn": {
+      "publisher": "Tech Funding News",
+      "title": "Japan pours $4B into Rapidus to boost semiconductor supply chain",
+      "url": "https://techfundingnews.com/japan-rapidus-4b-funding-semiconductors/",
+      "date": "2026-04-14"
+    },
+    "reuters": {
+      "publisher": "Reuters, via Khaleej Times",
+      "title": "Japan's $15 billion Rapidus chip bet hinges on winning customers",
+      "url": "https://www.khaleejtimes.com/japans-15-billion-rapidus-chip-bet-hinges-on-winning-customers",
+      "date": "2026-10-07"
+    },
+    "june": {
+      "publisher": "Rapidus, via PR Newswire",
+      "title": "Rapidus Completes 150 Billion Yen Funding Round from Japan Government",
+      "url": "https://www.morningstar.com/news/pr-newswire/20260605ny76433/rapidus-completes-150-billion-yen-funding-round-from-japan-government",
+      "date": "2026-06-05"
+    }
+  }
+}

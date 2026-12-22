@@ -1,0 +1,34 @@
+{
+  "happened_on": "2026-11-10",
+  "added_on": "2026-12-22",
+  "headline": "Rapidus is behind on a key part of its 2nm chips, Bloomberg reports",
+  "body": [
+    {
+      "text": "Rapidus had not yet got its SRAM cells working, according to Bloomberg’s sources. They said that was needed by summer 2026 to start production on time. SRAM is the fast memory built into processors, and AI chips use a lot of it.",
+      "sources": [
+        "xenospectrum"
+      ]
+    },
+    {
+      "text": "Rapidus kept its target. Three days later its president, Atsuyoshi Koike, said mass production would start between the end of 2027 and early 2028.",
+      "sources": [
+        "asahi"
+      ]
+    }
+  ],
+  "sources": {
+    "xenospectrum": {
+      "publisher": "XenoSpectrum, citing Bloomberg",
+      "title": "Rapidus Reportedly Behind on 2nm SRAM Cells, Putting Its ¥700 Billion Funding Plan in Focus",
+      "url": "https://xenospectrum.com/en/rapidus-sram-delay-fy2027-funding/",
+      "date": "2026-11-11"
+    },
+    "asahi": {
+      "publisher": "Asahi Shimbun",
+      "title": "「2ナノ半導体」量産は27年暮れから28年頭　ラピダス社長が明言",
+      "url": "https://news.yahoo.co.jp/articles/9f1fc9ca8f204bbbb6176551bd0d89dbab8d40dd",
+      "date": "2026-11-13",
+      "language": "Japanese"
+    }
+  }
+}

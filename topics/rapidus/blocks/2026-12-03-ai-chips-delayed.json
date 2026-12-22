@@ -1,0 +1,56 @@
+{
+  "happened_on": "2026-12-03",
+  "added_on": "2026-12-22",
+  "headline": "Rapidus delays its AI chips and keeps its 2027 date for simpler ones",
+  "follows": "2026-11-10-memory-milestone-missed",
+  "edit": {
+    "subject": "High-performance AI chips",
+    "was": "October 2027 to March 2028",
+    "now": "April 2028 or later",
+    "sources": [
+      "biggo"
+    ]
+  },
+  "body": [
+    {
+      "text": "Rapidus had planned to start making all its 2nm chips in the second half of fiscal 2027, which runs from October 2027 to March 2028. Standard chips for products such as cars and robots keep that date. High-performance chips for AI data centers now come later. The reason given is that customers keep asking for more as AI advances.",
+      "sources": [
+        "taiwannews",
+        "biggo"
+      ]
+    },
+    {
+      "text": "Rapidus’s own statement was more guarded. It said it had not announced the dates in the news, and repeated its fiscal 2027 target without mentioning a split.",
+      "sources": [
+        "statement"
+      ]
+    },
+    {
+      "text": "Even the original date is about two years behind TSMC, which began mass-producing 2nm chips in late 2025.",
+      "sources": [
+        "biggo"
+      ]
+    }
+  ],
+  "sources": {
+    "taiwannews": {
+      "publisher": "Taiwan News",
+      "title": "Japan’s Rapidus delays full-scale AI chip production to 2028",
+      "url": "https://www.taiwannews.com.tw/news/6484202",
+      "date": "2026-12-03"
+    },
+    "biggo": {
+      "publisher": "BigGo Finance",
+      "title": "Japan's Rapidus pushes AI-grade 2nm mass production to fiscal 2028 or later, holds firm on fiscal 2027 for standard chips",
+      "url": "https://finance.biggo.com/news/6a080cf0-8521-47a1-bb22-03fbdf2cd375",
+      "date": "2026-12-03"
+    },
+    "statement": {
+      "publisher": "Rapidus statement",
+      "title": "Statement on news reports about the start of mass production",
+      "url": "https://www.rapidus.inc/news_topics/news-info/20261203-2/",
+      "date": "2026-12-03",
+      "language": "Japanese"
+    }
+  }
+}

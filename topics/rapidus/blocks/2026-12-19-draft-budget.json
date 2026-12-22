@@ -1,0 +1,55 @@
+{
+  "happened_on": "2026-12-19",
+  "added_on": "2026-12-22",
+  "headline": "Japan’s draft budget includes ¥352.5 billion for Rapidus, Yomiuri reports",
+  "follows": "2026-04-11-government-adds-631-billion",
+  "body": [
+    {
+      "text": "The money would go toward 2nm production in the year from April 2027. The plan also includes ¥150 billion to buy shares, and guarantees to help Rapidus borrow from banks.",
+      "sources": [
+        "worldattention",
+        "asiadaily"
+      ]
+    },
+    {
+      "text": "This was a newspaper report, not an official announcement. The cabinet had yet to approve the budget, which it usually does in late December, and parliament votes on it after that.",
+      "sources": [
+        "worldattention"
+      ]
+    },
+    {
+      "text": "Bank loans are the biggest missing piece. Rapidus plans to borrow ¥2 trillion, and as of November no loan had been agreed.",
+      "sources": [
+        "mof",
+        "xenospectrum"
+      ]
+    }
+  ],
+  "sources": {
+    "worldattention": {
+      "publisher": "WorldAttention, citing Yomiuri",
+      "title": "Japan Plans 1.9 Trillion Yen Budget for Rapidus Chips and Noetra AI Models",
+      "url": "https://worldattention.com/stories/japanese-government-fiscal-year-2027-semiconductor-and-ai-funding-proposal-f4dd9d3a42",
+      "date": "2026-12-21"
+    },
+    "asiadaily": {
+      "publisher": "Asia Daily",
+      "title": "Japan Plans ¥1.9 Trillion for Rapidus Chips and Noetra AI",
+      "url": "https://asiadaily.org/news/23388",
+      "date": "2026-12-20"
+    },
+    "mof": {
+      "publisher": "Ministry of Finance council papers",
+      "title": "Industry ministry briefing to the Fiscal System Council, October 19, 2026",
+      "url": "https://www.mof.go.jp/about_mof/councils/fiscal_system_council/sub-of_filp/proceedings/material/zaitoa20261019/zaito20261019_05.pdf",
+      "date": "2026-10-19",
+      "language": "Japanese"
+    },
+    "xenospectrum": {
+      "publisher": "XenoSpectrum, citing Bloomberg",
+      "title": "Rapidus Reportedly Behind on 2nm SRAM Cells, Putting Its ¥700 Billion Funding Plan in Focus",
+      "url": "https://xenospectrum.com/en/rapidus-sram-delay-fy2027-funding/",
+      "date": "2026-11-11"
+    }
+  }
+}

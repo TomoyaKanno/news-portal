@@ -26,8 +26,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "" ? [".story h2 a", ".edit del", ".edit ins", ".stands time"]
-  : page === "log/" ? [".checks > li", ".verdict"] : [".full h1", ".edit ins", ".prose p .cites a", ".timeline li"]);
+const expected = (page) => (page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -50,13 +49,14 @@ for (const {name, scheme, ...device} of [
     for (const selector of expected(file)) if (await page.locator(selector).count() === 0) problems.push(`${where}: nothing matches ${selector}`);
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (extra > 0) problems.push(`${where}: ${extra}px wider than the screen`);
-    const above = await page.evaluate(() => {
-      const {top} = document.querySelector("main h1").getBoundingClientRect();
-      return [...document.querySelectorAll("main h2")].filter((heading) => heading.getBoundingClientRect().bottom <= top).map((heading) => heading.textContent);
-    });
-    if (above.length > 0) problems.push(`${where}: "${above[0]}" is laid out above the headline`);
     if (await page.locator(".checked.late").count() > 0) problems.push(`${where}: warns that the check is late when it is not`);
-    if (screenshots) await page.screenshot({path: path.join(screenshots, `${name}-${scheme}-${file.replace(/\W+/g, "-").replace(/-$/, "") || "home"}.png`), fullPage: true});
+    const shot = async (label) => screenshots && page.screenshot({path: path.join(screenshots, `${name}-${scheme}-${label}.png`), fullPage: true});
+    await shot(file.replace(/\W+/g, "") || "home");
+    if (file !== "") continue;
+    if (await page.locator(".block[open]").count() > 0) problems.push(`${where}: a block is open before anyone opened it`);
+    await page.evaluate(() => document.querySelectorAll(".block").forEach((block) => { block.open = true; }));
+    if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen with every block open`);
+    await shot("home-open");
   }
   await context.close();
 }
@@ -67,13 +67,19 @@ await late.clock.setFixedTime(new Date(Date.parse(checkedAt) + 4 * 86_400_000));
 await late.goto(origin);
 if (await late.locator(".checked.late").count() === 0) problems.push("home: no warning four days after the last check");
 
-// A story that moved on since the last visit is pointed out until it is opened.
-await late.evaluate(() => localStorage.setItem("stet-seen", JSON.stringify({...JSON.parse(localStorage.getItem("stet-seen")), "rapidus-2nm": "2000-01-01"})));
+// A block added since the last visit is marked as new until it is opened, and a
+// link to a block opens it.
+const newest = await late.locator(".block").first().getAttribute("id");
+await late.evaluate((id) => localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).filter((item) => item !== id))), newest);
 await late.reload();
-if (await late.locator(".fresh:visible").count() !== 1) problems.push("home: a changed story is not pointed out");
-await late.goto(`${origin}stories/rapidus-2nm/`);
-await late.goto(origin);
-if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: a story that was read is still marked as changed");
+if (await late.locator(".fresh:visible").count() !== 1) problems.push("home: a new block is not marked");
+await late.locator(".block summary").first().click();
+await late.waitForFunction((id) => JSON.parse(localStorage.getItem("stet-seen-blocks")).includes(id), newest, {timeout: 5000}).catch(() => problems.push("home: opening a block is not remembered"));
+await late.reload();
+if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: a block that was read is still marked as new");
+await late.goto("about:blank");
+await late.goto(`${origin}#${newest}`);
+if (await late.locator(".block[open]").count() !== 1) problems.push("home: a link to a block does not open it");
 
 await browser.close();
 server.close();

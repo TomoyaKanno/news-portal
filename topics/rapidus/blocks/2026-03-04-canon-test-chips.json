@@ -1,0 +1,52 @@
+{
+  "happened_on": "2026-03-04",
+  "added_on": "2026-12-22",
+  "headline": "Canon becomes the first big Japanese company to have test chips made at Rapidus",
+  "body": [
+    {
+      "text": "Rapidus will make trial 2nm image-processing chips for Canon’s cameras and surveillance devices at its factory in Hokkaido. The chip design company Synopsys is taking part.",
+      "sources": [
+        "jiji",
+        "digitimes-canon"
+      ]
+    },
+    {
+      "text": "This is a test, not a production order. As of early December 2026, Rapidus had not announced any customer for mass production.",
+      "sources": [
+        "biggo"
+      ]
+    },
+    {
+      "text": "Fujitsu followed a few weeks later with a plan, not an order: an AI chip on 1.4nm, the generation after 2nm, to be made by Rapidus.",
+      "sources": [
+        "digitimes-fujitsu"
+      ]
+    }
+  ],
+  "sources": {
+    "jiji": {
+      "publisher": "Jiji Press, via Nippon.com",
+      "title": "Rapidus to Make Chips for Canon, Synopsys on Trial",
+      "url": "https://www.nippon.com/en/news/yjj2026030401002/",
+      "date": "2026-03-04"
+    },
+    "digitimes-canon": {
+      "publisher": "Digitimes, citing Nikkei",
+      "title": "Rapidus to partner with Canon on 2nm image-processing chips, raising supply and investment implications",
+      "url": "https://www.digitimes.com/news/a20260303VL208/rapidus-canon-2nm-chips-investment.html",
+      "date": "2026-03-03"
+    },
+    "biggo": {
+      "publisher": "BigGo Finance",
+      "title": "Japan's Rapidus pushes AI-grade 2nm mass production to fiscal 2028 or later, holds firm on fiscal 2027 for standard chips",
+      "url": "https://finance.biggo.com/news/6a080cf0-8521-47a1-bb22-03fbdf2cd375",
+      "date": "2026-12-03"
+    },
+    "digitimes-fujitsu": {
+      "publisher": "Digitimes",
+      "title": "Fujitsu plans 1.4nm AI chip Japan-based production with Rapidus",
+      "url": "https://www.digitimes.com/news/a20260401VL215/fujitsu-1.4nm-production-rapidus-manufacturing.html",
+      "date": "2026-04-01"
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "rapidus",
+  "name": "Rapidus",
+  "about": "Japan’s government-backed attempt to make the world’s most advanced chips at home.",
+  "adds_a_block": [
+    "A production date is set, moved, met or missed",
+    "A technical milestone that was in doubt is reached or missed, such as working SRAM or a published yield",
+    "A named company orders chips, signs a contract or pulls out",
+    "The government or investors commit, pay, cut or refuse a major sum, or banks agree to lend",
+    "The company’s leadership, ownership or survival changes"
+  ],
+  "leaves_it_alone": [
+    "More outlets repeating something a block already tells",
+    "New design partners, tools and platforms, unless one is a customer placing an order",
+    "Talks, interest and agreements to cooperate",
+    "Executives saying again that everything is on schedule",
+    "Opinion pieces, forecasts, stock tips, job listings and pages that only mention Rapidus in a sidebar"
+  ],
+  "searches": ["Rapidus news", "Rapidus 2nm production customer funding", "ラピダス 量産 顧客", "ラピダス 予算 出資 融資"]
+}
