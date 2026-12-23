@@ -97,10 +97,12 @@ async function checkSections(session, file, name, {expect, shot}) {
   for (const topic of await page.locator(".topic").all()) {
     const id = await topic.getAttribute("id");
     const list = await topic.locator(".launch").count() > 0;
-    const rows = await topic.locator(".model").count(); // a tile for each lab: with the drum flat, every model is in sight, on one line
+    const rows = await topic.locator(".model").count(); // a tile for each lab: with the sign standing still, every model is on it, and in the list behind it
     if (rows > 0) {
       const tiles = await topic.locator(".model").evaluateAll((all) => all.map((tile) => ({days: [...tile.querySelectorAll("[data-since]")].map((count) => count.checkVisibility() && count.textContent), lines: [...tile.querySelectorAll("summary :is(strong, .expected)")].map((line) => line.getClientRects().length > 1 ? 99 : line.getBoundingClientRect().height)})));
       expect(tiles.every(({days}) => days.length > 0 && days.every((count) => /^\d+$/.test(count))), `${where}: ${id} has a model out of sight, or without a number of days`);
+      const signs = await topic.locator(".slot").evaluateAll((slots) => slots.map((slot) => ({is: slot.querySelector("canvas")?.dataset.shows, should: [...slot.querySelectorAll("strong")].map((name) => name.textContent).join(", "), fits: slot.querySelector("canvas")?.getBoundingClientRect().width <= slot.clientWidth + 1})));
+      expect(signs.length > 0 && signs.every(({is, should, fits}) => is === should && fits), `${where}: a sign of ${id} does not show its models (${signs.map(({is}) => is).join(" / ")})`);
       expect(tiles.every(({lines}) => lines.every((height) => height < 40)), `${where}: ${id} has a model or a date on two lines (${tiles.map(({lines}) => lines.map(Math.round).join("+")).join(", ")})`);
       continue;
     }

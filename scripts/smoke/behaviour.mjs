@@ -83,26 +83,31 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
-    // The checks of the pages ask for less motion and see the models flat. This one does not.
-    async function modelDrum() {
-      const session = await visit("model drum", PHONE);
+    // The checks of the pages ask for less motion and see the signs standing still. This one does not.
+    async function modelSign() {
+      const session = await visit("model sign", PHONE);
       await session.open("");
       const lab = session.page.locator("#models .model").first();
-      const inSight = () => lab.locator(".drum > :not([aria-hidden])").evaluateAll((faces) => { const slot = faces[0].closest(".slot").getBoundingClientRect(); return faces.filter((face) => { const {top, bottom} = face.getBoundingClientRect(); return (top + bottom) / 2 > slot.top && (top + bottom) / 2 < slot.bottom; }).length; });
+      const shows = (text) => session.page.waitForFunction((names) => document.querySelector(".slot canvas").dataset.shows === names, text, {timeout: 12_000}).catch(() => expect(false, `news: the sign never shows "${text}"`));
+      const [, ...others] = content.topics.find(({id}) => id === "models").blocks[0].models.map(({name}) => name);
+      expect(await lab.locator("canvas").getAttribute("data-shows") === "", "news: the sign is lit before anyone sees it");
       await lab.scrollIntoViewIfNeeded();
-      const comesRound = (number) => session.page.waitForFunction((at) => {
-        const [slot, face] = [document.querySelector(".slot"), document.querySelectorAll(".drum > p")[at]].map((element) => element.getBoundingClientRect());
-        return Math.abs(slot.top + slot.bottom - face.top - face.bottom) < 3;
-      }, number, {timeout: 9000}).catch(() => expect(false, `news: model ${number + 2} does not come round on the drum`));
-      for (const number of [0, 1, 2]) await comesRound(number);
-      await shot(session.page, "drum");
+      for (const name of [others[0], others[1]]) await shows(name);
+      const lit = await lab.locator("canvas").evaluate((canvas) => {
+        const {data} = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+        let [amber, green] = [0, 0];
+        for (let i = 0; i < data.length; i += 4) {
+          if (data[i] > 220 && data[i + 2] < 100) amber++;
+          if (data[i + 1] > 220 && data[i] < 160) green++;
+        }
+        return amber > 200 && green > 50;
+      });
+      expect(lit, "news: the sign has no amber name or no green number");
+      await shot(session.page, "sign");
       await lab.locator("summary").click();
-      expect(await inSight() === 4, "news: an open lab does not show all its models");
+      await shows(others.join(", "));
       await lab.locator("summary").click();
-      await session.page.locator(".switch input").click();
-      expect(await inSight() === 4, "news: with the ticker off, a model is out of sight");
-      await session.open("");
-      expect(await session.count(".drum.round") === 0 && !await session.page.locator(".switch input").isChecked(), "news: the ticker is on again after a reload");
+      await shows(others[0]);
       await session.close();
     },
 
