@@ -1,0 +1,7 @@
+node_modules/
+ready/
+package-lock.json
+journals/*.html
+journals/*.png
+news/rap*
+news/wafer-strip.png
