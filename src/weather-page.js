@@ -36,16 +36,38 @@ function showWarnings(list) {
 function showToday({title, main, next}, steps, now) {
   $("title").textContent = title;
   $("date").textContent = new Intl.DateTimeFormat("en-US", {timeZone: TIME_ZONE, weekday: "long", month: "long", day: "numeric"}).format(now);
-  $("temperature").replaceChildren(main.temperature, make("span", "", ` ${main.label.toLowerCase()}`));
+  const beside = next ? make("span", "beside", `${next.title.toLowerCase()} `, make("b", "", next.temperature), ` ${next.label}`) : "";
+  $("temperature").replaceChildren(main.temperature, make("span", "", ` ${main.label.toLowerCase()}`), beside);
   $("summary").textContent = main.summary;
   $("detail").textContent = main.detail;
-  $("next").replaceChildren(...(next ? [make("strong", "", next.title), ` ${next.summary}, with a ${next.label} of ${next.temperature}.`] : []));
-  const row = (label, cells) => make("tr", "", make("th", "", label), ...cells);
+  $("next").replaceChildren(...(next ? [make("strong", "", next.title), ` ${next.summary}.`] : []));
+  showHours(steps);
+}
+
+// The numbers rise and fall with the temperature, and the bars with the chance
+// of rain or snow. A dry day has no bars, only a line that says so.
+function showHours(steps) {
+  const row = (name, label, cells) => make("tr", name, make("th", "", make("span", "sr", label)), ...cells);
+  const values = steps.map(({value}) => value);
+  const top = Math.max(...values);
+  const range = Math.max(top - Math.min(...values), 5); // a flat day looks flat
+  const degrees = steps.map(({temperature, value}) => {
+    const number = make("span", "", temperature);
+    number.style.setProperty("--drop", ((top - value) / range).toFixed(2));
+    return make("td", "degrees", number);
+  });
+  const wet = Math.max(...steps.map(({chance}) => chance)) >= 15;
+  const chances = steps.map(({chance}) => {
+    const bar = make("i", "");
+    bar.style.setProperty("--chance", `${chance}%`);
+    return make("td", chance >= 30 ? "chance likely" : "chance", make("span", "bar", bar), `${chance}%`);
+  });
   $("hours").replaceChildren(
-    row(make("span", "sr", "Time"), steps.map((step) => make("td", "time", step.time))),
-    row(make("span", "sr", "Temperature"), steps.map((step) => make("td", "degrees", step.temperature))),
-    row(make("span", "sr", "Chance of rain or snow"), steps.map((step) => make("td", step.chance >= 30 ? "chance likely" : "chance", `${step.chance}%`))),
+    row("temperatures", "Temperature", degrees),
+    ...(wet ? [row("chances", "Chance of rain or snow", chances)] : []),
+    row("times", "Time", steps.map((step) => make("td", "time", step.time))),
   );
+  $("key").textContent = wet ? "Bars show the chance of rain or snow." : "Rain or snow is unlikely in these hours.";
 }
 
 async function load() {

@@ -13,6 +13,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - Published blocks are permanent. The only edit they can receive is a `correction`.
 - News pages are plain HTML and must read fully without scripts: marks, dots and the line from the weather note are extras. Keep runtime dependencies at zero; fonts ship with the build.
 - The weather page is the one exception: it reads the National Weather Service in the visitor's browser, so it is never stale. `src/weather.js` turns that data into what the page shows, and is pure and tested. Warnings are shown exactly as issued.
+- The weather is one card: the city, any official warnings, the note, then the day. In the hours, the temperatures stand higher or lower as they rise and fall, and bars show the chance of rain or snow. On a dry day a sentence replaces the bars.
 - The colored note on the weather page is the morning run's own judgement, in `weather/note.json`. Do not turn it back into rules. The page takes it down after 30 hours and greys it out when a warning appears that the note did not know about. Keep both: old or overtaken advice must never look current.
 - Green, yellow and red belong to that note only, and always come with words.
 - Blue (`--new`) means new. Do not use it for anything else. A story is marked until it is opened, or until the day after its headline was on screen, so nobody has to clear marks by hand. A dot on a tab means something new is waiting on that page (`src/nav.js`).

@@ -58,6 +58,7 @@ export function hours(hourly, now) {
     .map((period, i) => ({
       time: i === 0 ? "Now" : hour.format(new Date(period.startTime)),
       temperature: degrees(number(period.temperature)),
+      value: number(period.temperature),
       chance: number(period.probabilityOfPrecipitation) ?? 0,
     }));
 }

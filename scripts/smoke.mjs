@@ -78,7 +78,7 @@ for (const {name, scheme, ...device} of [
     for (const header of await page.locator(".titled").all()) {
       const {title, contrast, overflow} = await header.evaluate((element) => {
         const image = element.querySelector("img"), words = document.createRange();
-        words.selectNodeContents(element.querySelector("h2"));
+        words.selectNodeContents(element.querySelector("h1, h2"));
         const frame = image.getBoundingClientRect(), box = words.getBoundingClientRect(), scale = image.naturalWidth / frame.width;
         const canvas = Object.assign(document.createElement("canvas"), {width: Math.ceil(box.width * scale), height: Math.ceil(box.height * scale)});
         const context = canvas.getContext("2d");
@@ -132,7 +132,7 @@ for (const {name, scheme, ...device} of [
     await page.waitForSelector('[data-state="ready"]', {timeout: 10_000}).catch(() => problems.push(`${where}: the forecast never appears`));
     const found = {title: await page.locator("#title").textContent(), warnings: await page.locator(".warning").count()};
     if (JSON.stringify(found) !== JSON.stringify(wanted)) problems.push(`${where}: expected ${JSON.stringify(wanted)}, found ${JSON.stringify(found)}`);
-    if (await page.locator("#hours td").count() !== 21) problems.push(`${where}: the hours are incomplete`);
+    if (await page.locator("#hours td").count() !== (label === "quiet" ? 14 : 21)) problems.push(`${where}: the hours are incomplete`);
     if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen`);
     if (screenshots) await page.screenshot({path: path.join(screenshots, `${name}-${scheme}-weather-${label}.png`), fullPage: true});
   }

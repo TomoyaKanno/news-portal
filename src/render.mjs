@@ -112,10 +112,11 @@ ${older.join("\n")}
 
 const credit = ({what, by, url, license, license_url: terms}) => `<a href="${esc(url)}">${esc(what)}</a> by ${esc(by)} (<a href="${esc(terms)}">${esc(license)}</a>)`;
 
-function pictureCredits(topics) {
-  const credits = topics.flatMap(({brief}) => brief.picture?.credits ?? []);
+function pictureCredits(pictures) {
+  const credits = pictures.flatMap((picture) => picture?.credits ?? []);
+  const [photos, altered] = credits.length === 1 ? ["photo", "The altered picture is shared under the same license."] : ["photos", "The altered pictures are shared under the same licenses."];
   return credits.length === 0 ? "" : `
-    <p class="credits">Header photos, cut out and altered: ${credits.map(credit).join(", ")}.${credits.some(({license}) => license.includes("-SA")) ? " The altered pictures are shared under the same licenses." : ""}</p>`;
+    <p class="credits">Header ${photos}, cut out and altered: ${credits.map(credit).join(", ")}.${credits.some(({license}) => license.includes("-SA")) ? ` ${altered}` : ""}</p>`;
 }
 
 // On a day that calls for it, the first sentence of the weather note stands above
@@ -130,7 +131,7 @@ export function homePage(site) {
   const {topics, checkedAt, art, note} = site;
   return layout({
     site,
-    title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt) + pictureCredits(topics),
+    title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt) + pictureCredits(topics.map(({brief}) => brief.picture)),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
 ${headsUp(note)}    <div class="topics">
 ${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
@@ -231,45 +232,53 @@ ${closed.length === 0 ? "" : `${renderBlocks(closed.map(closedWeek), 2)}\n`}    
 // The color of the note, in words: color alone would leave some readers out.
 const LEVELS = {green: "All clear", yellow: "Plan around it", red: "Be careful"};
 
+const SKYLINE = {
+  alt: "The Philadelphia skyline at dusk",
+  credits: [{what: "Philadelphia", by: "King of Hearts", url: "https://commons.wikimedia.org/wiki/File:Philadelphia_from_South_Street_Bridge_July_2016_panorama_3.jpg", license: "CC BY-SA 3.0", license_url: "https://creativecommons.org/licenses/by-sa/3.0/"}],
+};
+
 // Today and any warnings are read live when the page opens. The note is written
 // each morning, and the page drops it when it gets old.
 export function weatherPage(site) {
-  const {note} = site;
+  const {note, art} = site;
   const official = "https://forecast.weather.gov/MapClick.php?lat=39.9526&amp;lon=-75.1652";
   return layout({
     site, title: `Weather | ${SITE}`, description: "Today in Philadelphia, and anything worth knowing about in the coming days.", root: "../", page: "weather", script: "weather-page.js",
     body: `    <div class="weather" id="weather" data-state="loading">
-      <h1>Philadelphia</h1>
+      <div class="titled">
+        <img class="banner" src="../${art.Philadelphia}" width="1600" height="210" alt="${esc(SKYLINE.alt)}">
+        <h1>Philadelphia</h1>
+      </div>
       <div id="warnings"></div>
       <div class="page">
-      <section class="note" id="note" data-level="${note.level}" data-written="${esc(note.written_at)}" data-knew="${esc(note.official_warnings.join("|"))}">
-        <h2 id="level">${LEVELS[note.level]}</h2>
-        <p id="text">${esc(note.text)}</p>
-        <p class="byline" id="byline">Claude, ${checkTime.format(new Date(note.written_at))}</p>
-      </section>
-      <p class="loading" role="status">Getting the forecast…</p>
-      <div class="failed" role="alert">
-        <p>The National Weather Service isn’t answering right now.</p>
-        <p><button type="button" id="retry">Try again</button> <a href="${official}">Open its own forecast page</a></p>
-      </div>
-      <noscript><p>This page needs JavaScript to read the forecast. <a href="${official}">Open the National Weather Service forecast</a></p></noscript>
-      <div class="ready">
-        <section class="today">
-          <h2 id="title">Today</h2>
-          <p class="date" id="date"></p>
-          <p class="temperature" id="temperature"></p>
-          <p class="headline" id="summary"></p>
-          <p id="detail"></p>
-          <p class="next" id="next"></p>
-          <table><tbody id="hours"></tbody></table>
-          <p class="key">Percentages are the chance of rain or snow.</p>
+        <section class="note" id="note" data-level="${note.level}" data-written="${esc(note.written_at)}" data-knew="${esc(note.official_warnings.join("|"))}">
+          <h2 id="level">${LEVELS[note.level]}</h2>
+          <p id="text">${esc(note.text)}</p>
+          <p class="byline" id="byline">Claude, ${checkTime.format(new Date(note.written_at))}</p>
         </section>
-      </div>
+        <section class="today">
+          <p class="loading" role="status">Getting the forecast…</p>
+          <div class="failed" role="alert">
+            <p>The National Weather Service isn’t answering right now.</p>
+            <p><button type="button" id="retry">Try again</button> <a href="${official}">Open its own forecast page</a></p>
+          </div>
+          <noscript><p>This page needs JavaScript to read the forecast. <a href="${official}">Open the National Weather Service forecast</a></p></noscript>
+          <div class="ready">
+            <h2 id="title">Today</h2>
+            <p class="date" id="date"></p>
+            <p class="temperature" id="temperature"></p>
+            <p class="headline" id="summary"></p>
+            <p id="detail"></p>
+            <table><tbody id="hours"></tbody></table>
+            <p class="key" id="key"></p>
+            <p class="next" id="next"></p>
+          </div>
+        </section>
       </div>
     </div>`,
     footer: `<p id="updated"></p>
     <p>Temperatures are in Celsius. Today’s forecast and any warnings come straight from the National Weather Service each time you open this page. The note is written each morning by Claude, an AI, after reading the forecast. It can be wrong or overtaken by a newer forecast, so trust an official warning over it.</p>
-    <p><a href="${official}">Full forecast</a></p>`,
+    <p><a href="${official}">Full forecast</a></p>${pictureCredits([SKYLINE])}`,
   });
 }
 
