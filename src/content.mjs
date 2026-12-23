@@ -83,18 +83,18 @@ export const isList = ({brief}) => brief.format === "launches";
 const KINDS = ["new", "refresh"];
 const LONGEST_NAME = 40; // characters, one line on a phone
 
-// `earlier` holds the older launches, so that a car is not announced twice.
-export function launchProblems({happened_on: day, added_on: added, kind, maker, model, source, ...rest}, id, earlier = []) {
+// Its only date is the day it was added. `earlier` holds the lines added before, so
+// that a car is not listed twice.
+export function launchProblems({added_on: day, kind, maker, model, source, ...rest}, id, earlier = []) {
   const problems = [];
   const need = (ok, message) => ok || problems.push(message);
-  need(BLOCK.test(id) && isDate(day) && id.startsWith(`${day}-`), "a launch is named after its date and product, such as 2027-01-15-honda-civic.json");
-  need(isDate(added) && added >= day, "added_on must be a real date, not before it happened");
+  need(BLOCK.test(id) && isDate(day) && id.startsWith(`${day}-`), "added_on must be a real date that starts the file name, such as 2027-01-15-honda-civic.json");
   need(KINDS.includes(kind), `kind must be ${KINDS.join(" or ")}`);
   need(isText(maker) && isText(model) && `${maker} ${model}`.length <= LONGEST_NAME, `needs a maker and a model, ${LONGEST_NAME} characters at most together`);
-  need(isText(source?.publisher) && isText(source?.title) && /^https:\/\/\S+$/.test(source?.url ?? "") && isDate(source?.date) && source.date <= added, "needs a source with publisher, title, https link and date");
+  need(isText(source?.publisher) && isText(source?.title) && /^https:\/\/\S+$/.test(source?.url ?? ""), "needs a source with publisher, title and https link");
   need(Object.keys(rest).every((field) => field === "id"), `a launch is one line, so it has no ${Object.keys(rest).filter((field) => field !== "id").join(", ")}`);
-  const before = earlier.find((item) => item.maker === maker && item.model === model && Date.parse(day) - Date.parse(item.happened_on) < 365 * 86_400_000);
-  need(!before, `${maker} ${model} was already listed on ${before?.happened_on}`);
+  const before = earlier.find((item) => item.maker === maker && item.model === model && Date.parse(day) - Date.parse(item.added_on) < 365 * 86_400_000);
+  need(!before, `${maker} ${model} was already listed on ${before?.added_on}`);
   return problems;
 }
 
@@ -229,6 +229,7 @@ export async function loadContent(root) {
     const folder = path.join(root, "topics", id);
     const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
     const brief = await readJson(path.join(folder, "brief.json"));
+    if (isList({brief})) blocks.sort((a, b) => b.added_on.localeCompare(a.added_on) || a.id.localeCompare(b.id)); // by name within a day
     const now = isList({brief}) ? null : await readJson(path.join(folder, "now.json"));
     return {id, brief, now, blocks, checkedAt: checkedAt(id)};
   }));

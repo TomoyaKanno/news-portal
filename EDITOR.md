@@ -8,7 +8,7 @@ The run is not the product. Nobody is waiting to hear how it went.
 
 ## Each morning
 
-1. **Read what is there.** For each folder in `topics/`, read `brief.json`, `now.json` and the blocks from the last 90 days, newest first. For older blocks the file names are enough. Read the last entry in `log/` to see when the last successful check was.
+1. **Read what is there.** For each folder in `topics/`, read `brief.json`, `now.json` and the blocks from the last 90 days, newest first. For older blocks the file names are enough, and for a list the file names say it all, so read every one. Read the last entry in `log/` to see when the last successful check was.
 2. **Look for news since then.** Run the brief's `searches`. Then search for anything the recent blocks said was coming, such as a decision that is due. Look back at least a week even if the last check was yesterday: search engines pick up some stories late, and a development found late still deserves its block. Use public web sources only, never the owner's email or other accounts.
 3. **Decide.** Finish this sentence: "Someone who read every block would still not know that…". Then check the answer against the brief's two lists, and against its `test` if it has one. The lists cannot foresee everything, so the last word is your own taste: a big name does not make a small story worth it, and a story no list foresaw can be. If you cannot finish the sentence, or it only adds detail to a block that is already there, add nothing.
 4. **Confirm before you add anything.** For news, what the search shows of an article is enough when it plainly states the fact. Open the page only if the excerpts disagree or leave the main fact unclear. The links are there for a reader who wants more. Prefer the company's or ministry's own words, or two outlets that did their own reporting. Ten outlets repeating one report are one source. If only one outlet has it, put its name in the headline: "X reports".
@@ -41,7 +41,7 @@ Blocks are permanent, so write them to stay true. "As of December 22, no bank ha
 
 The site is a dashboard, not an archive. A block leaves the page 90 days after it happened, or once ten newer ones have arrived. The newest three of a topic always stay, and so do four weeks of papers. This happens by itself. Never delete, move or redate a file to make something leave or stay.
 
-- Do not add something that happened more than 90 days ago.
+- Do not add something that happened more than 90 days ago. A list is different: see below.
 - When a block is about to leave and still matters, make sure the story so far says it. That paragraph is where a topic's past lives on.
 - If it was waiting for something with a known date, that date belongs in "Coming up" when it is among the next three.
 
@@ -49,13 +49,14 @@ The site is a dashboard, not an archive. A block leaves the page 90 days after i
 
 A list, such as new cars, has no headlines, no text, no "Coming up" and no story so far. It only says what was launched. Everything above about deciding and confirming still holds, and the brief says what counts. These points differ:
 
-- One file for each product, `topics/<topic>/blocks/<date>-<maker>-<model>.json`. Copy the shape of an existing one: `happened_on`, `added_on`, `kind`, `maker`, `model` and one `source`.
+- One file for each product, `topics/<topic>/blocks/<today>-<maker>-<model>.json`. Copy the shape of an existing one: `added_on`, `kind`, `maker`, `model` and one `source`.
 - `kind` is `new` for a new generation or a product that did not exist before, and `refresh` for a redesign within a generation. Nothing else belongs in it.
 - `maker` and `model` are the plain names, such as "Honda" and "Civic". Leave out the model year, the trim and the engine.
-- The date is the day the maker showed it, or the day it was confirmed for the US if that came later. Each product is listed once for each launch, never again for its price or its arrival at dealers.
+- The only date is today, the day you add it. The reader does not see it. Do not look up when the product was shown, and do not leave one out because it was shown months ago. If it meets the brief, is not on the list and is still news to someone shopping, add it.
+- The maker, the model and the news tell you whether it is already covered. The same launch under a slightly different name, its price or its arrival at dealers is not a new line.
 - Add every launch that meets the brief, even several on one morning. The bar is whether it counts, not how exciting it is.
 - If a line turns out to be wrong, correct or remove it, and say so in the log.
-- The page shows 20 lines at most, from the last 90 days.
+- A line leaves the page 90 days after it was added, and the newest five always stay.
 
 ## What is next, and the story so far
 

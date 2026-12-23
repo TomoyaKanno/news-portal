@@ -11,12 +11,14 @@
   "adds_a_block": [
     "New: a new generation of a model, or a model that did not exist before",
     "Refresh: a redesign in the middle of a generation that changes the front, the back or the cabin",
-    "A car shown abroad first counts on the day its maker confirms it for the US"
+    "A car shown abroad first counts once its maker confirms it for the US"
   ],
   "leaves_it_alone": [
     "Teasers, names, plans and prices of a car that has not been shown",
     "A new model year with other colors, trims, packages or features",
     "A hybrid, electric or faster version of a car that is already out, when the car itself stays the same",
+    "New engines, brakes or technology in a car that otherwise carries over",
+    "A car that dealers have been selling for months",
     "Special editions, concept cars and one-offs",
     "Supercars and others built in small numbers",
     "Cars that will not be sold in the US",

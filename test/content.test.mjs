@@ -69,16 +69,17 @@ test("stories leave after 90 days, but a quiet topic keeps its newest three", ()
 });
 
 test("a launch is one line: new or refresh, a maker and a model, and never twice", () => {
-  const launch = (changes = {}) => ({happened_on: "2027-01-15", added_on: "2027-01-16", kind: "new", maker: "Honda", model: "Civic", source: source("https://example.com/civic", "2027-01-15"), ...changes});
+  const launch = (changes = {}) => ({added_on: "2027-01-15", kind: "new", maker: "Honda", model: "Civic", source: source("https://example.com/civic", "2027-01-15"), ...changes});
   const problems = (changes, earlier) => launchProblems(launch(changes), "2027-01-15-honda-civic", earlier).join();
   assert.equal(problems(), "");
   assert.match(problems({kind: "facelift"}), /new or refresh/);
   assert.match(problems({model: ""}), /maker and a model/);
   assert.match(problems({headline: "The Civic is back"}), /no headline/);
   assert.match(problems({source: undefined}), /needs a source/);
-  assert.match(problems({}, [launch({happened_on: "2026-06-01"})]), /already listed/);
-  assert.equal(problems({}, [launch({happened_on: "2023-06-01"})]), "");
-  assert.equal(current(busySite()).topics.find(({id}) => id === "launches").blocks.length, 20);
+  assert.match(problems({happened_on: "2027-01-14"}), /no happened_on/);
+  assert.match(problems({}, [launch({added_on: "2026-06-01"})]), /already listed/);
+  assert.equal(problems({}, [launch({added_on: "2023-06-01"})]), "");
+  assert.equal(current(busySite()).topics.find(({id}) => id === "launches").blocks.length, 23, "every line of the last 90 days");
 });
 
 test("papers stay for four weeks", () => {

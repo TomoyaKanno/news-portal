@@ -46,7 +46,7 @@ const tongueTwister = [block(3, "long-words", {headline: "Donaudampfschifffahrts
 const launches = Array.from({length: 24}, (_, i) => {
   const day = daysAgo(i * 4);
   const [maker, model] = i === 1 ? ["Mercedes-Benz", "AMG GT 4-Door Electric Wagon".slice(0, 26)] : ["Example", `Roadster ${i}`];
-  return {id: `${day}-roadster-${i}`, happened_on: day, added_on: day, kind: i % 3 ? "refresh" : "new", maker, model, source: source(day)};
+  return {id: `${day}-roadster-${i}`, added_on: day, kind: i % 3 ? "refresh" : "new", maker, model, source: {publisher: "Example Post", title: "A launch", url: `https://example.com/launch/${i}`}};
 });
 
 const paper = (doi, date, more = {}) => ({doi, title: "Trapping CO_2_ with ^13^C-labelled frameworks in unusually long and hyphenated-everything conditions", author: "Maximiliane Schwarzenegger-Leutheusser", lab: "Aikaterini Papadopoulou-Konstantinidis", date, ...more});

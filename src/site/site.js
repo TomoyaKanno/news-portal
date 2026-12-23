@@ -27,7 +27,7 @@ for (const line of $$("[data-checked]")) {
 }
 
 // How long ago a story happened, for as long as that is worth knowing.
-for (const date of $$(":is(.block:not(.past), .launch) .when time")) {
+for (const date of $$(".block:not(.past) .when time")) {
   const days = daysSince(date.dateTime);
   if (days < 0 || days >= 14) continue;
   const ago = document.createElement("span");

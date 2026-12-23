@@ -302,5 +302,21 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T11:40:11-05:00",
+    "topics": {
+      "cars": {
+        "outcome": "added",
+        "note": "The list no longer goes by the day a car was shown, so seven from earlier in the year joined it.",
+        "set_aside": [
+          {
+            "title": "The 2027 Chevrolet Silverado HD gets new V8s, steering and brakes",
+            "url": "https://www.motor1.com/news/814903/2027-chevrolet-silverado-hd-first-drive-review/",
+            "reason": "The bodywork carries over. Its restyling is due for the 2028 model year."
+          }
+        ]
+      }
+    }
   }
 ]

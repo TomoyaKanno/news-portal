@@ -37,7 +37,6 @@ const KIND = {new: "New", refresh: "Refresh"};
 const launchName = ({maker, model}) => `${maker} ${model}`;
 const renderLaunch = (launch) => `      <div class="launch" id="${launch.id}">
         <h3><a href="${esc(launch.source.url)}" title="${esc(`${launch.source.publisher}: ${launch.source.title}`)}">${esc(launchName(launch))}</a><span class="fresh dot" hidden><span class="sr"> (added since your last visit)</span></span></h3>
-        <span class="when">${day(launch.happened_on)}</span>
         <span class="kind" data-kind="${launch.kind}">${KIND[launch.kind]}</span>
       </div>`;
 

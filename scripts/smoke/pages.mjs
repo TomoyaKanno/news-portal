@@ -101,7 +101,7 @@ async function checkSections(session, file, name, {expect, shot}) {
     const visible = () => topic.locator(":is(.block, .launch):visible").count();
     const shown = file === "" ? Math.min(total, list ? 5 : 3) : total; // every week of papers is in sight
     expect(await visible() === shown, `${where}: ${id} shows ${await visible()} of ${total} blocks before "Show more", not ${shown}`);
-    expect(total <= (file !== "" ? 3 : list ? 20 : 10), `${where}: ${id} holds ${total} blocks, so old ones do not leave`);
+    if (!list) expect(total <= (file === "" ? 10 : 3), `${where}: ${id} holds ${total} blocks, so old ones do not leave`);
     if (file === "science/") expect(await topic.locator(".week h4:visible").count() >= PICKS, `${where}: ${id} shows fewer than five picks without a tap`);
     if (total === shown) continue;
     await topic.locator(".more > summary").click();
