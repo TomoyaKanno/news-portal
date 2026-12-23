@@ -17,23 +17,24 @@ aa=cv2.GaussianBlur(cv2.erode(ma,np.ones((3,3),np.uint8)).astype(np.float32),(0,
 def put(im,s,x,y,flip=False,border=cv2.BORDER_REFLECT):
     if flip: im=im[:,::-1].copy()
     k=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); M=np.float32([[1,0,x],[0,1,y]]); return cv2.warpAffine(k,M,(W,H),flags=cv2.INTER_LINEAR,borderMode=border)
-sb,xb,yb=.634,350,-232; sa,xa,ya=.468,1192,-22
+# the planes start right of the title, which covers the first 980 pixels
+sb,xb,yb=.634,450,-232; sa,xa,ya=.468,1292,-22
 left=put(B,sb,xb,yb)
 # one unbroken view of clouds and mountains; the 777's own surroundings close to it
 sky=put(B[0:350],1600/1514,0,-118)
 near=cv2.GaussianBlur(cv2.dilate(put(cv2.merge([mb.astype(np.float32)]*3),sb,xb,yb,border=cv2.BORDER_CONSTANT),np.ones((9,9))),(0,0),7)
-near*=np.clip((np.arange(W)-700)/200,0,1)[None,:,None]
+near*=np.clip((np.arange(W)-800)/200,0,1)[None,:,None]
 bg=sky*(1-near)+left*near
 def grade(x,dark,tint): y=x/255; y=y**dark; y=y*np.array(tint); return (y*255).clip(0,255)
 bg=grade(bg,1.35,(1.0,.93,.86))
 pb=put(cv2.merge([ab]*3),sb,xb,yb,border=cv2.BORDER_CONSTANT); pa=put(cv2.merge([aa]*3),sa,xa,ya,border=cv2.BORDER_CONSTANT)
 fb=grade(left,.98,(1.02,1.02,1.02)); fa=grade(put(A,sa,xa,ya),1.06,(1.03,1.01,.98))
 # night falls towards the left, where the title goes
-def dusk(x,far=.86,a=820,b=1130):
+def dusk(x,far=.86,a=940,b=1190):
     t=np.clip((np.arange(W)-a)/(b-a),0,1); t=(1-t*t*(3-2*t))*far; n=np.array([34,20,12],np.float32)
     return x*(1-t[None,:,None])+n*t[None,:,None]
 # soft shade behind each plane lifts it off the clouds
 for p in (pb,pa): bg*=1-.28*cv2.GaussianBlur(p,(0,0),11)
 o=bg*(1-pb)+fb*pb; o=dusk(o); o=o*(1-pa)+fa*pa
 o=o.clip(0,255).astype(np.uint8); b=cv2.GaussianBlur(o,(0,0),1); o=cv2.addWeighted(o,1.35,b,-.35,0)
-cv2.imwrite("../originals/boeing.png",o)
+cv2.imwrite("../originals/aviation.png",o)
