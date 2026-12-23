@@ -106,7 +106,7 @@ export function frame(site, page, {title, description, body, footer, scripts = [
   <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
   <link rel="stylesheet" href="${root}site.css">
-${ahead}${["nav.js", ...scripts].map((file) => `  <script type="module" src="${root}${file}"></script>`).join("\n")}
+${ahead}${["nav.js", ...scripts].map((file) => `  <script type="module" src="${root}${file}" blocking="render"></script>`).join("\n")}
 </head>
 <body>
   <header class="masthead">

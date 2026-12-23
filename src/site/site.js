@@ -123,17 +123,13 @@ if (views) {
 }
 
 // A sentence written this morning gives way to a warning that came out after it.
-if (warns) {
+async function checkWarnings() {
   const {API, PLACE, unknownTo, warnings} = await import("./weather.js");
-  try {
-    const response = await fetch(`${API}/alerts/active?point=${PLACE}`);
-    const [newer] = unknownTo(headsUp.dataset.knew, warnings(await response.json(), Date.now()));
-    if (newer) {
-      headsUp.dataset.level = "none";
-      headsUp.querySelector("strong").textContent = `${newer.event}:`;
-      headsUp.querySelector("span").textContent = newer.when;
-    }
-  } catch (error) {
-    console.warn("Warnings unavailable:", error);
-  }
+  const response = await fetch(`${API}/alerts/active?point=${PLACE}`);
+  const [newer] = unknownTo(headsUp.dataset.knew, warnings(await response.json(), Date.now()));
+  if (!newer) return;
+  headsUp.dataset.level = "none";
+  headsUp.querySelector("strong").textContent = `${newer.event}:`;
+  headsUp.querySelector("span").textContent = newer.when;
 }
+if (warns) checkWarnings().catch((error) => console.warn("Warnings unavailable:", error));

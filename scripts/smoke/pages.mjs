@@ -71,10 +71,10 @@ async function checkPage(session, file, name, {expect, shot}) {
   }
   await page.evaluate(() => scrollTo(0, 0));
   await shot(page, `${name}-${file.replace("/", "") || "news"}`);
-  // Some readers set their text half as large again.
-  await page.evaluate(() => { document.documentElement.style.fontSize = "150%"; });
-  const large = await page.evaluate(offScreen);
-  expect(large.length === 0, `${where}: with large text, ${large.join(", ")} runs off the screen`);
+  // Some readers set their text much larger, on a phone up to twice the size.
+  await page.evaluate((size) => { document.documentElement.style.fontSize = size; }, name.startsWith("phone") ? "200%" : "150%");
+  const large = [...await page.evaluate(offScreen), ...await page.evaluate(spilling)];
+  expect(large.length === 0, `${where}: with large text, ${large.join(", ")} does not fit`);
   await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
 }
 
