@@ -27,7 +27,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "science/" ? ["#nature .papers .title a", "#science .papers .title a", "#cell .papers .title a", ".papers .who", ".others li a", ".issue a", "#nature .banner", "#science .banner", "#cell .banner"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
+const expected = (page) => (page === "science/" ? ["#nature .week .pick h4", "#science .week .pick h4", "#cell .week .pick h4", ".papers .title a", ".papers .who", ".others li a", ".issue a", "#nature .banner", "#science .banner", "#cell .banner"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -82,17 +82,19 @@ for (const {name, scheme, ...device} of [
     for (const topic of await page.locator(".topic").all()) {
       const total = await topic.locator(".block").count();
       const visible = await topic.locator(".block:visible").count();
-      if (visible !== Math.min(total, 3)) problems.push(`${where}: ${await topic.getAttribute("id")} shows ${visible} of ${total} blocks before "Show more"`);
-      if (total <= 3) continue;
+      const shown = file === "science/" ? 2 : 3;
+      if (file === "science/" && await topic.locator(".week h4:visible").count() < 5) problems.push(`${where}: ${await topic.getAttribute("id")} shows fewer than five picks without a tap`);
+      if (visible !== Math.min(total, shown)) problems.push(`${where}: ${await topic.getAttribute("id")} shows ${visible} of ${total} blocks before "Show more"`);
+      if (total <= shown) continue;
       await topic.locator(".more > summary").click();
       if (await topic.locator(".block:visible").count() !== total) problems.push(`${where}: "Show more" does not show every block of ${await topic.getAttribute("id")}`);
     }
     await shot(`${label}-more`);
-    await page.evaluate(() => document.querySelectorAll(".block").forEach((block) => { block.open = true; }));
+    await page.evaluate(() => document.querySelectorAll(".block, .pick").forEach((block) => { block.open = true; }));
     if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen with every block open`);
     await shot(`${label}-open`);
     // The page promises five picks at most, and that the rest are only titles behind one more tap.
-    const crowded = await page.evaluate(() => [...document.querySelectorAll(".block")].filter((block) => block.querySelectorAll(".papers li").length > 5 || block.querySelector(".others[open]")).map((block) => block.id));
+    const crowded = await page.evaluate(() => [...document.querySelectorAll(".block, .week")].filter((block) => block.querySelectorAll(".papers > li").length > 5 || block.querySelector(".others[open]")).map((block) => block.id));
     if (crowded.length > 0) problems.push(`${where}: ${crowded.join(", ")} shows more than its picks`);
   }
   for (const [label, now, answers, wanted] of [
@@ -183,14 +185,43 @@ if (oldest) {
   if (await late.locator(`[id="${oldest}"][open]:visible`).count() !== 1) problems.push('home: a link to an older block does not open it behind "Show more"');
 }
 
-// A new pick in a day already read makes that day new again, and reading
-// one page never changes what is new on the other.
+// A pick added since the last visit is marked for one visit, in the week that is
+// always open and in one that is closed. Reading one page never changes what is
+// new on the other.
 await late.goto(`${origin}science/`);
-await late.evaluate(() => localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).map((item) => (item === document.querySelector(".block").dataset.mark ? `${item}-before` : item)))));
+const forget = (selector) => late.evaluate((css) => {
+  const {mark} = document.querySelector(css).dataset;
+  localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).filter((item) => item !== mark)));
+}, selector);
+await forget(".week .pick");
 await late.reload();
-if (await late.locator(".fresh:visible").count() !== 1) problems.push("science: a day whose picks changed is not marked as new");
+if (await late.locator(".fresh:visible").count() !== 1) problems.push("science: a new pick this week is not marked");
+await late.reload();
+if (await late.locator(".fresh:visible").count() !== 0) problems.push("science: a pick that was seen is still marked as new");
+await forget(".block .pick");
+await late.reload();
+if (await late.locator(".block > summary .fresh:visible").count() !== 1) problems.push("science: an older week with a new pick is not marked");
 await late.goto(origin);
 if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: visiting the science page changed what is new here");
+
+// The two layouts. The lead story opens the first pick of each week, and the
+// choice is still there on the next visit.
+for (const scheme of ["light", "dark"]) {
+  const science = await browser.newPage({viewport: {width: 375, height: 812}, deviceScaleFactor: 2, colorScheme: scheme});
+  await science.goto(`${origin}science/`);
+  const open = () => science.locator(".week .pick[open]").count();
+  const weeks = await science.locator(".week").count();
+  if (await open() !== 0) problems.push("science: five lines starts with a paper open");
+  await science.getByRole("button", {name: "Lead story"}).click();
+  if (await open() !== weeks) problems.push("science: the lead story does not open");
+  await science.reload();
+  if (await open() !== weeks || await science.locator('.views [aria-pressed="true"]').textContent() !== "Lead story") problems.push("science: the chosen layout is not remembered");
+  if (await science.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push("science: the lead story is wider than the screen");
+  if (screenshots) await science.screenshot({path: path.join(screenshots, `science-lead-${scheme}.png`), fullPage: true});
+  await science.getByRole("button", {name: "Five lines"}).click();
+  if (await open() !== 0) problems.push("science: going back to five lines leaves a paper open");
+  await science.close();
+}
 
 await browser.close();
 server.close();

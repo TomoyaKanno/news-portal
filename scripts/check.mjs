@@ -38,7 +38,7 @@ try {
     else if (!isDeepStrictEqual(withoutCorrection(JSON.parse(git("show", `${base}:${file}`))), withoutCorrection(JSON.parse(await readFile(path.join(root, file), "utf8"))))) problems.push(`${file} was rewritten`);
   }
   // A listed paper stays listed, wherever its file goes.
-  const kept = new Set(science.journals.flatMap(({days}) => days.flatMap(allPapers).map(({doi}) => doi)));
+  const kept = new Set(science.journals.flatMap(({weeks}) => weeks.flatMap(allPapers).map(({doi}) => doi)));
   for (const file of known ? git("ls-tree", "-r", "--name-only", base, "papers/").split("\n").filter(Boolean) : []) {
     for (const [, doi] of git("show", `${base}:${file}`).matchAll(/"doi": "([^"]+)"/g)) if (!kept.has(doi)) problems.push(`${doi} was listed in ${file} and is gone`);
   }

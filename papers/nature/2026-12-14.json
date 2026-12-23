@@ -1,182 +1,222 @@
 {
-  "headline": "An AI for proteins that change shape, superconductors near −3°C, and a TB antibiotic lead",
   "picks": [
     {
       "doi": "10.1038/s41586-026-11440-4",
+      "line": "An AI predicts the many shapes a protein shifts between",
       "title": "Conformational ensemble prediction for multidomain proteins and complexes",
       "author": "Junjie Zhu",
       "lab": "Hai-Feng Chen",
       "org": "Shanghai Jiao Tong University",
-      "summary": "An AI model predicts the many shapes a protein shifts between, floppy parts included, rather than one fixed structure, and beats existing methods."
+      "date": "2026-12-16",
+      "summary": "The model, IDPFold2, sends rigid and floppy regions to separate expert networks, fits experiments better than existing methods, and works on large complexes too."
     },
     {
       "doi": "10.1038/s41586-026-11438-y",
+      "line": "Signs of superconductivity near −3°C, under crushing pressure",
       "title": "Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H",
       "author": "Yinggang Song",
       "lab": "Yanming Ma",
       "org": "Jilin University",
+      "date": "2026-12-16",
       "summary": "Fourteen samples of a lanthanum, scandium and hydrogen compound began to superconduct above −3°C, though only under extreme pressure, and two other papers out the same day support it."
     },
     {
       "doi": "10.1038/s41586-026-11432-4",
+      "line": "Small DNA changes set human neurons apart from chimps’",
       "title": "FOS binding sites shape evolution of human activity-dependent gene programs",
       "author": "Ava C. Carter",
       "lab": "Michael E. Greenberg",
       "org": "Harvard Medical School",
+      "date": "2026-12-16",
       "summary": "More than half of the sites where a key activity-sensing protein binds DNA in neurons differ between humans and chimpanzees, often by one letter."
     },
     {
       "doi": "10.1038/s41586-026-11450-2",
+      "line": "A study of 80,000 children ties 6,073 DNA sites to health",
       "title": "Genome-wide association study of child health and development in Japan",
       "author": "Natsuhiko Kumasaka",
       "org": "JECS Genetics Research Group",
-      "summary": "A study of about 80,000 children in Japan flags 6,073 places in the genome linked to health and development, about a fifth possibly new."
+      "date": "2026-12-16",
+      "summary": "The Japanese birth cohort covers 1,255 traits from pregnancy to age four, from food allergies to development, and about a fifth of the links may be new."
     },
     {
       "doi": "10.1038/s41586-026-11422-6",
+      "line": "A new antibiotic hits TB where no current drug does",
       "title": "A selective antimycobacterial agent targeting a unique site on the ribosome",
       "author": "Michael A. Cook",
       "lab": "Gerard D. Wright",
       "org": "McMaster University",
+      "date": "2026-12-16",
       "summary": "A newly found natural antibiotic, saskemycin, stops the bacteria behind tuberculosis and its relatives by jamming their protein factories at a spot no current drug uses."
     }
   ],
   "others": [
     {
+      "doi": "10.1038/s41586-026-11536-x",
+      "title": "Descriptor-guided coordination engineering for perovskite–CIGS tandems",
+      "author": "Zhongyang Zhang",
+      "lab": "Qi Chen",
+      "date": "2026-12-17"
+    },
+    {
       "doi": "10.1038/s41586-026-11373-y",
       "title": "TREX1 mislocalization enables PROTAC therapy for a genetic disease",
       "author": "Samuel D. Chauvin",
-      "lab": "Jonathan J. Miner"
+      "lab": "Jonathan J. Miner",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11394-7",
       "title": "TDP-43 toxic gain of function links ALS, FTD and Alzheimer's disease via mis-splicing",
       "author": "Welmoed van Zuiden",
-      "lab": "Eran Hornstein"
+      "lab": "Eran Hornstein",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11413-7",
       "title": "CAR-DC1s drive polyclonal neoantigen-specific immunity",
       "author": "Shelby Namen",
-      "lab": "Carl J. DeSelm"
+      "lab": "Carl J. DeSelm",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11430-6",
       "title": "Ecological determinants of disease and immunity in myelodysplastic syndromes",
       "author": "Robert F. Stanley",
-      "lab": "Susan DeWolf"
+      "lab": "Susan DeWolf",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11405-7",
       "title": "Autoantibody-bound extracellular MDA5 filaments on LINE RNA drive autoimmunity",
       "author": "Tiffany Y.-T. Hsu",
-      "lab": "Sun Hur"
+      "lab": "Sun Hur",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11443-1",
       "title": "O-Acetyl-ADP-ribose suppresses fatty acid oxidation via ACADM inhibition",
       "author": "Song-Hua Hu",
-      "lab": "Marcia C. Haigis"
+      "lab": "Marcia C. Haigis",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11418-2",
       "title": "Cohesion establishment by CTCF and MCM3",
       "author": "Roel Oldenkamp",
-      "lab": "Benjamin D. Rowland"
+      "lab": "Benjamin D. Rowland",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11416-4",
       "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
       "author": "Joshua J. Graham",
-      "lab": "Daniel Panne"
+      "lab": "Daniel Panne",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11398-3",
       "title": "Computational design of a zero-radius proximity labelling enzyme",
       "author": "Shizhong A. Dai",
-      "lab": "Alice Y. Ting"
+      "lab": "Alice Y. Ting",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11424-4",
       "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
       "author": "Liangliang Shen",
-      "lab": "Guangye Han"
+      "lab": "Guangye Han",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11434-2",
       "title": "Spatial single-cell transcriptome–translatome co-profiling in the ageing brain",
       "author": "Jiakun Tian",
-      "lab": "Xiao Wang"
+      "lab": "Xiao Wang",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11381-y",
       "title": "The neuronal circuit architecture of mouse brains",
-      "author": "Partha P. Mitra"
+      "author": "Partha P. Mitra",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11390-x",
       "title": "A paired superficial adenohypophysis is ancestral for jawed vertebrates",
-      "author": "Valéria Vaškaninová"
+      "author": "Valéria Vaškaninová",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11425-3",
       "title": "Priapulids polarize the recurring genomic evolution of Ecdysozoa",
       "author": "Ferdinand Marlétaz",
-      "lab": "Maximilian J. Telford"
+      "lab": "Maximilian J. Telford",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11446-y",
       "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
-      "author": "Dmitry Sidorenko"
+      "author": "Dmitry Sidorenko",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11426-2",
       "title": "A shortcut in Atlantic overturning",
-      "author": "Marie-José Messias"
+      "author": "Marie-José Messias",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11371-0",
       "title": "Neglected carbon leakage across global metal recycling supply chains",
       "author": "Quanzhi Xia",
-      "lab": "Jing Meng"
+      "lab": "Jing Meng",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11395-6",
       "title": "Spectral observations of Earth as a habitable exoplanet analogue",
-      "author": "A. A. Simon"
+      "author": "A. A. Simon",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11349-y",
       "title": "Nearly pristine gas in a galaxy one billion years after the Big Bang",
-      "author": "Sarah E. I. Bosman"
+      "author": "Sarah E. I. Bosman",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11437-z",
       "title": "Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H",
       "author": "Xinyue Wu",
-      "lab": "Tian Cui"
+      "lab": "Tian Cui",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11367-w",
       "title": "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
-      "author": "Feng Du"
+      "author": "Feng Du",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11382-x",
       "title": "Evidence for quadruple spin-texture locking in a 2D d-wave altermagnet",
       "author": "Dan Mu",
-      "lab": "Hong Ding"
+      "lab": "Hong Ding",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11314-9",
       "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
-      "author": "Yusheng Bian"
+      "author": "Yusheng Bian",
+      "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11372-z",
       "title": "Reversible lignin stabilization during aqueous alkaline pulping",
       "author": "Zezhong John Li",
-      "lab": "Jeremy S. Luterbacher"
+      "lab": "Jeremy S. Luterbacher",
+      "date": "2026-12-16"
     }
   ]
 }

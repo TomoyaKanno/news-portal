@@ -1,43 +1,52 @@
 {
-  "headline": "How a brain tumor mutation silences a gene, spiders that mutate less, and edible batteries",
   "picks": [
     {
       "doi": "10.1126/science.aeb4238",
+      "line": "A brain tumor mutation silences a gene with DNA methylation",
       "title": "Mutant IDH silences GSX2 to reprogram neural progenitor cell fate and promote gliomagenesis",
       "author": "Yi Xiao",
       "lab": "Samuel K. McBrayer",
       "org": "UT Southwestern Medical Center",
-      "summary": "A mutation common in some brain tumors adds DNA methylation that silences one gene and steers young brain cells toward cancer; restoring it held tumors back in mice."
+      "date": "2026-12-17",
+      "summary": "In mice, the IDH mutation shut off the gene GSX2, which steered young brain cells toward cancer; switching the gene back on held tumors back."
     },
     {
       "doi": "10.1126/science.aeb4028",
+      "line": "Spiders that live in groups mutate at half the usual rate",
       "title": "Repeated evolution of sociality is associated with reduced mutation rates in spiders",
       "author": "Jilong Ma",
       "lab": "Mikkel Heide Schierup",
       "org": "Aarhus University",
+      "date": "2026-12-17",
       "summary": "Spiders that evolved to live in groups have about half the mutation rate of their relatives, the opposite of what a leading theory predicts."
     },
     {
       "doi": "10.1126/science.aeg3072",
+      "line": "Carbon dioxide from the air turns into plastic in seconds",
       "title": "Supramolecular plastics from carbon dioxide",
       "author": "Yang Hong",
       "lab": "Takuzo Aida",
       "org": "The University of Tokyo",
+      "date": "2026-12-17",
       "summary": "Carbon dioxide, even straight from the air, forms a plastic within seconds when mixed with simple compounds, which can then be recovered and reused."
     },
     {
       "doi": "10.1126/science.ads9600",
+      "line": "A Moon lander studied a rock that seems to come from the mantle",
       "title": "Lander observations of a rock with centimeter-sized olivine clasts sourced from the lunar mantle",
       "author": "Makiko Ohtake",
       "org": "Okayama University",
+      "date": "2026-12-17",
       "summary": "Japan’s Moon lander studied a rock whose crystals appear to come from the mantle, a rare direct look at the Moon’s interior."
     },
     {
       "doi": "10.1126/science.aec8672",
+      "line": "Edible battery noodles can power implants in the gut",
       "title": "Eating battery noodles for in-body power",
       "author": "Xinheng Yan",
       "lab": "Huisheng Peng",
       "org": "Fudan University",
+      "date": "2026-12-17",
       "summary": "Noodles with batteries inside can be swallowed, attach to implants in the gut and power them, which could avoid surgery to replace batteries."
     }
   ],
@@ -45,91 +54,106 @@
     {
       "doi": "10.1126/science.aeg9511",
       "title": "A stalled 100,000-year-old human expansion wave out of Africa",
-      "author": "Jeffrey I. Rose"
+      "author": "Jeffrey I. Rose",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aej0732",
       "title": "RNA-guided type III-E CRISPR-Cas protease activates a pore-forming antiphage defense",
       "author": "Jiancheng An",
-      "lab": "Kazuki Kato"
+      "lab": "Kazuki Kato",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aef0738",
       "title": "mRNAs undergo 5' nucleotide additions in response to UTP fluctuations",
       "author": "Jianheng Fox Liu",
-      "lab": "Samie R. Jaffrey"
+      "lab": "Samie R. Jaffrey",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aee6948",
       "title": "Tyrosine halogenation converts α-defensins into potent immunomodulators",
       "author": "Alessandro Foti",
-      "lab": "Arturo Zychlinsky"
+      "lab": "Arturo Zychlinsky",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aef6278",
       "title": "Polyamine dysregulation causes resistance to sodium channel-targeting antiseizure medications",
       "author": "Kunihiko Araki",
-      "lab": "Heinz Beck"
+      "lab": "Heinz Beck",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aee0783",
       "title": "Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD",
       "author": "Teng Han",
-      "lab": "Charles L. Sawyers"
+      "lab": "Charles L. Sawyers",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aej3898",
       "title": "Climate controls bedrock river concavity",
       "author": "Adam G. G. Smith",
-      "lab": "Jingtao Lai"
+      "lab": "Jingtao Lai",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.adz3871",
       "title": "Alkylotrophic methanogenesis imparts a heavy carbon isotope signature on subsurface methane",
       "author": "Ling Li",
-      "lab": "Lei Cheng"
+      "lab": "Lei Cheng",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aek3450",
       "title": "High-specific-power lead-free nonlinear pyroelectric generator",
       "author": "Moiz Khalil",
-      "lab": "Emmanuel Defay"
+      "lab": "Emmanuel Defay",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aec6639",
       "title": "Three-dimensional electron diffraction reveals gas adsorption evolution of flexible zeolites",
       "author": "Yuanhao Li",
-      "lab": "Zhongmin Liu"
+      "lab": "Zhongmin Liu",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.adw7532",
       "title": "Signatures of superconductivity near reentrant and fractional quantum anomalous Hall insulators",
       "author": "Fan Xu",
-      "lab": "Tingxin Li"
+      "lab": "Tingxin Li",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.adx9157",
       "title": "Direct real-space imaging of sign-reversal superconducting state by scanning Josephson tunneling",
       "author": "Tianheng Wei",
-      "lab": "Jian Wang"
+      "lab": "Jian Wang",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.adx4103",
       "title": "Non-Landau quasiparticles in strain-tuned Sr_2_RuO_4_",
       "author": "A. Hunter",
-      "lab": "F. Baumberger"
+      "lab": "F. Baumberger",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aej8867",
       "title": "Strongly coupled ultracompressed self-cavity plasmon polaritons at millikelvin temperatures",
       "author": "Luojia Zhang",
-      "lab": "Valla Fatemi"
+      "lab": "Valla Fatemi",
+      "date": "2026-12-17"
     },
     {
       "doi": "10.1126/science.aek1747",
       "title": "Phase locking nuclear spins in silicon with spin-orbit coupling",
       "author": "Habitamu Y. Walelign",
-      "lab": "John M. Nichol"
+      "lab": "John M. Nichol",
+      "date": "2026-12-17"
     }
   ]
 }

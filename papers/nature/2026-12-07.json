@@ -1,22 +1,229 @@
 {
-  "headline": "A high-end microscope that travels, and light that splits molecules to build new ones",
   "picks": [
+    {
+      "doi": "10.1038/s41586-026-11407-5",
+      "line": "A mystery mutation pattern may come from DNA-copying errors",
+      "title": "Collateral mutagenesis funnels varied DNA damage types into signature SBS5",
+      "author": "Natanael Spisak",
+      "lab": "Molly Przeworski",
+      "org": "Columbia University",
+      "date": "2026-12-09",
+      "summary": "The pattern, called SBS5, turns up across human tissues, and modeling suggests many kinds of DNA damage trip the copying machinery into the same errors."
+    },
+    {
+      "doi": "10.1038/s41586-026-11383-w",
+      "line": "Dog breeds’ family lines split at least 1,000 years ago",
+      "title": "Lineages leading to European dog breeds diverged by the high Middle Ages",
+      "author": "Laura Botigué",
+      "org": "Centre for Research in Agricultural Genomics",
+      "date": "2026-12-09",
+      "summary": "DNA from 51 ancient European dogs shows that the lines behind breeds such as dachshunds and greyhound types had split by about 1,000 years ago, long before modern breeding."
+    },
+    {
+      "doi": "10.1038/s41586-026-11397-4",
+      "line": "A gene therapy for severe autism helped monkeys in one dose",
+      "title": "Gene therapy improves phenotypes in a SHANK3 marmoset model of autism",
+      "author": "William Menegas",
+      "lab": "Guoping Feng",
+      "org": "Massachusetts Institute of Technology",
+      "date": "2026-12-09",
+      "summary": "In an early study, one dose of gene therapy improved behavior and brain connections in marmoset monkeys with a mutation that causes severe autism in people."
+    },
+    {
+      "doi": "10.1038/s41586-026-11419-1",
+      "line": "Reported dengue cases are up about 34-fold since 1990",
+      "title": "Rapid global growth and intensification of dengue since 1990",
+      "author": "Ahyoung Lim",
+      "lab": "Oliver J. Brady",
+      "org": "London School of Hygiene & Tropical Medicine",
+      "date": "2026-12-09",
+      "summary": "That is much faster than an earlier estimate, and epidemics increasingly peak at the same time around the world."
+    },
+    {
+      "doi": "10.1038/s41586-026-11386-7",
+      "line": "Human relatives butchered an elephant 2.6 million years ago",
+      "title": "The oldest known elephant butchery event",
+      "author": "David R. Braun",
+      "org": "Max Planck Institute for Evolutionary Anthropology",
+      "date": "2026-12-09",
+      "summary": "At a site in Ethiopia, early human relatives made stone tools beside an elephant carcass and butchered it 2.6 million years ago, the oldest known case."
+    }
+  ],
+  "others": [
+    {
+      "doi": "10.1038/s41586-026-11389-4",
+      "title": "The contribution of animal pollinators to world crops",
+      "author": "Diana Obregon",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11412-8",
+      "title": "Polo-like kinase 3 restricts HIV-1 translation in resting CD4^+^ T cells",
+      "author": "Li Zhao",
+      "lab": "Hong Shang",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11131-0",
+      "title": "Young donor extracellular vesicles enhance mRNA vaccination in aged mice",
+      "author": "Jingcheng Zhu",
+      "lab": "Michael J. Mitchell",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11362-1",
+      "title": "Age-dependent cGAS-STING activation impairs microglial amyloid clearance",
+      "author": "Seoyeon Lee",
+      "lab": "Bing Ren",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11415-5",
+      "title": "FGF induces reversible oligodendrocyte disease states and myelin damage",
+      "author": "Maya K. Weigel",
+      "lab": "J. Bradley Zuchero",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11441-3",
+      "title": "Bridging the surgical gap in an FDA IDE transcontinental telesurgery trial",
+      "author": "Vipul Patel",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11404-8",
+      "title": "Paralogue screens reveal RNF19A-RNF19B as redundant suppressors of tumour immunity",
+      "author": "Aiping Jiang",
+      "lab": "Robert T. Manguso",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11130-1",
+      "title": "Lipid kinase PI5P4Kγ suppresses dendritic cell-driven anti-tumour immunity",
+      "author": "Karen O. Dixon",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11400-y",
+      "title": "Phosphatidylethanolamine lipids secreted by CD8^+^ T cells mediate cytotoxic immunity",
+      "author": "Zhaolin Cheng",
+      "lab": "Chenqi Xu",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11408-4",
+      "title": "Ordered Pyrin inflammasome assembly is licensed by regulated condensation",
+      "author": "Luochen Liu",
+      "lab": "Hao Wu",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11384-9",
+      "title": "Trans-branching controls polyubiquitin chain signalling in DNA replication",
+      "author": "Kirill Petriukov",
+      "lab": "Helle D. Ulrich",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11377-8",
+      "title": "Multiscale wrinkling and folding dynamics in epithelial shells",
+      "author": "Nimesh Chahare",
+      "lab": "Marino Arroyo",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11414-6",
+      "title": "Diffusion-limited redox catalysis in covalently constrained protein interfaces",
+      "author": "Wonseok Lee",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11361-2",
+      "title": "AMOC weakening unlikely to cool large parts of Europe in a warming climate",
+      "author": "Eduardo Alastrué de Asenjo",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11444-0",
+      "title": "Origin of Earth's volatiles from mercury isotopes in Ryugu and Bennu",
+      "author": "Frédéric Moynier",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11364-z",
+      "title": "Superbubble breakout shapes the Milky Way and the Radcliffe Wave",
+      "author": "Tao Wang",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11296-8",
+      "title": "Perovskite/silicon tandem solar modules for automotive photovoltaics",
+      "author": "Zhoucheng Xu",
+      "lab": "Minggao Ouyang",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11307-8",
+      "title": "Reaction-generated Zn_3_(OH)_3_-Cu interfaces for CO_2_ hydrogenation to methanol",
+      "author": "Yunjian Ling",
+      "lab": "Fan Yang",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11402-w",
+      "title": "Microscopic light-emitting diode integration by fluidic self-assembly",
+      "author": "Alper K. Soydan",
+      "lab": "Heiko O. Jacobs",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11385-8",
+      "title": "High-temperature superconductivity in Nd_0.85_Sr_0.15_NiO_2_ membranes under pressure",
+      "author": "Yonghun Lee",
+      "lab": "Harold Y. Hwang",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11344-3",
+      "title": "Electric and magnetic multipoles in g-wave altermagnet CrSb",
+      "author": "Ryo Misawa",
+      "lab": "Max Hirschberger",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11387-6",
+      "title": "Attosecond interferometry of electron recollision in solutions",
+      "author": "Angana Mondal",
+      "lab": "Hans Jakob Wörner",
+      "date": "2026-12-09"
+    },
+    {
+      "doi": "10.1038/s41586-026-11510-7",
+      "title": "A universal log for medical AI",
+      "author": "Ayush Noori",
+      "lab": "Marinka Zitnik",
+      "date": "2026-12-08"
+    },
+    {
+      "doi": "10.1038/s41586-026-11516-1",
+      "title": "One-step azetidine synthesis by C(sp^3^)-H amination of free amines",
+      "author": "Yu-Kun Lin",
+      "lab": "Jin-Quan Yu",
+      "date": "2026-12-08"
+    },
     {
       "doi": "10.1038/s41586-026-11504-5",
       "title": "Modular, portable, high-end microscopy inside and outside the lab",
       "author": "Michael Weber",
       "lab": "Jan Huisken",
-      "org": "Morgridge Institute for Research",
-      "summary": "Flamingo, a portable microscope built from swappable parts, lets biologists take high-quality images of living samples in their own labs or in the field."
+      "date": "2026-12-07"
     },
     {
       "doi": "10.1038/s41586-026-11502-7",
       "title": "Photochemical deconstruction of alkenes into alkylating reagents",
       "author": "Xiaohua Luo",
       "lab": "Ming Joo Koh",
-      "org": "National University of Singapore",
-      "summary": "A light-driven reaction splits common compounds called alkenes and uses one of their carbons to form new bonds, giving simpler routes to complex bioactive molecules."
+      "date": "2026-12-07"
     }
-  ],
-  "others": []
+  ]
 }

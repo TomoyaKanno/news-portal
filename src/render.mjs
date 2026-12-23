@@ -1,4 +1,4 @@
-import {allPapers, issueOf} from "./papers.mjs";
+import {allPapers, issueOf, PICKS} from "./papers.mjs";
 
 // Turns checked content into plain HTML pages. Every page works without scripts.
 const SITE = "Stet";
@@ -85,13 +85,11 @@ ${before ? `          <p class="thread">Before this: ${link(before)}</p>\n` : ""
       </details>`;
 }
 
-const SHOWN = 3; // the newest blocks in each section; the rest wait behind "Show more"
-
-// `blocks` are already markup.
-function renderBlocks(blocks) {
-  const older = blocks.slice(SHOWN);
+// `blocks` are already markup. The newest are on show; the rest wait behind "Show more".
+function renderBlocks(blocks, shown = 3) {
+  const older = blocks.slice(shown);
   return `      <div class="blocks">
-${blocks.slice(0, SHOWN).join("\n")}
+${blocks.slice(0, shown).join("\n")}
 ${older.length === 0 ? "" : `      <details class="more">
         <summary><span class="closed">Show ${older.length} more</span><span class="opened">Show fewer</span><span class="fresh" hidden>New</span></summary>
 ${older.join("\n")}
@@ -112,58 +110,83 @@ ${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}
 
 // PubMed writes H_2_O and ^13^C for lowered and raised characters.
 const scientific = (text) => esc(text).replace(/_([^_\s]+)_/g, "<sub>$1</sub>").replace(/\^([^^\s]+)\^/g, "<sup>$1</sup>");
-const DAYS = 30; // for each journal, two or three months; older days stay in the repository
+const WEEKS = 12; // for each journal; older ones stay in the repository
+const dayMonth = new Intl.DateTimeFormat("en-US", {month: "long", day: "numeric", timeZone: "UTC"});
+const short = (date) => `<time datetime="${date}">${dayMonth.format(new Date(`${date}T00:00:00Z`))}</time>`;
 
 const paperLink = ({doi, title}) => `<a href="https://doi.org/${esc(doi)}">${scientific(title)}</a>`;
-const pickItem = (paper) => `            <li>
+const byline = ({author, lab, org}) => esc([author, lab && `${lab} lab`, org].filter(Boolean).join(", "));
+
+// One line says what was found. The paper itself is a tap away.
+const pickItem = (paper) => `          <li><details class="pick" data-mark="${esc(paper.doi)}">
+            <summary><h4>${esc(paper.line)}<span class="fresh" hidden>New</span></h4></summary>
+            <div class="paper">
               <p class="title">${paperLink(paper)}</p>
               <p>${esc(paper.summary)}</p>
-              <p class="who">${esc([paper.author, paper.lab && `${paper.lab} lab`, paper.org].filter(Boolean).join(", "))}</p>
-            </li>`;
+              <p class="who">${byline(paper)}. Published ${short(paper.date)}.</p>
+            </div>
+          </details></li>`;
 
-// One block for each day of publication: its picks, best first, then the titles
-// of the rest. The mark changes with the picks, so a day whose picks changed
-// counts as new again.
-function renderDay({journal, date, headline, picks, others}) {
-  const id = `${journal.toLowerCase()}-${date}`;
-  const total = allPapers({picks, others}).length;
-  const tally = others.length > 0 ? `Top ${picks.length} of ${total} papers` : `${total} paper${total === 1 ? "" : "s"}`;
-  return `      <details class="block" id="${id}" data-mark="${id}-${picks.map(({doi}) => doi.slice(-4)).sort().join("")}">
+// The picks, best first, then the titles of the rest.
+const weekList = ({picks, others}) => `        <ol class="papers">
+${picks.map(pickItem).join("\n")}
+        </ol>${others.length === 0 ? "" : `
+        <details class="others">
+          <summary>The other ${others.length === 1 ? "one" : others.length}, by title</summary>
+          <ul>
+${others.map((paper) => `            <li>${paperLink(paper)}</li>`).join("\n")}
+          </ul>
+        </details>`}`;
+
+const weekId = ({journal, week}) => `${journal.toLowerCase()}-${week}`;
+const weekTally = ({picks, others}) => (others.length > 0 ? `Top ${picks.length} of ${picks.length + others.length} papers` : `${picks.length} paper${picks.length === 1 ? "" : "s"}`);
+const marks = ({picks}) => esc(picks.map(({doi}) => doi).join(" "));
+
+const openWeek = (item) => `      <div class="week" id="${weekId(item)}" data-marks="${marks(item)}">
+        <h3 class="when">Week of ${short(item.week)}</h3>
+        <p class="tally">${weekTally(item)}</p>
+${weekList(item)}
+      </div>`;
+
+const closedWeek = (item) => `      <details class="block past" id="${weekId(item)}" data-marks="${marks(item)}">
         <summary>
-          <span class="when">${time(date)}<span class="fresh" hidden>New</span></span>
-          <h3>${esc(headline)} <span class="tally">${tally}</span></h3>
+          <span class="when">Week of ${short(item.week)}<span class="fresh" hidden>New</span></span>
+          <h3><span class="teaser">${esc(item.picks[0].line)}</span> <span class="tally">${weekTally(item)}</span></h3>
         </summary>
         <div class="inside">
-          <ol class="papers">
-${picks.map(pickItem).join("\n")}
-          </ol>${others.length === 0 ? "" : `
-          <details class="others">
-            <summary>The other ${others.length === 1 ? "one" : others.length}, by title</summary>
-            <ul>
-${others.map((paper) => `              <li>${paperLink(paper)}</li>`).join("\n")}
-            </ul>
-          </details>`}
+${weekList(item)}
         </div>
       </details>`;
+
+// Five picks are always on show. A week that has just begun may have one or two,
+// so the week before stays open with it.
+export function splitWeeks(weeks) {
+  let shown = 0;
+  let count = 0;
+  while (count < weeks.length && shown < PICKS) shown += weeks[count++].picks.length;
+  return [weeks.slice(0, count), weeks.slice(count)];
 }
 
 // `art` holds the address of our own header picture for each journal. The name is
 // drawn in the picture, so the picture's alt text is the heading.
 export function sciencePage({science, art}) {
-  const about = "The five papers most worth knowing about from each day’s batch in Nature, Science and Cell, each summed up in one sentence.";
-  const journals = science.journals.map(({journal, days}) => ({journal, days: days.slice(0, DAYS)})).filter(({days}) => days.length > 0);
+  const about = "The five papers most worth knowing about each week in Nature, Science and Cell. Tap one for the details.";
+  const journals = science.journals.map(({journal, weeks}) => ({journal, parts: splitWeeks(weeks.slice(0, WEEKS))})).filter(({parts}) => parts[0].length > 0);
   return layout({
     title: `Science | ${SITE}`, description: about, root: "../", page: "science",
     footer: `${checkedLine(science.checkedAt)}
-    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each day and sums them up from their abstracts, so a summary can miss something or be wrong. The picks lean toward what this site’s reader follows. Each entry names the first author, then the lab of the last author. News, comments, reviews and sister journals are left out.</p>
+    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author, then the lab of the last author. News, comments, reviews and sister journals are left out.</p>
     <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>
     <p class="lead">${about}</p>
-${journals.map(({journal, days}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
+    <div class="views" role="group" aria-label="Layout" hidden>
+      <button type="button" data-view="lines" aria-pressed="true">Five lines</button><button type="button" data-view="lead" aria-pressed="false">Lead story</button>
+    </div>
+${journals.map(({journal, parts: [open, closed]}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
       <h2><img class="banner" src="../${art[journal]}" width="1600" height="210" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
-      <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
-${renderBlocks(days.map(renderDay))}
+${open.map(openWeek).join("\n")}
+${closed.length === 0 ? "" : `${renderBlocks(closed.map(closedWeek), 2)}\n`}      <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
     </section>`).join("\n")}`,
   });
 }

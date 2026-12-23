@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {blockProblems, logProblems, sharedNameProblems} from "../src/content.mjs";
-import {journalOf, paperProblems, repeatedPapers} from "../src/papers.mjs";
-import {esc} from "../src/render.mjs";
+import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
+import {esc, splitWeeks} from "../src/render.mjs";
 
 const ID = "2027-01-04-first-order";
 const source = (url, date = "2027-01-04") => ({publisher: "Example News", title: "A report", url, date});
@@ -71,8 +71,8 @@ test("text from the web cannot become markup", () => {
   assert.equal(esc(`<img src=x onerror="a('b')">`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;");
 });
 
-const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", summary: "It found a thing.", ...changes});
-const day = (...papers) => ({journal: "Nature", date: "2027-01-06", headline: "A finding, and another", picks: papers, others: []});
+const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", line: "It found a thing", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", date: "2027-01-06", summary: "It found a thing.", ...changes});
+const week = (...papers) => ({journal: "Nature", week: "2027-01-04", picks: papers, others: []});
 
 test("only the main journals are listed", () => {
   assert.equal(journalOf("10.1038/s41586-026-11422-6"), "Nature");
@@ -81,19 +81,40 @@ test("only the main journals are listed", () => {
   // Nature Medicine, Nature's news pages, Science Advances, Cell Reports, Cancer Cell
   for (const doi of ["10.1038/s41591-026-01234-5", "10.1038/d41586-026-04144-2", "10.1126/sciadv.abc1234", "10.1016/j.celrep.2026.11.031", "10.1016/j.ccell.2026.11.031"]) assert.equal(journalOf(doi), undefined);
   // Neither a sister journal nor the wrong section
-  for (const doi of ["10.1126/sciadv.abc1234", "10.1126/science.aeg3072"]) assert.match(paperProblems(day(paper({doi})), "2027-01-07").join(), /not from the main Nature/);
+  for (const doi of ["10.1126/sciadv.abc1234", "10.1126/science.aeg3072"]) assert.match(paperProblems(week(paper({doi})), "2027-01-07").join(), /not from the main Nature/);
 });
 
 test("a draft paper cannot be published, and a finished one can", () => {
-  assert.deepEqual(paperProblems(day(paper()), "2027-01-07"), []);
-  assert.match(paperProblems(day(paper({summary: "", org: ""})), "2027-01-07").join(), /organization.*summary/);
-  assert.match(paperProblems(day(paper({summary: `${"word ".repeat(31).trim()}.`})), "2027-01-07").join(), /at most 30 words/);
-  assert.match(paperProblems(day(paper()), "2027-01-05").join(), /in the future/);
+  assert.deepEqual(paperProblems(week(paper()), "2027-01-07"), []);
+  assert.match(paperProblems(week(paper({summary: "", org: ""})), "2027-01-07").join(), /organization.*summary/);
+  assert.match(paperProblems(week(paper({summary: `${"word ".repeat(31).trim()}.`})), "2027-01-07").join(), /at most 30 words/);
+  assert.match(paperProblems(week(paper()), "2027-01-05").join(), /in the future/);
 });
 
-test("a day shows five picks, or all of its papers when it has fewer", () => {
+test("weeks run Monday to Sunday, and a paper sits in its own", () => {
+  assert.equal(weekOf("2027-01-04"), "2027-01-04");
+  assert.equal(weekOf("2027-01-10"), "2027-01-04");
+  assert.equal(weekOf("2027-01-01"), "2026-12-28");
+  assert.match(paperProblems({...week(paper()), week: "2027-01-05"}, "2027-01-07").join(), /named after the Monday/);
+  assert.match(paperProblems(week(paper({date: "2027-01-11"})), "2027-01-12").join(), /in the week of 2027-01-04/);
+});
+
+test("a pick has a line that fits a phone", () => {
+  assert.match(paperProblems(week(paper({line: undefined})), "2027-01-07").join(), /needs a line/);
+  assert.match(paperProblems(week(paper({line: "x".repeat(71)})), "2027-01-07").join(), /at most 70 characters/);
+});
+
+test("five picks are on show even when a week has just begun", () => {
+  const picks = (n) => ({picks: Array(n).fill({})});
+  const open = (...counts) => splitWeeks(counts.map(picks)).map((part) => part.length);
+  assert.deepEqual(open(5, 5, 5), [1, 2]);
+  assert.deepEqual(open(2, 5, 5), [2, 1]);
+  assert.deepEqual(open(1), [1, 0]);
+});
+
+test("a week shows five picks, or all of its papers when it has fewer", () => {
   const papers = [1, 2, 3, 4, 5, 6, 7].map((n) => paper({doi: `10.1038/s41586-026-0000${n}-1`}));
-  const problems = (picks, others) => paperProblems({...day(), picks, others: others.map(({doi, title}) => ({doi, title}))}, "2027-01-07").join();
+  const problems = (picks, others) => paperProblems({...week(), picks, others: others.map(({doi, title, date}) => ({doi, title, date}))}, "2027-01-07").join();
   assert.equal(problems(papers.slice(0, 5), papers.slice(5)), "");
   assert.equal(problems(papers.slice(0, 2), []), "");
   assert.match(problems([], papers), /needs 5 picks and has 0/); // a fresh draft
@@ -102,7 +123,7 @@ test("a day shows five picks, or all of its papers when it has fewer", () => {
 });
 
 test("a paper is listed once", () => {
-  assert.deepEqual(repeatedPapers([day(paper()), day(paper({doi: "10.1126/science.aeg3072"}))]), []);
-  assert.match(repeatedPapers([day(paper()), day(paper())]).join(), /listed twice/);
-  assert.match(repeatedPapers([{...day(paper()), others: [paper()]}]).join(), /listed twice/);
+  assert.deepEqual(repeatedPapers([week(paper()), week(paper({doi: "10.1126/science.aeg3072"}))]), []);
+  assert.match(repeatedPapers([week(paper()), week(paper())]).join(), /listed twice/);
+  assert.match(repeatedPapers([{...week(paper()), others: [paper()]}]).join(), /listed twice/);
 });
