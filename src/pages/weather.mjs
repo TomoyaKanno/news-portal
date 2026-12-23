@@ -21,6 +21,7 @@ export const weatherPage = (site) => frame(site, "weather/", {
   body: `    <div class="weather" id="weather" data-state="loading">
       ${titled(1, "Philadelphia", SKYLINE, `../${site.art.Philadelphia}`)}
       <div id="warnings"></div>
+      <p class="unread" id="unread" hidden>The official warnings could not be read just now. <a href="${OFFICIAL}">Check them at the National Weather Service</a></p>
       <div class="page">
         <section class="note" id="note" data-level="${site.note.level}" data-written="${esc(site.note.written_at)}" data-until="${noteEnds(site.note.written_at)}" data-knew="${esc(site.note.official_warnings.join("|"))}">
           <h2 id="level">${LEVELS[site.note.level]}</h2>

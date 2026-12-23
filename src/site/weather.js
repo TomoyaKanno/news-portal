@@ -26,7 +26,7 @@ export function dayName(date, today) {
 
 // The service is moving plain numbers to {value, unitCode}; it sends either.
 const number = (field) => (typeof field === "object" && field !== null ? field.value : field) ?? null;
-const degrees = (value) => `${Math.round(value)}°`.replace("-", "−");
+const degrees = (value) => (value === null ? "–" : `${Math.round(value)}°`.replace("-", "−"));
 
 // The part of the forecast the reader is in now: today while there is daylight
 // left in it, otherwise tonight and then tomorrow.
@@ -48,17 +48,20 @@ export function current(forecast, now) {
   return {title: "Tonight", main: {...describe(night), label: "Low"}, next: tomorrow && {...describe(tomorrow), title: "Tomorrow", label: "high"}};
 }
 
-// Every third hour from now, seven in all: enough to see the day turn.
+// Every third hour from now, seven in all: enough to see the day turn. An hour
+// without a temperature is left out, and a chance the service does not give is
+// null: a gap must not look like 0° or like a dry day.
 export function hours(hourly, now) {
   return hourly.properties.periods
     .filter((period) => Date.parse(period.endTime) > now)
     .filter((_, i) => i % 3 === 0)
     .slice(0, 7)
-    .map((period, i) => ({
-      time: i === 0 ? "Now" : hour.format(new Date(period.startTime)),
+    .filter((period) => number(period.temperature) !== null)
+    .map((period) => ({
+      time: Date.parse(period.startTime) <= now ? "Now" : hour.format(new Date(period.startTime)),
       temperature: degrees(number(period.temperature)),
       value: number(period.temperature),
-      chance: number(period.probabilityOfPrecipitation) ?? 0,
+      chance: number(period.probabilityOfPrecipitation),
     }));
 }
 

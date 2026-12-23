@@ -33,7 +33,13 @@ function showWarnings(list) {
     make("p", "official", text))));
 }
 
-function showToday({title, main, next}, steps, now) {
+function showIssued(time, now) {
+  const stale = now - time > STALE;
+  $("updated").classList.toggle("late", stale);
+  $("updated").textContent = `${stale ? "This forecast is old and may be wrong. " : ""}Issued ${time.toLocaleString("en-US", {timeZone: TIME_ZONE, weekday: "long", hour: "numeric", minute: "2-digit"})} by the National Weather Service.`;
+}
+
+function showToday({title, main, next}, now) {
   $("title").textContent = title;
   $("date").textContent = new Intl.DateTimeFormat("en-US", {timeZone: TIME_ZONE, weekday: "long", month: "long", day: "numeric"}).format(now);
   const beside = next ? make("span", "beside", `${next.title.toLowerCase()} `, make("b", "", next.temperature), ` ${next.label}`) : "";
@@ -41,12 +47,14 @@ function showToday({title, main, next}, steps, now) {
   $("summary").textContent = main.summary;
   $("detail").textContent = main.detail;
   $("next").replaceChildren(...(next ? [make("strong", "", next.title), ` ${next.summary}.`] : []));
-  showHours(steps);
 }
 
 // The numbers rise and fall with the temperature, and the bars with the chance
 // of rain or snow. A dry day has no bars, only a line that says so.
 function showHours(steps) {
+  $("hours").replaceChildren();
+  $("key").textContent = "";
+  if (steps.length < 2) return;
   const row = (name, label, cells) => make("tr", name, make("th", "", make("span", "sr", label)), ...cells);
   const values = steps.map(({value}) => value);
   const top = Math.max(...values);
@@ -56,7 +64,8 @@ function showHours(steps) {
     number.style.setProperty("--drop", ((top - value) / range).toFixed(2));
     return make("td", "degrees", number);
   });
-  const wet = Math.max(...steps.map(({chance}) => chance)) >= 15;
+  const known = steps.every(({chance}) => chance !== null);
+  const wet = known && Math.max(...steps.map(({chance}) => chance)) >= 15;
   const chances = steps.map(({chance}) => {
     const bar = make("i", "");
     bar.style.setProperty("--chance", `${chance}%`);
@@ -67,32 +76,37 @@ function showHours(steps) {
     ...(wet ? [row("chances", "Chance of rain or snow", chances)] : []),
     row("times", "Time", steps.map((step) => make("td", "time", step.time))),
   );
-  $("key").textContent = wet ? "Bars show the chance of rain or snow." : "Rain or snow is unlikely in these hours.";
+  if (known) $("key").textContent = wet ? "Bars show the chance of rain or snow." : "Rain or snow is unlikely in these hours.";
 }
 
+// The service answers each question by itself, so one may fail alone. Whatever did
+// arrive is shown. A missing answer about warnings must never look like "none", so
+// the page says so and keeps the ones it knew.
+const answered = (answer, show) => answer.then(show).then(() => true, (error) => {
+  console.warn("No answer from the National Weather Service:", error);
+  return false;
+});
+
 async function load() {
-  $("weather").dataset.state = "loading";
-  try {
-    const now = Date.now();
-    const place = get(`${API}/points/${PLACE}`);
-    const [forecast, hourly, alerts] = await Promise.all([
-      place.then(({properties}) => get(`${properties.forecast}?units=si`)),
-      place.then(({properties}) => get(`${properties.forecastHourly}?units=si`)),
-      get(`${API}/alerts/active?point=${PLACE}`),
-    ]);
-    const official = warnings(alerts, now);
-    showWarnings(official);
-    checkNote(official);
-    showToday(current(forecast, now), hours(hourly, now), now);
-    const updated = new Date(forecast.properties.updateTime);
-    const stale = now - updated > STALE;
-    $("updated").classList.toggle("late", stale);
-    $("updated").textContent = `${stale ? "This forecast is old and may be wrong. " : ""}Issued ${updated.toLocaleString("en-US", {timeZone: TIME_ZONE, weekday: "long", hour: "numeric", minute: "2-digit"})} by the National Weather Service.`;
-    $("weather").dataset.state = "ready";
-  } catch (error) {
-    console.warn("Forecast unavailable:", error);
-    $("weather").dataset.state = "failed";
-  }
+  if ($("weather").dataset.state !== "ready") $("weather").dataset.state = "loading"; // a refresh keeps what is there
+  const now = Date.now();
+  const place = get(`${API}/points/${PLACE}`);
+  const from = (field) => place.then(({properties}) => get(`${properties[field]}?units=si`));
+  const [warned, forecast, hourly] = await Promise.all([
+    answered(get(`${API}/alerts/active?point=${PLACE}`), (alerts) => {
+      const official = warnings(alerts, now);
+      showWarnings(official);
+      checkNote(official);
+    }),
+    answered(from("forecast"), (answer) => {
+      showToday(current(answer, now), now);
+      showIssued(new Date(answer.properties.updateTime), now);
+    }),
+    answered(from("forecastHourly"), (answer) => showHours(hours(answer, now))),
+  ]);
+  $("unread").hidden = warned || !forecast;
+  if (!hourly) showHours([]);
+  $("weather").dataset.state = forecast ? "ready" : "failed";
 }
 
 const setNote = (level, heading) => {
@@ -119,7 +133,7 @@ function dateNote() {
 // A note written this morning cannot know about a warning from this afternoon,
 // and must not go on calling the day clear.
 function checkNote(list) {
-  if ($("note").dataset.level !== "none" && unknownTo($("note").dataset.knew, list).length > 0) setNote("none", "Written before the warning above");
+  if ($("note").dataset.level !== "none" && unknownTo($("note").dataset.knew, list).length > 0) setNote("none", "Written before a newer warning");
 }
 
 $("retry").addEventListener("click", load);

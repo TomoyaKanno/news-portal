@@ -30,7 +30,7 @@ export const iso = (time) => new Date(time).toISOString();
 export const PHONE = {viewport: {width: 375, height: 812}, deviceScaleFactor: 2, isMobile: true, hasTouch: true};
 
 // A reader with their own memory. `at` sets the time, `weather` what the service says
-// (null for an outage). Tests never meet the real service: they must not fail because
+// (null for an outage, or for one part of it). Tests never meet the real service: they must not fail because
 // of an outage, or pass because today happens to be calm.
 export async function reader({browser, origin, expect}, name, settings = {}) {
   const {isMobile, ...common} = settings;
@@ -40,9 +40,9 @@ export async function reader({browser, origin, expect}, name, settings = {}) {
   let answers = null;
   let place = name;
   await page.route("https://api.weather.gov/**", (route) => {
-    if (!answers) return route.fulfill({status: 503, body: "{}", headers: {"access-control-allow-origin": "*"}});
     const url = route.request().url();
     const kind = ["points", "alerts", "hourly"].find((part) => url.includes(`/${part}`)) ?? "forecast";
+    if (!answers?.[kind]) return route.fulfill({status: 503, body: "{}", headers: {"access-control-allow-origin": "*"}});
     return route.fulfill({json: answers[kind], headers: {"access-control-allow-origin": "*"}});
   });
   page.on("pageerror", (error) => expect(false, `${place}: ${error.message}`));

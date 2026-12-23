@@ -2,27 +2,54 @@
 
 Stet is a small public news site. Each topic is one running list of collapsed blocks, and a block is added only when something meaningful happens. A scheduled Claude run edits it every morning by following `EDITOR.md`. Read `README.md` first.
 
-- The blocks are the product. The morning run, the log and the code exist to serve them.
-- Do not add features that report activity. "Nothing changed" must never reach the reader as a message.
-- The Science page is a selection: for each journal and each week, the five papers most worth the reader's time, best first, with the titles of the rest behind one tap. Five are always on show without a tap, so a week that has just begun keeps the one before it open. The reader can switch between two layouts, five lines or a lead story; keep both working. The choosing is the morning run's judgement, so do not turn it into categories, filters or scores. The owner tried field filters and dropped them. What the reader works on is described only in the scheduled task's own instructions, never in this repository.
-- Journal covers are copyrighted, so link to the current issue and never copy or embed a cover here. The headers in `src/site/art/` are our own pictures (1600 × 210, AVIF), slim on purpose. The journal's name starts at the left and is taller than the picture, so its top and bottom are cut off, and the art has the rest of the strip to itself. The lettering is not the journal's logo. The flowers in Nature's come from Köhler's Medizinal-Pflanzen (1887, public domain).
-- A news topic can have a picture across its top: `src/site/art/<id>.avif` in the same size, with a `picture` in its brief that gives the alt text and the credits. The title is real text laid over it in white, so keep the left 60% dark; the browser check measures the contrast behind the letters and fails under 4.5. Boeing and Airbus shows a 777 and an A350 nose to nose, the 777 coming out of the night. Rapidus shows a real wafer photo, with the lens and the exposure light drawn on top. The licenses ask for the credits and the note about changes in the page footer, so keep them there. Use only real photos that are free to edit and share, never a company's press photos or an AI-made picture, and never mirror a plane, because its lettering would read backwards.
-- `src/papers.mjs` holds the rules for papers. Drafts come from `npm run papers`, so titles and links are never typed by hand.
-- One topic is one segment. Do not split a topic into several stories.
-- `src/content.mjs` is the one place that decides whether content is valid. Put new content rules there, with a test.
-- Published blocks are permanent. The only edit they can receive is a `correction`. `now.json` is the one part of a topic that is rewritten. "Coming up" shows the next known date only, and never one that has passed. "The story so far" rests on the blocks alone, so it can never say more than they do.
-- News pages are plain HTML and must read fully without scripts: marks, dots and the line from the weather note are extras. Keep runtime dependencies at zero; fonts ship with the build.
-- The weather page is the one exception: it reads the National Weather Service in the visitor's browser, so it is never stale. `src/site/weather.js` turns that data into what the page shows, and is pure and tested. Warnings are shown exactly as issued.
-- The weather is one card: the city, any official warnings, the note, then the day. In the hours, the temperatures stand higher or lower as they rise and fall, and bars show the chance of rain or snow. On a dry day a sentence replaces the bars.
-- The colored note on the weather page is the morning run's own judgement, in `weather/note.json`. Do not turn it back into rules. The page takes it down after 30 hours and greys it out when a warning appears that the note did not know about. Keep both: old or overtaken advice must never look current.
-- Green, yellow and red belong to that note only, and always come with words.
-- Blue (`--new`) means new. Do not use it for anything else. A story is marked until it is opened, or until the day after its headline was on screen, so nobody has to clear marks by hand. A dot on a tab means something new is waiting on that page (`src/site/nav.js`).
-- On a yellow or red day the first sentence of the weather note stands above the news until the reader has opened the weather page. It is never shown on a green day, never when it is old, and it gives way to a newer official warning.
-- Each section sits in a thin border (`--edge`), a little darker than the lines between its blocks (`--rule`). Keep the two apart, so a section reads as one box.
-- Design for a phone first. The page must be useful with every block closed. The first screen belongs to stories: explain the site in the footer or the log, not above the first headline.
-- When a block has an `edit`, the closed block already shows it: the old fact struck out, the new one written in. That is the site's own way of saying what changed, so keep it short enough for one or two lines.
-- On a wide screen the sections stand side by side. They are laid out by their own width (`@container section`), so a narrow column on a computer looks like a phone.
-- Pull requests build and test but never publish. Only `main` publishes, and only after every page opens cleanly in a browser. Do not weaken that check to get something out.
-- The repository is public. Keep anything personal out of it. News comes from public web sources, never from the owner's email.
+## What must stay true
 
-Publish with `npm run release -- "message"`, which stops before committing if any check fails. Look at the screenshots too (`SMOKE_SCREENSHOTS=shots`); the check cannot tell whether a page reads well.
+- The blocks are the product. The morning run, the log and the code exist to serve them. Never add a feature that reports activity: "nothing changed" must not reach the reader as a message.
+- One topic is one segment. Do not split it into several stories.
+- Published blocks are permanent. The only edit they can receive is a `correction`. `now.json` is the one part of a topic that is rewritten: "Coming up" shows the next known date and never one that has passed, and "The story so far" rests on the blocks alone, so it can never say more than they do.
+- The repository is public. Keep anything personal out of it, including what the reader works on: that is only in the scheduled task's own instructions. News comes from public web sources, never from the owner's email.
+- News and Science are plain HTML and must read fully without scripts. Marks, dots and the line from the weather note are extras. There are no runtime dependencies, and fonts ship with the build.
+
+## Where things are
+
+- `src/content.mjs` decides whether content is valid, and `src/papers.mjs` does so for papers. Put a new content rule there, with a test.
+- `src/pages/` has one file for each page, and `parts.mjs` for what they share. `src/build.mjs` writes the site to a folder.
+- `src/site/` is what the browser gets. `weather.js` turns the forecast into what the page shows, with no page or network code, so it can be tested.
+- `test/busy-site.mjs` is a made-up site that uses every feature at the limit of the rules. The browser checks run on it as well as on the real one. When you add a feature, put it there and check it in `scripts/smoke/`.
+
+## How it should look and behave
+
+- Design for a phone first. The page must be useful with every block closed, and the first screen belongs to stories. Explain the site in the footer or the log, not above the first headline.
+- Each section is one box with a thin border (`--edge`), a little darker than the lines between its blocks (`--rule`). Keep the two apart.
+- Sections are laid out by their own width (`@container section`), so a narrow column on a computer looks like a phone. From 72rem they stand side by side.
+- Blue (`--new`) means new, and nothing else is blue. A story is marked until it is opened, or until the day after its headline was on screen, so nobody has to clear marks by hand. A dot on a tab means something new is waiting on that page.
+- A block with an `edit` shows it while closed: the old fact struck out, the new one written in. Keep it short enough for one or two lines.
+- Nothing may move once the page is up. Safari does not hold the reader's place when something appears higher up.
+
+## Science
+
+- For each journal and week, the five papers most worth the reader's time, best first, with the titles of the rest behind one tap. Five are always on show, so a week that has just begun keeps the one before it open.
+- The choosing is the morning run's judgement. Do not turn it into categories, filters or scores: the owner tried field filters and dropped them.
+- The reader can switch between five lines and a lead story. Keep both working.
+- Drafts come from `npm run papers`, so titles and links are never typed by hand.
+
+## Weather
+
+- Today's forecast and the warnings are read from the National Weather Service in the visitor's browser, so they are never stale. Warnings are shown exactly as issued.
+- The colored note is the morning run's own judgement, in `weather/note.json`. Do not turn it back into rules. The page takes it down after 30 hours and greys it out when a warning appears that the note did not know about. Keep both: old or overtaken advice must never look current.
+- Green, yellow and red belong to that note only, and always come with words.
+- On a yellow or red day its first sentence stands above the news until the reader has opened the weather page. It never shows on a green day or when it is old, and it gives way to a newer official warning.
+
+## Pictures
+
+- The headers in `src/site/art/` are 1600 × 210 AVIF files, slim on purpose. The originals, source photos and scripts are on the `pictures` branch.
+- News and weather titles are real text laid over the picture in white, so keep its left 60% dark. The browser check measures the contrast behind the letters and fails under 4.5.
+- A topic's picture is `<topic>.avif`, with a `picture` in its brief that gives the alt text and the credits. The licenses ask for the credits and the note about changes in the footer, so keep them there.
+- Use only real photos that are free to edit and share: never a company's press photos or an AI-made picture. Never mirror a plane, because its lettering would read backwards.
+- Journal covers are copyrighted. Link to the current issue, and never copy or embed a cover. The lettering on our own headers is not the journals' logos.
+
+## Publishing
+
+Publish with `npm run release -- "message"`. It stops before committing if any check fails. Look at the screenshots too (`SMOKE_SCREENSHOTS=shots`), because the check cannot tell whether a page reads well.
+
+Only `main` publishes, and only after every page opens cleanly in Chrome. A second workflow repeats the browser checks in the engines behind Safari and Firefox when the code changes. It does not hold up the news, so look at its result yourself. Do not weaken a check to get something out.

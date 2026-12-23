@@ -183,6 +183,23 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
+    async function halfAnOutage() {
+      const session = await visit("half an outage", PHONE);
+      const ends = (state) => session.page.waitForSelector(`[data-state="${state}"]`, {timeout: 20_000}).catch(() => expect(false, `weather: half an outage does not end up ${state}`));
+      await session.at("2027-01-12T11:20:00-05:00"); // the day of the snow
+      session.weather({...SNOWY(), forecast: null});
+      await session.open("weather/");
+      await ends("failed");
+      expect(await session.count(".warning") === 1, "weather: a warning is hidden when only the forecast fails");
+      session.weather({...SNOWY(), alerts: null, hourly: null});
+      await session.page.locator("#retry").click();
+      await ends("ready");
+      expect(await session.count("#unread") === 1 && await session.count(".warning") === 1, "weather: does not say that the warnings could not be read");
+      expect(await session.count("#temperature") === 1 && await session.count("#hours td") === 0, "weather: the day is not shown when only the hours fail");
+      await shot(session.page, "weather-half");
+      await session.close();
+    },
+
     async function outage() {
       const session = await visit("outage");
       session.weather(null);

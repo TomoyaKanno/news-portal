@@ -32,6 +32,16 @@ test("hours start now and step by three", () => {
   assert.equal(steps[0].chance, 20);
 });
 
+test("a gap in the hours is left out, not shown as 0° or as a dry day", () => {
+  const {hourly} = SNOWY();
+  hourly.properties.periods[0].temperature = null;
+  hourly.properties.periods[3].temperature = {unitCode: "wmoUnit:degC", value: null};
+  hourly.properties.periods[6].probabilityOfPrecipitation = {unitCode: "wmoUnit:percent", value: null};
+  const steps = hours(hourly, MORNING);
+  assert.deepEqual(steps.map((step) => step.time), ["5 PM", "8 PM", "11 PM", "2 AM", "5 AM"]);
+  assert.equal(steps[0].chance, null);
+});
+
 test("temperatures sent as objects are read too", () => {
   const {forecast} = QUIET();
   forecast.properties.periods.forEach((period) => { period.temperature = {unitCode: "wmoUnit:degC", value: period.temperature}; });
