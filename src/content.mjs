@@ -2,7 +2,7 @@
 // rules in EDITOR.md. The site is only ever built from content that passed.
 import {readdir, readFile} from "node:fs/promises";
 import path from "node:path";
-import {loadPapers, paperProblems, repeatedPapers} from "./papers.mjs";
+import {allPapers, loadPapers, paperProblems, repeatedPapers} from "./papers.mjs";
 
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const BLOCK = /^\d{4}-\d{2}-\d{2}-[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -165,7 +165,7 @@ export async function loadContent(root) {
 
   const journals = await loadPapers(path.join(root, "papers"));
   const days = journals.flatMap((journal) => journal.days);
-  const science = {id: "science", journals, total: days.flatMap(({papers}) => papers ?? []).length};
+  const science = {id: "science", journals, total: days.flatMap(allPapers).length};
   const today = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
   for (const day of days) problems.push(...paperProblems(day, today).map((problem) => `papers/${day.journal.toLowerCase()}/${day.date}: ${problem}`));
   problems.push(...repeatedPapers(days));

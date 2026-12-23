@@ -27,7 +27,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "science/" ? ["#nature .papers .title a", "#science .papers .title a", "#cell .papers .title a", ".papers .who", ".group h4", ".issue a", "#nature .banner", "#science .banner", "#cell .banner", ".fields button"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
+const expected = (page) => (page === "science/" ? ["#nature .papers .title a", "#science .papers .title a", "#cell .papers .title a", ".papers .who", ".others li a", ".issue a", "#nature .banner", "#science .banner", "#cell .banner"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -91,6 +91,9 @@ for (const {name, scheme, ...device} of [
     await page.evaluate(() => document.querySelectorAll(".block").forEach((block) => { block.open = true; }));
     if (await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`${where}: wider than the screen with every block open`);
     await shot(`${label}-open`);
+    // The page promises five picks at most, and that the rest are only titles behind one more tap.
+    const crowded = await page.evaluate(() => [...document.querySelectorAll(".block")].filter((block) => block.querySelectorAll(".papers li").length > 5 || block.querySelector(".others[open]")).map((block) => block.id));
+    if (crowded.length > 0) problems.push(`${where}: ${crowded.join(", ")} shows more than its picks`);
   }
   for (const [label, now, answers, wanted] of [
     ["snowy", "2027-01-12T11:20:00-05:00", SNOWY(), {title: "Today", warnings: 1}],
@@ -180,38 +183,14 @@ if (oldest) {
   if (await late.locator(`[id="${oldest}"][open]:visible`).count() !== 1) problems.push('home: a link to an older block does not open it behind "Show more"');
 }
 
-// A paper that joins a day already read makes that day new again, and reading
+// A new pick in a day already read makes that day new again, and reading
 // one page never changes what is new on the other.
 await late.goto(`${origin}science/`);
-await late.evaluate(() => localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).map((item) => (item === document.querySelector(".block").dataset.mark ? item.replace(/\d+$/, "0") : item)))));
+await late.evaluate(() => localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).map((item) => (item === document.querySelector(".block").dataset.mark ? `${item}-before` : item)))));
 await late.reload();
-if (await late.locator(".fresh:visible").count() !== 1) problems.push("science: a day that gained a paper is not marked as new");
+if (await late.locator(".fresh:visible").count() !== 1) problems.push("science: a day whose picks changed is not marked as new");
 await late.goto(origin);
 if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: visiting the science page changed what is new here");
-
-// Choosing fields shows only their papers, without a tap, and is remembered.
-const science = await browser.newPage({viewport: {width: 375, height: 812}, deviceScaleFactor: 2});
-await science.goto(`${origin}science/`);
-const everything = await science.locator(".papers li").count();
-const pick = (field) => science.locator(`.fields [data-field="${field}"]`).click();
-const wrong = () => science.evaluate(() => {
-  const chosen = [...document.querySelectorAll('.fields [aria-pressed="true"]')].map((button) => button.dataset.field);
-  const matches = (paper) => paper.dataset.fields.split(" ").some((field) => chosen.includes(field));
-  return [...document.querySelectorAll(".papers li")].filter((paper) => matches(paper) === paper.hidden).length + document.querySelectorAll(".block:not([hidden]):not([open])").length;
-});
-for (const field of ["genes", "computing", "brain"]) {
-  await pick(field);
-  if (await wrong() > 0) problems.push(`science: choosing ${field} shows the wrong papers`);
-  if (await science.evaluate(() => document.documentElement.scrollWidth - window.innerWidth) > 0) problems.push(`science: wider than the screen with ${field} chosen`);
-}
-await pick("computing");
-if (screenshots) await science.screenshot({path: path.join(screenshots, "science-filtered.png"), fullPage: true});
-await science.reload();
-if (await science.locator('.fields [aria-pressed="true"]').count() !== 2 || await wrong() > 0) problems.push("science: the chosen fields are not remembered");
-if (await science.locator(".teaser:visible").count() > 0) problems.push("science: a filtered day keeps a headline that may be about a hidden paper");
-await pick("");
-if (await science.locator(".papers li:not([hidden])").count() !== everything || await science.locator(".block[open]").count() > 0) problems.push("science: showing all fields again does not reset the page");
-await science.close();
 
 await browser.close();
 server.close();

@@ -71,8 +71,8 @@ test("text from the web cannot become markup", () => {
   assert.equal(esc(`<img src=x onerror="a('b')">`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;");
 });
 
-const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", fields: ["genes"], summary: "It found a thing.", ...changes});
-const day = (...papers) => ({journal: "Nature", date: "2027-01-06", headline: "A finding, and another", papers});
+const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", summary: "It found a thing.", ...changes});
+const day = (...papers) => ({journal: "Nature", date: "2027-01-06", headline: "A finding, and another", picks: papers, others: []});
 
 test("only the main journals are listed", () => {
   assert.equal(journalOf("10.1038/s41586-026-11422-6"), "Nature");
@@ -91,13 +91,18 @@ test("a draft paper cannot be published, and a finished one can", () => {
   assert.match(paperProblems(day(paper()), "2027-01-05").join(), /in the future/);
 });
 
-test("a paper has one or two known fields", () => {
-  const problems = (fields) => paperProblems(day(paper({fields})), "2027-01-07").join();
-  assert.equal(problems(["genes", "computing"]), "");
-  for (const fields of [undefined, [], ["biology"], ["genes", "genes"], ["genes", "cells", "brain"]]) assert.match(problems(fields), /one or two fields/);
+test("a day shows five picks, or all of its papers when it has fewer", () => {
+  const papers = [1, 2, 3, 4, 5, 6, 7].map((n) => paper({doi: `10.1038/s41586-026-0000${n}-1`}));
+  const problems = (picks, others) => paperProblems({...day(), picks, others: others.map(({doi, title}) => ({doi, title}))}, "2027-01-07").join();
+  assert.equal(problems(papers.slice(0, 5), papers.slice(5)), "");
+  assert.equal(problems(papers.slice(0, 2), []), "");
+  assert.match(problems([], papers), /needs 5 picks and has 0/); // a fresh draft
+  assert.match(problems(papers.slice(0, 6), papers.slice(6)), /needs 5 picks and has 6/);
+  assert.match(problems(papers.slice(0, 2), papers.slice(2, 4)), /needs 4 picks and has 2/);
 });
 
 test("a paper is listed once", () => {
   assert.deepEqual(repeatedPapers([day(paper()), day(paper({doi: "10.1126/science.aeg3072"}))]), []);
   assert.match(repeatedPapers([day(paper()), day(paper())]).join(), /listed twice/);
+  assert.match(repeatedPapers([{...day(paper()), others: [paper()]}]).join(), /listed twice/);
 });

@@ -1,26 +1,13 @@
 {
   "headline": "Immune cells that settle in the brain, and how stress helps tumors hide",
-  "papers": [
+  "picks": [
     {
       "doi": "10.1016/j.cell.2026.11.019",
       "title": "Engineered T cells extensively populate the healthy brain via calibrated signaling",
       "author": "William H. Xie",
       "lab": "Andrew C. Yang",
       "org": "Gladstone Institutes",
-      "fields": [
-        "health"
-      ],
       "summary": "Engineered immune cells with carefully tuned signals settled in healthy mouse brains and stayed, and cleared plaques and improved thinking in mice with Alzheimer’s-like disease."
-    },
-    {
-      "doi": "10.1016/j.cell.2026.11.018",
-      "title": "Neuronal STRIP1 links stress to tumor immune evasion via meningeal lymphatics",
-      "author": "Zhifa Cao",
-      "org": "Tianfu Jincheng Laboratory",
-      "fields": [
-        "health"
-      ],
-      "summary": "In mice, stress makes brain cells release a protein that travels to tumors and shields them from the immune system; blocking it stopped stress from speeding tumor growth."
     },
     {
       "doi": "10.1016/j.cell.2026.11.021",
@@ -28,10 +15,15 @@
       "author": "Qihao Sun",
       "lab": "Arjun Deb",
       "org": "University of California, Los Angeles",
-      "fields": [
-        "health"
-      ],
-      "summary": "In animals, blocking the body’s recycling of the nutrient methionine, by gene deletion, diet or a natural compound, protected against the most common form of heart failure."
+      "summary": "In animals, blocking the recycling of methionine, a nutrient that maintains the genome’s methylation marks, changed gene activity in the heart and reversed the most common form of heart failure."
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.018",
+      "title": "Neuronal STRIP1 links stress to tumor immune evasion via meningeal lymphatics",
+      "author": "Zhifa Cao",
+      "org": "Tianfu Jincheng Laboratory",
+      "summary": "In mice, stress makes brain cells release a protein that travels to tumors and shields them from the immune system; blocking it stopped stress from speeding tumor growth."
     }
-  ]
+  ],
+  "others": []
 }

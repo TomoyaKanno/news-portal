@@ -1,260 +1,13 @@
 {
-  "headline": "Evidence for superconductors near −3°C, a TB antibiotic lead, and a nearly pristine galaxy",
-  "papers": [
-    {
-      "doi": "10.1038/s41586-026-11422-6",
-      "title": "A selective antimycobacterial agent targeting a unique site on the ribosome",
-      "author": "Michael A. Cook",
-      "lab": "Gerard D. Wright",
-      "org": "McMaster University",
-      "fields": [
-        "health",
-        "cells"
-      ],
-      "summary": "A newly found natural antibiotic, saskemycin, stops the bacteria behind tuberculosis and its relatives by jamming their protein factories at a spot no current drug uses."
-    },
-    {
-      "doi": "10.1038/s41586-026-11373-y",
-      "title": "TREX1 mislocalization enables PROTAC therapy for a genetic disease",
-      "author": "Samuel D. Chauvin",
-      "lab": "Jonathan J. Miner",
-      "org": "University of Pennsylvania",
-      "fields": [
-        "health"
-      ],
-      "summary": "A single drug-like molecule destroys many mutant forms of a protein behind a fatal inherited disease, spares the healthy form, and prevented deaths in a disease model."
-    },
-    {
-      "doi": "10.1038/s41586-026-11394-7",
-      "title": "TDP-43 toxic gain of function links ALS, FTD and Alzheimer's disease via mis-splicing",
-      "author": "Welmoed van Zuiden",
-      "lab": "Eran Hornstein",
-      "org": "Weizmann Institute of Science",
-      "fields": [
-        "brain",
-        "health"
-      ],
-      "summary": "A protein that misbehaves in ALS also garbles genetic messages in Alzheimer’s disease, including the one behind amyloid, the main ingredient of brain plaques."
-    },
-    {
-      "doi": "10.1038/s41586-026-11413-7",
-      "title": "CAR-DC1s drive polyclonal neoantigen-specific immunity",
-      "author": "Shelby Namen",
-      "lab": "Carl J. DeSelm",
-      "org": "Washington University School of Medicine in St. Louis",
-      "fields": [
-        "health"
-      ],
-      "summary": "Immune cells engineered to recognize tumors taught the body’s T cells to attack many targets at once, and cleared sarcomas in mice."
-    },
-    {
-      "doi": "10.1038/s41586-026-11430-6",
-      "title": "Ecological determinants of disease and immunity in myelodysplastic syndromes",
-      "author": "Robert F. Stanley",
-      "lab": "Susan DeWolf",
-      "org": "Memorial Sloan Kettering Cancer Center",
-      "fields": [
-        "health"
-      ],
-      "summary": "A cell-by-cell map of bone marrow from people with a blood cancer that can become leukemia shows mutant cells holding back nearby immune cells."
-    },
-    {
-      "doi": "10.1038/s41586-026-11405-7",
-      "title": "Autoantibody-bound extracellular MDA5 filaments on LINE RNA drive autoimmunity",
-      "author": "Tiffany Y.-T. Hsu",
-      "lab": "Sun Hur",
-      "org": "Boston Children’s Hospital",
-      "fields": [
-        "health"
-      ],
-      "summary": "In an autoimmune disease of muscle and skin, antibodies clump onto strands of a virus-sensing protein outside cells and set off immune alarms."
-    },
-    {
-      "doi": "10.1038/s41586-026-11450-2",
-      "title": "Genome-wide association study of child health and development in Japan",
-      "author": "Natsuhiko Kumasaka",
-      "org": "JECS Genetics Research Group",
-      "fields": [
-        "genes",
-        "health"
-      ],
-      "summary": "A study of about 80,000 children in Japan flags 6,073 places in the genome linked to health and development, about a fifth possibly new."
-    },
-    {
-      "doi": "10.1038/s41586-026-11443-1",
-      "title": "O-Acetyl-ADP-ribose suppresses fatty acid oxidation via ACADM inhibition",
-      "author": "Song-Hua Hu",
-      "lab": "Marcia C. Haigis",
-      "org": "Harvard Medical School",
-      "fields": [
-        "cells"
-      ],
-      "summary": "A little-understood by-product of the molecule NAD⁺ acts as a signal that slows the burning of some fats, and builds up in the liver during long fasts."
-    },
-    {
-      "doi": "10.1038/s41586-026-11418-2",
-      "title": "Cohesion establishment by CTCF and MCM3",
-      "author": "Roel Oldenkamp",
-      "lab": "Benjamin D. Rowland",
-      "org": "Netherlands Cancer Institute",
-      "fields": [
-        "genes",
-        "cells"
-      ],
-      "summary": "Two proteins, one best known for shaping DNA loops, also help hold copied chromosomes together by blocking the protein that would release them."
-    },
-    {
-      "doi": "10.1038/s41586-026-11416-4",
-      "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
-      "author": "Joshua J. Graham",
-      "lab": "Daniel Panne",
-      "org": "University of Leicester",
-      "fields": [
-        "genes",
-        "cells"
-      ],
-      "summary": "This work shows how the protein WAPL opens the rings that hold and fold DNA, and how other proteins block it to keep DNA loops in place."
-    },
-    {
-      "doi": "10.1038/s41586-026-11398-3",
-      "title": "Computational design of a zero-radius proximity labelling enzyme",
-      "author": "Shizhong A. Dai",
-      "lab": "Alice Y. Ting",
-      "org": "Stanford University",
-      "fields": [
-        "cells",
-        "computing"
-      ],
-      "summary": "A computer-designed enzyme tags only the proteins it directly touches inside living cells, giving a sharper map of which proteins work together."
-    },
+  "headline": "An AI for proteins that change shape, superconductors near −3°C, and a TB antibiotic lead",
+  "picks": [
     {
       "doi": "10.1038/s41586-026-11440-4",
       "title": "Conformational ensemble prediction for multidomain proteins and complexes",
       "author": "Junjie Zhu",
       "lab": "Hai-Feng Chen",
       "org": "Shanghai Jiao Tong University",
-      "fields": [
-        "computing",
-        "cells"
-      ],
       "summary": "An AI model predicts the many shapes a protein shifts between, floppy parts included, rather than one fixed structure, and beats existing methods."
-    },
-    {
-      "doi": "10.1038/s41586-026-11424-4",
-      "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
-      "author": "Liangliang Shen",
-      "lab": "Guangye Han",
-      "org": "Institute of Botany, Chinese Academy of Sciences",
-      "fields": [
-        "cells"
-      ],
-      "summary": "Detailed structures show how a tree, an alga and a bacterium each join their two light-capturing machines, which may let them share energy."
-    },
-    {
-      "doi": "10.1038/s41586-026-11434-2",
-      "title": "Spatial single-cell transcriptome–translatome co-profiling in the ageing brain",
-      "author": "Jiakun Tian",
-      "lab": "Xiao Wang",
-      "org": "Broad Institute of MIT and Harvard",
-      "fields": [
-        "brain",
-        "genes"
-      ],
-      "summary": "A new method maps which genes each brain cell switches on and which it makes into protein, and finds that aging in mice disrupts the second step more."
-    },
-    {
-      "doi": "10.1038/s41586-026-11381-y",
-      "title": "The neuronal circuit architecture of mouse brains",
-      "author": "Partha P. Mitra",
-      "org": "Cold Spring Harbor Laboratory",
-      "fields": [
-        "brain"
-      ],
-      "summary": "A large consortium maps how different types of cells connect across the whole mouse brain, and releases the data for anyone to use."
-    },
-    {
-      "doi": "10.1038/s41586-026-11432-4",
-      "title": "FOS binding sites shape evolution of human activity-dependent gene programs",
-      "author": "Ava C. Carter",
-      "lab": "Michael E. Greenberg",
-      "org": "Harvard Medical School",
-      "fields": [
-        "genes",
-        "brain"
-      ],
-      "summary": "More than half of the sites where a key activity-sensing protein binds DNA in neurons differ between humans and chimpanzees, often by one letter."
-    },
-    {
-      "doi": "10.1038/s41586-026-11390-x",
-      "title": "A paired superficial adenohypophysis is ancestral for jawed vertebrates",
-      "author": "Valéria Vaškaninová",
-      "org": "Charles University, Prague",
-      "fields": [
-        "genes"
-      ],
-      "summary": "Part of the pituitary gland began as a pair of lobes on the roof of the mouth in early jawed vertebrates, fossils suggest, and only later moved inside."
-    },
-    {
-      "doi": "10.1038/s41586-026-11425-3",
-      "title": "Priapulids polarize the recurring genomic evolution of Ecdysozoa",
-      "author": "Ferdinand Marlétaz",
-      "lab": "Maximilian J. Telford",
-      "org": "University College London",
-      "fields": [
-        "genes"
-      ],
-      "summary": "Genomes of two marine worms show that insects, roundworms and their relatives each scrambled their chromosomes separately, not once in a shared ancestor."
-    },
-    {
-      "doi": "10.1038/s41586-026-11446-y",
-      "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
-      "author": "Dmitry Sidorenko",
-      "org": "Alfred Wegener Institute",
-      "fields": [
-        "earth"
-      ],
-      "summary": "In two ocean models, most of the predicted weakening of a key Atlantic current is tied to artificial mixing in the simulation rather than physical mixing."
-    },
-    {
-      "doi": "10.1038/s41586-026-11426-2",
-      "title": "A shortcut in Atlantic overturning",
-      "author": "Marie-José Messias",
-      "org": "University of Exeter",
-      "fields": [
-        "earth"
-      ],
-      "summary": "A tracer released in the deep South Atlantic in 1996 reveals a shortcut where bottom water climbs 2,000 meters, part of the slow circulation that shapes climate."
-    },
-    {
-      "doi": "10.1038/s41586-026-11371-0",
-      "title": "Neglected carbon leakage across global metal recycling supply chains",
-      "author": "Quanzhi Xia",
-      "lab": "Jing Meng",
-      "org": "University College London",
-      "fields": [
-        "earth"
-      ],
-      "summary": "Metal recycling shifts emissions elsewhere: depending on the metal, 24 to 41 percent of its carbon footprint falls outside the region doing the recycling."
-    },
-    {
-      "doi": "10.1038/s41586-026-11395-6",
-      "title": "Spectral observations of Earth as a habitable exoplanet analogue",
-      "author": "A. A. Simon",
-      "org": "NASA Goddard Space Flight Center",
-      "fields": [
-        "earth"
-      ],
-      "summary": "Seen by a NASA spacecraft from afar, Earth shows a glint from its oceans, a clue that could help spot water on planets around other stars."
-    },
-    {
-      "doi": "10.1038/s41586-026-11349-y",
-      "title": "Nearly pristine gas in a galaxy one billion years after the Big Bang",
-      "author": "Sarah E. I. Bosman",
-      "org": "Heidelberg University",
-      "fields": [
-        "earth"
-      ],
-      "summary": "Astronomers found an early galaxy whose gas is nearly untouched since the Big Bang, four times purer than in any galaxy seen before."
     },
     {
       "doi": "10.1038/s41586-026-11438-y",
@@ -262,63 +15,168 @@
       "author": "Yinggang Song",
       "lab": "Yanming Ma",
       "org": "Jilin University",
-      "fields": [
-        "physics"
-      ],
-      "summary": "Fourteen samples of a lanthanum, scandium and hydrogen compound began to superconduct above −3°C, though only at about two million times normal air pressure."
+      "summary": "Fourteen samples of a lanthanum, scandium and hydrogen compound began to superconduct above −3°C, though only under extreme pressure, and two other papers out the same day support it."
+    },
+    {
+      "doi": "10.1038/s41586-026-11432-4",
+      "title": "FOS binding sites shape evolution of human activity-dependent gene programs",
+      "author": "Ava C. Carter",
+      "lab": "Michael E. Greenberg",
+      "org": "Harvard Medical School",
+      "summary": "More than half of the sites where a key activity-sensing protein binds DNA in neurons differ between humans and chimpanzees, often by one letter."
+    },
+    {
+      "doi": "10.1038/s41586-026-11450-2",
+      "title": "Genome-wide association study of child health and development in Japan",
+      "author": "Natsuhiko Kumasaka",
+      "org": "JECS Genetics Research Group",
+      "summary": "A study of about 80,000 children in Japan flags 6,073 places in the genome linked to health and development, about a fifth possibly new."
+    },
+    {
+      "doi": "10.1038/s41586-026-11422-6",
+      "title": "A selective antimycobacterial agent targeting a unique site on the ribosome",
+      "author": "Michael A. Cook",
+      "lab": "Gerard D. Wright",
+      "org": "McMaster University",
+      "summary": "A newly found natural antibiotic, saskemycin, stops the bacteria behind tuberculosis and its relatives by jamming their protein factories at a spot no current drug uses."
+    }
+  ],
+  "others": [
+    {
+      "doi": "10.1038/s41586-026-11373-y",
+      "title": "TREX1 mislocalization enables PROTAC therapy for a genetic disease",
+      "author": "Samuel D. Chauvin",
+      "lab": "Jonathan J. Miner"
+    },
+    {
+      "doi": "10.1038/s41586-026-11394-7",
+      "title": "TDP-43 toxic gain of function links ALS, FTD and Alzheimer's disease via mis-splicing",
+      "author": "Welmoed van Zuiden",
+      "lab": "Eran Hornstein"
+    },
+    {
+      "doi": "10.1038/s41586-026-11413-7",
+      "title": "CAR-DC1s drive polyclonal neoantigen-specific immunity",
+      "author": "Shelby Namen",
+      "lab": "Carl J. DeSelm"
+    },
+    {
+      "doi": "10.1038/s41586-026-11430-6",
+      "title": "Ecological determinants of disease and immunity in myelodysplastic syndromes",
+      "author": "Robert F. Stanley",
+      "lab": "Susan DeWolf"
+    },
+    {
+      "doi": "10.1038/s41586-026-11405-7",
+      "title": "Autoantibody-bound extracellular MDA5 filaments on LINE RNA drive autoimmunity",
+      "author": "Tiffany Y.-T. Hsu",
+      "lab": "Sun Hur"
+    },
+    {
+      "doi": "10.1038/s41586-026-11443-1",
+      "title": "O-Acetyl-ADP-ribose suppresses fatty acid oxidation via ACADM inhibition",
+      "author": "Song-Hua Hu",
+      "lab": "Marcia C. Haigis"
+    },
+    {
+      "doi": "10.1038/s41586-026-11418-2",
+      "title": "Cohesion establishment by CTCF and MCM3",
+      "author": "Roel Oldenkamp",
+      "lab": "Benjamin D. Rowland"
+    },
+    {
+      "doi": "10.1038/s41586-026-11416-4",
+      "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
+      "author": "Joshua J. Graham",
+      "lab": "Daniel Panne"
+    },
+    {
+      "doi": "10.1038/s41586-026-11398-3",
+      "title": "Computational design of a zero-radius proximity labelling enzyme",
+      "author": "Shizhong A. Dai",
+      "lab": "Alice Y. Ting"
+    },
+    {
+      "doi": "10.1038/s41586-026-11424-4",
+      "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
+      "author": "Liangliang Shen",
+      "lab": "Guangye Han"
+    },
+    {
+      "doi": "10.1038/s41586-026-11434-2",
+      "title": "Spatial single-cell transcriptome–translatome co-profiling in the ageing brain",
+      "author": "Jiakun Tian",
+      "lab": "Xiao Wang"
+    },
+    {
+      "doi": "10.1038/s41586-026-11381-y",
+      "title": "The neuronal circuit architecture of mouse brains",
+      "author": "Partha P. Mitra"
+    },
+    {
+      "doi": "10.1038/s41586-026-11390-x",
+      "title": "A paired superficial adenohypophysis is ancestral for jawed vertebrates",
+      "author": "Valéria Vaškaninová"
+    },
+    {
+      "doi": "10.1038/s41586-026-11425-3",
+      "title": "Priapulids polarize the recurring genomic evolution of Ecdysozoa",
+      "author": "Ferdinand Marlétaz",
+      "lab": "Maximilian J. Telford"
+    },
+    {
+      "doi": "10.1038/s41586-026-11446-y",
+      "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
+      "author": "Dmitry Sidorenko"
+    },
+    {
+      "doi": "10.1038/s41586-026-11426-2",
+      "title": "A shortcut in Atlantic overturning",
+      "author": "Marie-José Messias"
+    },
+    {
+      "doi": "10.1038/s41586-026-11371-0",
+      "title": "Neglected carbon leakage across global metal recycling supply chains",
+      "author": "Quanzhi Xia",
+      "lab": "Jing Meng"
+    },
+    {
+      "doi": "10.1038/s41586-026-11395-6",
+      "title": "Spectral observations of Earth as a habitable exoplanet analogue",
+      "author": "A. A. Simon"
+    },
+    {
+      "doi": "10.1038/s41586-026-11349-y",
+      "title": "Nearly pristine gas in a galaxy one billion years after the Big Bang",
+      "author": "Sarah E. I. Bosman"
     },
     {
       "doi": "10.1038/s41586-026-11437-z",
       "title": "Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H",
       "author": "Xinyue Wu",
-      "lab": "Tian Cui",
-      "org": "Jilin University",
-      "fields": [
-        "physics"
-      ],
-      "summary": "A separate study of the same kind of compound also sees superconductivity begin near −3°C under extreme pressure, supported by three kinds of evidence."
+      "lab": "Tian Cui"
     },
     {
       "doi": "10.1038/s41586-026-11367-w",
       "title": "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
-      "author": "Feng Du",
-      "org": "Max Planck Institute for Chemistry",
-      "fields": [
-        "physics"
-      ],
-      "summary": "After another lab failed to reproduce this superconductor, a new team finds evidence that it works, starting between −15 and −6°C under extreme pressure."
+      "author": "Feng Du"
     },
     {
       "doi": "10.1038/s41586-026-11382-x",
       "title": "Evidence for quadruple spin-texture locking in a 2D d-wave altermagnet",
       "author": "Dan Mu",
-      "lab": "Hong Ding",
-      "org": "Shanghai Jiao Tong University",
-      "fields": [
-        "physics"
-      ],
-      "summary": "Atom-scale images show electron spins locked to the crystal in an altermagnet, a new kind of magnet with no overall magnetism."
+      "lab": "Hong Ding"
     },
     {
       "doi": "10.1038/s41586-026-11314-9",
       "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
-      "author": "Yusheng Bian",
-      "org": "GlobalFoundries",
-      "fields": [
-        "physics"
-      ],
-      "summary": "A light detector for the fast links between AI chips and computers passes 448 gigabits per second and can be mass-produced in a chip factory."
+      "author": "Yusheng Bian"
     },
     {
       "doi": "10.1038/s41586-026-11372-z",
       "title": "Reversible lignin stabilization during aqueous alkaline pulping",
       "author": "Zezhong John Li",
-      "lab": "Jeremy S. Luterbacher",
-      "org": "École Polytechnique Fédérale de Lausanne (EPFL)",
-      "fields": [
-        "physics"
-      ],
-      "summary": "Adding boric acid to paper pulping protects lignin, the glue in wood, so it can be used as an adhesive or turned into chemicals."
+      "lab": "Jeremy S. Luterbacher"
     }
   ]
 }

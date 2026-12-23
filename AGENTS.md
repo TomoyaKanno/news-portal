@@ -4,8 +4,9 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 
 - The blocks are the product. The morning run, the log and the code exist to serve them.
 - Do not add features that report activity. "Nothing changed" must never reach the reader as a message.
-- The Science page is a complete list, not a selection: every research paper in the main *Nature*, *Science* and *Cell*, with a section for each journal and a block for each day. It stays off the News page, which is for developments. Readers narrow it with the field buttons, so do not thin the list to make it shorter.
-- Journal covers are copyrighted, so link to the current issue and never copy or embed a cover here. The headers in `src/art/` are our own pictures (1600 × 600, WebP) with the journal's name drawn in at full height, in lettering that is not the journal's logo. The flowers in Nature's come from Köhler's Medizinal-Pflanzen (1887, public domain). `src/papers.mjs` holds its rules. Drafts come from `npm run papers`, so titles and links are never typed by hand.
+- The Science page is a selection: for each journal and each day, the five papers most worth the reader's time, best first, with the titles of the rest behind one tap. The choosing is the morning run's judgement, so do not turn it into categories, filters or scores. The owner tried field filters and dropped them. What the reader works on is described only in the scheduled task's own instructions, never in this repository.
+- Journal covers are copyrighted, so link to the current issue and never copy or embed a cover here. The headers in `src/art/` are our own pictures (1600 × 600, WebP) with the journal's name drawn in at full height, in lettering that is not the journal's logo. The flowers in Nature's come from Köhler's Medizinal-Pflanzen (1887, public domain).
+- `src/papers.mjs` holds the rules for papers. Drafts come from `npm run papers`, so titles and links are never typed by hand.
 - One topic is one segment. Do not split a topic into several stories.
 - `src/content.mjs` is the one place that decides whether content is valid. Put new content rules there, with a test.
 - Published blocks are permanent. The only edit they can receive is a `correction`.

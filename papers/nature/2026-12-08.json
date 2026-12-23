@@ -1,16 +1,12 @@
 {
   "headline": "A shared logbook for medical AI, and a shortcut to small rings that improve medicines",
-  "papers": [
+  "picks": [
     {
       "doi": "10.1038/s41586-026-11510-7",
       "title": "A universal log for medical AI",
       "author": "Ayush Noori",
       "lab": "Marinka Zitnik",
       "org": "Harvard Medical School",
-      "fields": [
-        "computing",
-        "health"
-      ],
       "summary": "A proposed standard record for every use of medical AI, tried in the United States, Switzerland and Vietnam, showed one model getting worse during severe weather."
     },
     {
@@ -19,10 +15,8 @@
       "author": "Yu-Kun Lin",
       "lab": "Jin-Quan Yu",
       "org": "Scripps Research",
-      "fields": [
-        "physics"
-      ],
       "summary": "A one-step reaction makes azetidines, small rings that can improve medicines but were hard to produce, and helped make a non-opioid painkiller in two steps."
     }
-  ]
+  ],
+  "others": []
 }

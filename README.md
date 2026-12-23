@@ -11,7 +11,7 @@ A news page for people who follow a few things closely and don't want a daily re
 1. Every morning a scheduled Claude run looks for news on each topic, following [EDITOR.md](EDITOR.md).
 2. It compares what it finds with the blocks already there and the topic's own rules for what counts. Usually nothing does, and only the "last checked" time moves.
 3. When something has happened, it adds one block with its sources. Published blocks are never rewritten, only corrected.
-4. It lists the new research papers in *Nature*, *Science* and *Cell* from PubMed, each with a one-sentence summary.
+4. It reads the new research papers in *Nature*, *Science* and *Cell* on PubMed and picks the five most worth knowing about from each day, each with a one-sentence summary.
 5. It reads the week's forecast and writes the day's weather note.
 6. GitHub checks the content, builds the site, opens every page in a browser and publishes only if all of that works.
 
@@ -19,7 +19,7 @@ A news page for people who follow a few things closely and don't want a daily re
 | --- | --- |
 | `topics/<topic>/brief.json` | What the topic is, and what does and does not earn a block |
 | `topics/<topic>/blocks/` | One file per development |
-| `papers/<journal>/<date>.json` | Research papers *Nature*, *Science* or *Cell* published that day, shown on `/science/` |
+| `papers/<journal>/<date>.json` | The day's five picks from *Nature*, *Science* or *Cell*, and the titles of the rest, shown on `/science/` |
 | `log/` | What each morning looked at and decided |
 | `weather/note.json` | This morning's weather note and its color |
 | `src/`, `scripts/` | Content rules, page templates, build and checks |
@@ -34,7 +34,7 @@ If no fresh forecast could be read, there is no note that day. "The weather note
 
 ## Science
 
-`/science/` lists every research paper in the main *Nature*, *Science* and *Cell*. The buttons at the top narrow it to chosen fields, and the choice is remembered on each device. The fields are set in `src/papers.mjs`, and [EDITOR.md](EDITOR.md) says what belongs in each.
+`/science/` shows up to five papers from each day's batch in the main *Nature*, *Science* and *Cell*, best first. The titles of the rest are one tap away. [EDITOR.md](EDITOR.md) says how they are chosen, and `PICKS` in `src/papers.mjs` sets how many. What the reader cares about is kept in the scheduled task's instructions, not here.
 
 ## Common changes
 

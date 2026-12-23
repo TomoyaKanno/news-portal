@@ -9,6 +9,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {isDeepStrictEqual} from "node:util";
 import {loadContent} from "../src/content.mjs";
+import {allPapers} from "../src/papers.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const base = process.env.BASE || "HEAD";
@@ -37,9 +38,9 @@ try {
     else if (!isDeepStrictEqual(withoutCorrection(JSON.parse(git("show", `${base}:${file}`))), withoutCorrection(JSON.parse(await readFile(path.join(root, file), "utf8"))))) problems.push(`${file} was rewritten`);
   }
   // A listed paper stays listed, wherever its file goes.
-  const kept = new Set(science.journals.flatMap(({days}) => days.flatMap(({papers}) => papers.map(({doi}) => doi))));
+  const kept = new Set(science.journals.flatMap(({days}) => days.flatMap(allPapers).map(({doi}) => doi)));
   for (const file of known ? git("ls-tree", "-r", "--name-only", base, "papers/").split("\n").filter(Boolean) : []) {
-    for (const {doi} of JSON.parse(git("show", `${base}:${file}`)).papers) if (!kept.has(doi)) problems.push(`${doi} was listed in ${file} and is gone`);
+    for (const [, doi] of git("show", `${base}:${file}`).matchAll(/"doi": "([^"]+)"/g)) if (!kept.has(doi)) problems.push(`${doi} was listed in ${file} and is gone`);
   }
   if (problems.length > 0) throw new Error(`Published blocks are permanent. Add a new block, or a correction:\n  ${problems.join("\n  ")}`);
   console.log(`Content passes: ${topics.length} topics, ${science.total} papers.`);

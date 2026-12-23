@@ -13,32 +13,29 @@ export const JOURNAL_NAMES = Object.keys(JOURNALS);
 export const journalOf = (doi) => JOURNAL_NAMES.find((name) => JOURNALS[name].doi.test(doi));
 export const issueOf = (journal) => JOURNALS[journal].issue;
 
-// What a reader can filter by, in page order. A paper is listed under its first
-// field and found under either. EDITOR.md says what belongs where.
-export const FIELDS = {
-  health: "Health",
-  cells: "Cells",
-  genes: "Genes and evolution",
-  brain: "Brain",
-  computing: "AI",
-  earth: "Earth and space",
-  physics: "Physics and materials",
-};
+// How many papers a day shows. The rest are listed by title under them.
+export const PICKS = 5;
+export const allPapers = ({picks = [], others = []}) => [...picks, ...others];
 
 const LONGEST_SUMMARY = 30; // words: one sentence, one breath
 const LONGEST_HEADLINE = 90; // characters
 const isText = (value) => typeof value === "string" && value !== "" && value === value.trim();
 
-export function paperProblems({journal, date, headline, papers}, today) {
+export function paperProblems({journal, date, headline, picks, others}, today) {
   const problems = [];
   const need = (ok, message) => ok || problems.push(message);
+  const papers = allPapers({picks, others});
   need(/^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) && date <= today, "a file is named after the day its papers came out, which cannot be in the future");
   need(isText(headline) && headline.length <= LONGEST_HEADLINE, `headline is missing or longer than ${LONGEST_HEADLINE} characters`);
-  need(Array.isArray(papers) && papers.length > 0, "no papers");
-  for (const {doi, title, author, lab, org, fields, summary} of papers ?? []) {
+  need(papers.length > 0, "no papers");
+  const wanted = Math.min(PICKS, papers.length);
+  need(picks?.length === wanted, `needs ${wanted} picks and has ${picks?.length ?? 0}`);
+  for (const {doi, title} of papers) {
     need(journalOf(doi) === journal, `${doi} is not from the main ${journal}`);
-    need(isText(title) && isText(author) && isText(org), `${doi} needs a title, an author and an organization`);
-    need(Array.isArray(fields) && [1, 2].includes(fields.length) && new Set(fields).size === fields.length && fields.every((field) => field in FIELDS), `${doi} needs one or two fields from ${Object.keys(FIELDS).join(", ")}`);
+    need(isText(title), `${doi} needs a title`);
+  }
+  for (const {doi, author, lab, org, summary} of picks ?? []) {
+    need(isText(author) && isText(org), `${doi} needs an author and an organization`);
     need(lab === undefined || (isText(lab) && lab !== author), `${doi} has a lab that is empty or the same as the author; leave it out`);
     need(isText(summary) && summary.split(/\s+/).length <= LONGEST_SUMMARY && /[.?]$/.test(summary), `${doi} needs a one-sentence summary of at most ${LONGEST_SUMMARY} words`);
   }
@@ -46,7 +43,7 @@ export function paperProblems({journal, date, headline, papers}, today) {
 }
 
 export function repeatedPapers(days) {
-  const all = days.flatMap(({papers}) => papers.map(({doi}) => doi));
+  const all = days.flatMap(allPapers).map(({doi}) => doi);
   return [...new Set(all.filter((doi, i) => all.indexOf(doi) !== i))].map((doi) => `${doi} is listed twice`);
 }
 

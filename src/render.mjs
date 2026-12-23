@@ -1,4 +1,4 @@
-import {FIELDS, issueOf} from "./papers.mjs";
+import {allPapers, issueOf} from "./papers.mjs";
 
 // Turns checked content into plain HTML pages. Every page works without scripts.
 const SITE = "Stet";
@@ -114,61 +114,56 @@ ${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}
 const scientific = (text) => esc(text).replace(/_([^_\s]+)_/g, "<sub>$1</sub>").replace(/\^([^^\s]+)\^/g, "<sup>$1</sup>");
 const DAYS = 30; // for each journal, two or three months; older days stay in the repository
 
-const paperItem = ({doi, title, author, lab, org, fields, summary}) => `            <li data-fields="${fields.join(" ")}">
-              <p class="title"><a href="https://doi.org/${esc(doi)}">${scientific(title)}</a></p>
-              <p>${esc(summary)}</p>
-              <p class="who">${esc([author, lab && `${lab} lab`, org].filter(Boolean).join(", "))}</p>
+const paperLink = ({doi, title}) => `<a href="https://doi.org/${esc(doi)}">${scientific(title)}</a>`;
+const pickItem = (paper) => `            <li>
+              <p class="title">${paperLink(paper)}</p>
+              <p>${esc(paper.summary)}</p>
+              <p class="who">${esc([paper.author, paper.lab && `${paper.lab} lab`, paper.org].filter(Boolean).join(", "))}</p>
             </li>`;
 
-// One block for each day of publication, its papers grouped by field. Its mark
-// changes when a late paper joins, so the day counts as new again.
-function renderDay({journal, date, headline, papers}) {
+// One block for each day of publication: its picks, best first, then the titles
+// of the rest. The mark changes with the picks, so a day whose picks changed
+// counts as new again.
+function renderDay({journal, date, headline, picks, others}) {
   const id = `${journal.toLowerCase()}-${date}`;
-  const groups = Object.entries(FIELDS).map(([field, label]) => ({label, list: papers.filter(({fields}) => fields[0] === field)})).filter(({list}) => list.length > 0);
-  return `      <details class="block" id="${id}" data-mark="${id}-${papers.length}">
+  const total = allPapers({picks, others}).length;
+  const tally = others.length > 0 ? `Top ${picks.length} of ${total} papers` : `${total} paper${total === 1 ? "" : "s"}`;
+  return `      <details class="block" id="${id}" data-mark="${id}-${picks.map(({doi}) => doi.slice(-4)).sort().join("")}">
         <summary>
           <span class="when">${time(date)}<span class="fresh" hidden>New</span></span>
-          <h3><span class="teaser">${esc(headline)}</span> <span class="tally">${papers.length} paper${papers.length === 1 ? "" : "s"}</span></h3>
+          <h3>${esc(headline)} <span class="tally">${tally}</span></h3>
         </summary>
         <div class="inside">
-${groups.map(({label, list}) => `          <div class="group">
-          <h4>${label}</h4>
-          <ul class="papers">
-${list.map(paperItem).join("\n")}
-          </ul>
-          </div>`).join("\n")}
+          <ol class="papers">
+${picks.map(pickItem).join("\n")}
+          </ol>${others.length === 0 ? "" : `
+          <details class="others">
+            <summary>The other ${others.length === 1 ? "one" : others.length}, by title</summary>
+            <ul>
+${others.map((paper) => `              <li>${paperLink(paper)}</li>`).join("\n")}
+            </ul>
+          </details>`}
         </div>
       </details>`;
-}
-
-// Shown by the script, since the buttons do nothing without it.
-function fieldPicker(papers) {
-  const count = (field) => papers.filter(({fields}) => fields.includes(field)).length;
-  return `    <div class="fields" role="group" aria-label="Show only these fields" hidden>
-      <button type="button" data-field="" aria-pressed="true">All</button>
-${Object.entries(FIELDS).map(([field, label]) => `      <button type="button" data-field="${field}" aria-pressed="false">${label} <span>${count(field)}</span></button>`).join("\n")}
-    </div>`;
 }
 
 // `art` holds the address of our own header picture for each journal. The name is
 // drawn in the picture, so the picture's alt text is the heading.
 export function sciencePage({science, art}) {
-  const about = "New research papers in Nature, Science and Cell, by the day they came out, each summed up in one sentence.";
+  const about = "The five papers most worth knowing about from each day’s batch in Nature, Science and Cell, each summed up in one sentence.";
   const journals = science.journals.map(({journal, days}) => ({journal, days: days.slice(0, DAYS)})).filter(({days}) => days.length > 0);
   return layout({
     title: `Science | ${SITE}`, description: about, root: "../", page: "science",
     footer: `${checkedLine(science.checkedAt)}
-    <p>Claude, an AI, finds these papers through PubMed each morning and writes each summary from the paper’s abstract, so a summary can miss something or be wrong. Each entry names the first author, then the lab of the last author. News, comments, reviews and sister journals are left out.</p>
+    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each day and sums them up from their abstracts, so a summary can miss something or be wrong. The picks lean toward what this site’s reader follows. Each entry names the first author, then the lab of the last author. News, comments, reviews and sister journals are left out.</p>
     <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>
     <p class="lead">${about}</p>
-${fieldPicker(journals.flatMap(({days}) => days.flatMap(({papers}) => papers)))}
 ${journals.map(({journal, days}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
       <h2><img class="banner" src="../${art[journal]}" width="1600" height="600" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
       <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
 ${renderBlocks(days.map(renderDay))}
-      <p class="none" hidden>No recent papers in these fields.</p>
     </section>`).join("\n")}`,
   });
 }
