@@ -39,7 +39,9 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .topic, .weather .today { --pad: 1rem; border: 1px solid var(--edge); border-radius: .5rem; padding: 1.3rem var(--pad) .25rem; }
 .topic { margin-top: 1.25rem; }
 .topic > h2:has(.banner) { margin: -1.3rem calc(-1 * var(--pad)) 0; }
-.topic > .banner { width: calc(100% + 2 * var(--pad)); margin: -1.3rem calc(-1 * var(--pad)) 1.15rem; }
+/* A title that lies on its picture grows with it, so it always covers the same dark part. */
+.titled { position: relative; container-type: inline-size; margin: -1.3rem calc(-1 * var(--pad)) 0; }
+.titled h2 { position: absolute; inset: 0 var(--pad); display: flex; align-items: center; color: #fff; font-size: 6.6cqi; font-weight: 780; font-stretch: 84%; letter-spacing: -.02em; line-height: 1; white-space: nowrap; text-shadow: 0 0 .35em rgb(10 14 26 / .75); }
 .topic > h2 { font-size: clamp(1.75rem, 1.05rem + 3.8vw, 3.25rem); font-weight: 780; font-stretch: 88%; letter-spacing: -.025em; line-height: 1; }
 .lead { padding-top: 1.75rem; max-width: 36rem; color: var(--soft); }
 .views { display: inline-flex; margin-top: 1rem; border: 1px solid var(--edge); border-radius: .5rem; padding: 2px; }

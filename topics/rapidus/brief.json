@@ -2,6 +2,12 @@
   "id": "rapidus",
   "name": "Rapidus",
   "about": "Japan’s government-backed attempt to make the world’s most advanced chips at home.",
+  "picture": {
+    "alt": "A silicon wafer under the lens of a lithography machine, with one patch of chips lit by the exposure",
+    "credits": [
+      {"what": "Wafer", "by": "Enrique Jiménez", "url": "https://commons.wikimedia.org/wiki/File:Silicon_Wafer_20190210.jpg", "license": "CC BY-SA 2.0", "license_url": "https://creativecommons.org/licenses/by-sa/2.0/"}
+    ]
+  },
   "adds_a_block": [
     "A production date is set, moved, met or missed",
     "A technical milestone that was in doubt is reached or missed, such as working SRAM or a published yield",

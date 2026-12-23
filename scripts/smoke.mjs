@@ -27,7 +27,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "science/" ? ["#nature .week .pick h4", "#science .week .pick h4", "#cell .week .pick h4", ".papers .title a", ".papers .who", ".others li a", ".issue a", "#nature .banner", "#science .banner", "#cell .banner"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".topic > .banner", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
+const expected = (page) => (page === "science/" ? ["#nature .week .pick h4", "#science .week .pick h4", "#cell .week .pick h4", ".papers .title a", ".papers .who", ".others li a", ".issue a", "#nature .banner", "#science .banner", "#cell .banner"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic h2", ".topic .banner", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -72,6 +72,25 @@ for (const {name, scheme, ...device} of [
       await banner.scrollIntoViewIfNeeded();
       const loaded = await banner.evaluate((image) => image.decode().then(() => image.naturalWidth > 0, () => false));
       if (!loaded) problems.push(`${where}: the ${await banner.getAttribute("alt")} header does not load`);
+    }
+    // White letters on a picture need a dark part of it behind them, all the way along.
+    for (const header of await page.locator(".titled").all()) {
+      const {title, contrast, overflow} = await header.evaluate((element) => {
+        const image = element.querySelector("img"), words = document.createRange();
+        words.selectNodeContents(element.querySelector("h2"));
+        const frame = image.getBoundingClientRect(), box = words.getBoundingClientRect(), scale = image.naturalWidth / frame.width;
+        const canvas = Object.assign(document.createElement("canvas"), {width: Math.ceil(box.width * scale), height: Math.ceil(box.height * scale)});
+        const context = canvas.getContext("2d");
+        context.drawImage(image, (frame.left - box.left) * scale, (frame.top - box.top) * scale);
+        const {data} = context.getImageData(0, 0, canvas.width, canvas.height);
+        const linear = (value) => (value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4);
+        let brightest = 0;
+        for (let i = 0; i < data.length; i += 4) brightest = Math.max(brightest, .2126 * linear(data[i]) + .7152 * linear(data[i + 1]) + .0722 * linear(data[i + 2]));
+        return {title: words.toString(), contrast: 1.05 / (brightest + .05), overflow: box.right > frame.right || box.height > frame.height};
+      });
+      if (overflow) problems.push(`${where}: the title "${title}" does not fit on its picture`);
+      if (contrast < 4.5) problems.push(`${where}: "${title}" is hard to read on its picture (contrast ${contrast.toFixed(1)})`);
+      if (process.env.SMOKE_VERBOSE) console.log(where, title, contrast.toFixed(2));
     }
     await page.evaluate(() => scrollTo(0, 0));
     const shot = async (label) => screenshots && page.screenshot({path: path.join(screenshots, `${name}-${scheme}-${label}.png`), fullPage: true});

@@ -101,16 +101,18 @@ const credit = ({what, by, url, license, license_url: terms}) => `<a href="${esc
 function pictureCredits(topics) {
   const credits = topics.flatMap(({brief}) => brief.picture?.credits ?? []);
   return credits.length === 0 ? "" : `
-    <p class="credits">Photos, cut out and combined: ${credits.map(credit).join(", ")}.</p>`;
+    <p class="credits">Header photos, cut out and altered: ${credits.map(credit).join(", ")}.${credits.some(({license}) => license.includes("-SA")) ? " The altered pictures are shared under the same licenses." : ""}</p>`;
 }
 
 export function homePage({topics, checkedAt, art}) {
   return layout({
     title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt) + pictureCredits(topics),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
-${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">${brief.picture ? `
-      <img class="banner" src="${art[id]}" width="1600" height="210" alt="${esc(brief.picture.alt)}">` : ""}
-      <h2>${esc(brief.name)}</h2>
+${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
+      ${brief.picture ? `<div class="titled">
+        <img class="banner" src="${art[id]}" width="1600" height="210" alt="${esc(brief.picture.alt)}">
+        <h2>${esc(brief.name)}</h2>
+      </div>` : `<h2>${esc(brief.name)}</h2>`}
       <p class="about">${esc(brief.about)}</p>
 ${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}
     </section>`).join("\n")}`,
