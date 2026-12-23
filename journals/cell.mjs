@@ -1,5 +1,5 @@
 import {W,H,face,shoot,ink} from "./lib.mjs";
-const t=await ink("Cell","dela-gothic-one",[34,-22,712,254]); console.log(t);
+const t=await ink("Cell","dela-gothic-one",[34,14,668,238]); console.log(t);
 let sd=7; const R=()=>(sd=(sd*16807)%2147483647)/2147483647, rr=(a,b)=>a+(b-a)*R(), T=Math.PI*2, f=n=>n.toFixed(1);
 const smooth=p=>{const n=p.length;let d=`M${f((p[n-1][0]+p[0][0])/2)} ${f((p[n-1][1]+p[0][1])/2)}`;for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];d+=`Q${f(a[0])} ${f(a[1])} ${f((a[0]+b[0])/2)} ${f((a[1]+b[1])/2)}`}return d+"Z"};
 const blob=(x,y,rx,ry,w=.06,n=11)=>{const o=rr(0,T);return smooth([...Array(n)].map((_,i)=>{const a=o+i/n*T,k=1.03+rr(-w,w);return[x+Math.cos(a)*rx*k,y+Math.sin(a)*ry*k]}))};

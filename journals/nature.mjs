@@ -1,5 +1,5 @@
 import {W,H,face,shoot,ink} from "./lib.mjs";
-const t=await ink("Nature","great-vibes",[26,-22,690,256]); console.log(t);
+const t=await ink("Nature","great-vibes",[26,9,650,242]); console.log(t);
 // [plant, centre x, top y, height, turn, mirror, brightness]
 const back=[
  ["belladonna",130,40,380,-14,1,.5],["comfrey",330,-10,400,8,0,.5],["foxglove",560,30,380,-6,1,.45],["belladonna",760,30,380,10,0,.5],["comfrey",960,-10,400,-8,1,.5],["belladonna",1150,40,380,-6,1,.5],["comfrey",1360,0,400,6,0,.5],["belladonna",1540,40,380,8,0,.5]];

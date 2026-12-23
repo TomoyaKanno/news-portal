@@ -1,5 +1,5 @@
 import {W,H,face,shoot,ink} from "./lib.mjs"; import fs from "fs";
-const M=JSON.parse(fs.readFileSync("mols.json")); const t=await ink("Science","league-gothic",[34,-22,660,254]); console.log(t);
+const M=JSON.parse(fs.readFileSync("mols.json")); const t=await ink("Science","league-gothic",[34,13,614,238]); console.log(t);
 // [molecule, centre x, centre y, scale, turn, grey]
 const far=[["heme",420,100,1.9,14,"#dcdfe1"],["cholesterol",900,110,1.9,-14,"#dcdfe1"],["indigo",120,110,1.9,26,"#dcdfe1"],["heme",1330,110,1.9,-20,"#dcdfe1"]];
 const near=JSON.parse(fs.readFileSync("near.json")).map(m=>[...m,"#a3a8ac"]);
