@@ -35,7 +35,7 @@ ${[
 // page never calls something old "coming up".
 const comingUp = ({coming_up: ahead}) => ahead.map(({when, until, what, source}, i) => `      <p class="ahead" data-until="${until}"${i === 0 ? "" : " hidden"}><span class="when">Coming up: ${esc(when)}</span> <a href="${esc(source.url)}" title="${esc(`${source.publisher}: ${source.title}`)}">${esc(what)}</a></p>\n`).join("");
 
-const storySoFar = ({story}) => `      <details class="story">
+const storySoFar = ({story}) => `      <details class="story reveal">
         <summary><span>The story so far</span></summary>
         <p>${esc(story.text)}</p>
         <p class="added">Written ${day(story.written_on)}</p>
@@ -52,7 +52,7 @@ export const newsPage = (site) => frame(site, "", {
   body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
 ${headsUp(site.note)}    <div class="topics">
 ${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic" id="${id}">
-      ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2>${esc(brief.name)}</h2>`}
+      ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2 class="plain">${esc(brief.name)}</h2>`}
 ${comingUp(now)}${blockList(blocks.map((block) => renderBlock(block, blocks)), 3, storySoFar(now))}
     </section>`).join("\n")}
     </div>`,

@@ -145,7 +145,7 @@ export const behaviourChecks = (site) => {
     },
 
     async function layouts() {
-      const session = await visit("science layouts", PHONE);
+      const session = await visit("science layouts", {...PHONE, reducedMotion: "reduce"});
       await session.open("science/");
       const weeks = await session.page.locator(".week").count();
       const open = () => session.page.locator(".week .pick[open]").count();

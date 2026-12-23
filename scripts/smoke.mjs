@@ -13,6 +13,7 @@ import {behaviourChecks} from "./smoke/behaviour.mjs";
 import {serve} from "./smoke/browser.mjs";
 import {checkFiles, pageChecks} from "./smoke/pages.mjs";
 
+process.env.TZ = "UTC"; // as on GitHub, so a check that depends on the clock fails here first
 const AT_ONCE = 4;
 const TALLEST = 12_000; // browsers refuse to draw a picture of 32,768 pixels, and phones have two per point
 const engine = process.env.SMOKE_BROWSER ?? "chrome";

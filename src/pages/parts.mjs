@@ -46,7 +46,7 @@ export function blockList(blocks, shown, between = "") {
   const older = blocks.slice(shown);
   return `      <div class="blocks">
 ${blocks.slice(0, shown).join("\n")}
-${between}${older.length === 0 ? "" : `      <details class="more">
+${between}${older.length === 0 ? "" : `      <details class="more reveal">
         <summary><span class="closed">Show ${older.length} more</span><span class="opened">Show fewer</span><span class="fresh" hidden>New</span></summary>
 ${older.join("\n")}
       </details>\n`}      </div>`;

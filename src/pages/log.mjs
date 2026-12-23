@@ -1,7 +1,7 @@
 import {esc, frame, moment, newsFooter} from "./parts.mjs";
 
 const ENTRIES = 30; // older ones stay in the repository
-const OUTCOME = {added: "Added to", nothing: "Left alone", failed: "Could not be checked"};
+const OUTCOME = {added: "Added", nothing: "Left alone", failed: "Could not be checked"};
 const NOTE_OUTCOME = {written: "Note written", failed: "Could not be written"};
 
 const list = (lines) => `<ul>${lines.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>`;
@@ -21,7 +21,7 @@ ${items.map((item) => `              <li><a href="${esc(item.url)}">${esc(item.t
             </ul></details>`);
 
 const verdict = (name, outcome, label, note, items = []) => `          <div class="verdict">
-            <p>${esc(name)} <strong class="${outcome}">${label}</strong></p>
+            <p>${esc(name)} <strong class="was-${outcome}">${label}</strong></p>
             <p>${esc(note)}</p>${setAside(items)}
           </div>`;
 
@@ -32,8 +32,8 @@ function check(entry, names, open) {
   const failed = [...which("failed"), ...(entry.weather?.outcome === "failed" ? ["the weather"] : [])];
   // One line for the whole check: what it added to, and what it could not look at.
   const line = [
-    added.length > 0 && `<strong class="added">Added to ${esc(added.join(", "))}</strong>`,
-    failed.length > 0 && `<strong class="failed">Could not check ${esc(failed.join(", "))}</strong>`,
+    added.length > 0 && `<strong class="was-added">Added to ${esc(added.join(", "))}</strong>`,
+    failed.length > 0 && `<strong class="was-failed">Could not check ${esc(failed.join(", "))}</strong>`,
   ].filter(Boolean).join(". ") || "Nothing added";
   return `        <li><details class="check"${open ? " open" : ""}>
           <summary><time datetime="${esc(entry.checked_at)}">${moment(entry.checked_at)}</time> <span>${line}</span></summary>

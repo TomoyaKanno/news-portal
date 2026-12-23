@@ -2,6 +2,7 @@
 // and with everything open. Nothing may be missing, spill sideways or be unreadable.
 import {readdir, readFile} from "node:fs/promises";
 import path from "node:path";
+import {fileURLToPath} from "node:url";
 import {PHONE, reader} from "./browser.mjs";
 
 const SETTINGS = {
@@ -17,6 +18,8 @@ const MUST_HAVE = {
   "log/": [".checks > li", ".verdict"],
 };
 const PICKS = 5;
+const AXE = await readFile(fileURLToPath(import.meta.resolve("axe-core/axe.min.js")), "utf8");
+const AXE_RULES = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"];
 
 // These run in the page.
 const sideways = () => document.documentElement.scrollWidth - window.innerWidth;
@@ -75,6 +78,16 @@ async function checkPage(session, file, name, {expect, shot}) {
   await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
 }
 
+// Contrast, names, headings, order: what someone needs who cannot see the page well
+// or uses it by voice or keyboard. With everything open, so nothing is skipped.
+async function checkAccess(session, file, name, {expect}) {
+  const {page} = session;
+  await page.evaluate(() => document.querySelectorAll("details").forEach((details) => { details.open = true; }));
+  await page.evaluate(AXE);
+  const problems = await page.evaluate(async (rules) => (await window.axe.run(document, {runOnly: rules, resultTypes: ["violations"]})).violations.map(({help, nodes}) => `${help} (${nodes[0].target.join(" ")})`), AXE_RULES);
+  for (const problem of problems) expect(false, `${name} /${file}: ${problem}`);
+}
+
 async function checkSections(session, file, name, {expect, shot}) {
   const where = `${name} /${file}`;
   const {page} = session;
@@ -107,6 +120,7 @@ export const pageChecks = (site) => Object.entries(SETTINGS).map(([name, setting
     await session.open(file);
     await checkPage(session, file, name, site);
     if (file === "" || file === "science/") await checkSections(session, file, name, site);
+    if (settings.isMobile) await checkAccess(session, file, name, site);
   }
   await session.close();
 });

@@ -22,8 +22,8 @@ const pickItem = (paper) => `          <li><details class="pick" data-mark="${es
 const weekList = ({picks, others}) => `        <ol class="papers">
 ${picks.map(pickItem).join("\n")}
         </ol>${others.length === 0 ? "" : `
-        <details class="others">
-          <summary>The other ${others.length === 1 ? "one" : others.length}, by title</summary>
+        <details class="others reveal">
+          <summary><span>The other ${others.length === 1 ? "one" : others.length}, by title</span></summary>
           <ul>
 ${others.map((paper) => `            <li>${paperLink(paper)}</li>`).join("\n")}
           </ul>

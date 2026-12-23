@@ -1,6 +1,6 @@
-/* Blue means new: the "New" mark, and the fact that replaced an older one.
-   It is never used for anything else. The dots under the name are the
-   proofreader's sign for "let it stand". */
+/* 1 Colors and letters. Blue means new: the "New" mark, and the fact that replaced
+   an older one. Nothing else is blue. The dots under the name are the proofreader's
+   sign for "let it stand". */
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: Literata; src: url(fonts/literata.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 
@@ -11,225 +11,228 @@
   --green: #14522c; --green-paper: #dff2e3; --yellow: #574000; --yellow-paper: #ffefb0; --red: #86190f; --red-paper: #ffdcd7;
   --head: Archivo, "Helvetica Neue", Arial, sans-serif;
   --text: Literata, Georgia, serif;
+  --round: .5rem;
 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #161c29; --ink: #e9edf5; --soft: #a3aec2; --rule: #323c50; --edge: #4b5770; --new: #9db2ff; --alert: #ffc58a; --alert-paper: #3a2a1a; --green: #b5ecc3; --green-paper: #183b26; --yellow: #ffe08a; --yellow-paper: #43360d; --red: #ffc4bc; --red-paper: #581d18; }
+  :root {
+    --paper: #161c29; --ink: #e9edf5; --soft: #a3aec2; --rule: #323c50; --edge: #4b5770;
+    --new: #9db2ff; --alert: #ffc58a; --alert-paper: #3a2a1a;
+    --green: #b5ecc3; --green-paper: #183b26; --yellow: #ffe08a; --yellow-paper: #43360d; --red: #ffc4bc; --red-paper: #581d18;
+  }
 }
 
+/* 2 The ground everything stands on. */
 * { box-sizing: border-box; margin: 0; }
 [hidden] { display: none !important; }
 html { -webkit-text-size-adjust: 100%; }
 body { background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--text); padding: 0 max(1rem, env(safe-area-inset-left)); overflow-wrap: break-word; }
 .masthead, main, footer { max-width: 52rem; margin-inline: auto; }
-a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: var(--soft); }
-a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
-:focus-visible { outline: 3px solid var(--new); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.15; text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .18em; text-decoration-color: var(--soft); }
+a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
+button { font: 600 1rem/1.2 var(--head); color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; padding: .7rem 1rem; margin-right: .75rem; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--new); outline-offset: 3px; border-radius: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Small print: dates, counts, names. */
+.when, .date, .tally, .who, .issue { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
+.who, .issue { font-weight: 400; line-height: 1.45; }
+.cites, .added, .key, .byline { font: 400 .875rem/1.45 var(--head); color: var(--soft); }
+.thread, .ahead, .unread, .heads-up { font: 400 1rem/1.4 var(--head); }
+
+/* 3 The top and the bottom of every page. */
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1.25rem; padding-block: 1.1rem .9rem; }
+.wordmark, .wordmark:hover { font: 800 1.5rem/1 var(--head); font-stretch: 112%; letter-spacing: -.02em; text-decoration: underline dotted currentColor .13em; text-underline-offset: .22em; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font: 500 .9375rem/1.4 var(--head); }
+nav a { text-decoration: none; color: var(--soft); padding-block: .5rem; }
+nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline 2px currentColor; text-underline-offset: .35em; }
+.dot { display: inline-block; width: .45rem; height: .45rem; margin-left: .3rem; border-radius: 50%; background: var(--new); vertical-align: .35em; }
+
+/* The way on, for a thumb that has reached the end of a page. */
+.onward { gap: .75rem; max-width: 52rem; margin: 1.25rem auto 0; }
+.onward a { flex: 1; padding: .8rem 1rem; border: 1px solid var(--edge); border-radius: var(--round); color: var(--ink); font-weight: 600; text-align: center; }
+
+footer { margin-top: 1.5rem; padding-block: 1rem 3rem; font: 400 .9375rem/1.55 var(--head); color: var(--soft); }
+footer p { max-width: 40rem; }
+footer p + p { margin-top: .7rem; }
+footer a + a { margin-left: 1rem; }
+.credits a + a { margin-left: 0; }
+.checked.late { font: 500 1rem/1.45 var(--head); color: var(--alert); background: var(--alert-paper); padding: .7rem .9rem; margin-top: 1rem; border-radius: 4px; }
+
+/* 4 Each section is a box, and a picture fills the top of it. */
+.topics { margin-top: .75rem; }
+.topic, .weather { --pad: 1rem; border: 1px solid var(--edge); border-radius: var(--round); }
+.topic { container: section / inline-size; padding: 0 var(--pad) .25rem; }
+.topic + .topic { margin-top: 1.25rem; }
+.banner { display: block; width: 100%; height: auto; border-radius: calc(var(--round) - 1px) calc(var(--round) - 1px) 0 0; }
+@media (prefers-color-scheme: dark) { .banner { filter: brightness(.88); } }
+.topic > :is(.titled, h2:has(.banner)) { margin-inline: calc(-1 * var(--pad)); }
+/* A title that lies on its picture grows with it, so it always covers the same dark part. */
+.titled { position: relative; container-type: inline-size; }
+.titled :is(h1, h2), .topic > .plain { font-weight: 780; font-stretch: 84%; letter-spacing: -.02em; line-height: 1; }
+.titled :is(h1, h2) { position: absolute; inset: 0 var(--pad); display: flex; align-items: center; color: #fff; font-size: 6.6cqi; white-space: nowrap; text-shadow: 0 0 .35em rgb(10 14 26 / .75); }
+.topic > .plain { padding-block: 1.3rem .9rem; font-size: clamp(1.625rem, 7cqi, 2.25rem); }
+
+/* 5 Things that open. A story unrolls, so the eye keeps its place. */
 summary { cursor: pointer; }
-/* Opening a story unrolls it, so the eye keeps its place. */
+:is(.block, .pick, .reveal) > summary { list-style: none; }
+:is(.block, .pick, .reveal) > summary::-webkit-details-marker { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   :root { interpolate-size: allow-keywords; }
   details::details-content { height: 0; overflow: clip; transition: height .22s ease, content-visibility .22s allow-discrete; }
   details[open]::details-content { height: auto; }
   .instant details::details-content { transition: none; }
 }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* A headline with an arrow: a story, a paper, a week. */
+:is(.block, .pick) > summary { display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; column-gap: 1rem; }
+:is(.block, .pick) > summary::after { content: ""; place-self: center; width: var(--arrow); height: var(--arrow); border: solid var(--soft); border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); }
+:is(.block, .pick)[open] > summary::after { transform: translateY(25%) rotate(225deg); }
+:is(.block, .pick) > summary:hover :is(h3, h4) { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; }
+/* An underlined line: more stories, the story so far, the other papers. */
+.reveal { border-top: 1px solid var(--rule); }
+.reveal > summary { padding-block: .9rem; font: 600 1rem/1.5 var(--head); }
+.reveal > summary span:not(.fresh) { text-decoration: underline 1px var(--soft); text-underline-offset: .22em; }
+.reveal > summary:hover span:not(.fresh) { text-decoration: underline 2px currentColor; }
 
-.masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1.25rem; padding-block: 1.1rem .9rem; }
-.wordmark, .wordmark:hover { font: 800 1.5rem/1 var(--head); font-stretch: 112%; letter-spacing: -.02em; text-decoration: underline dotted currentColor .13em; text-underline-offset: .22em; }
-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font: 500 .9375rem/1.4 var(--head); }
-nav a { text-decoration: none; color: var(--soft); padding-block: .5rem; }
-nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline 2px currentColor; text-underline-offset: .35em; }
-
-.dot { display: inline-block; width: .45rem; height: .45rem; margin-left: .3rem; border-radius: 50%; background: var(--new); vertical-align: .35em; }
-/* The way on, for a thumb that has reached the end of a page. */
-.onward { gap: .75rem; max-width: 52rem; margin: 1.25rem auto 0; }
-.onward a { flex: 1; padding: .8rem 1rem; border: 1px solid var(--edge); border-radius: .5rem; color: var(--ink); font-weight: 600; text-align: center; }
-.onward:not(:has(a)) { display: none; }
-
-/* Each section is a box. The picture on a science section fills the top of it. */
-.topic { --pad: 1rem; border: 1px solid var(--edge); border-radius: .5rem; padding: 1.3rem var(--pad) .25rem; }
-.topic { margin-top: 1.25rem; container: section / inline-size; }
-.topic > h2:has(.banner) { margin: -1.3rem calc(-1 * var(--pad)) 0; }
-/* A title that lies on its picture grows with it, so it always covers the same dark part. */
-.titled { position: relative; container-type: inline-size; margin: -1.3rem calc(-1 * var(--pad)) 0; }
-.titled :is(h1, h2) { position: absolute; inset: 0 var(--pad); display: flex; align-items: center; color: #fff; font-size: 6.6cqi; font-weight: 780; font-stretch: 84%; letter-spacing: -.02em; line-height: 1; white-space: nowrap; text-shadow: 0 0 .35em rgb(10 14 26 / .75); }
-/* A topic without a picture yet. */
-.topic > h2:not(:has(.banner)) { padding-bottom: .9rem; font-size: clamp(1.625rem, 7cqi, 2.25rem); font-weight: 780; font-stretch: 84%; letter-spacing: -.02em; line-height: 1.05; }
-.topic > h2:not(:has(.banner)) + .ahead { padding-top: 0; }
-.views { display: inline-flex; margin-top: .5rem; border: 1px solid var(--edge); border-radius: .5rem; padding: 2px; }
-.views button { margin: 0; padding: .5rem .85rem; font-size: .9375rem; font-weight: 550; color: var(--soft); background: none; border-radius: calc(.5rem - 3px); }
-.views button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
-.topics { margin-top: .75rem; }
-.topics > .topic:first-child { margin-top: 0; }
+/* 6 News. */
+.block { --arrow: .6rem; border-top: 1px solid var(--rule); scroll-margin-top: .5rem; }
 .titled + .blocks > .block:first-child { border-top: 0; }
-
-.block { border-top: 1px solid var(--rule); scroll-margin-top: .5rem; }
-.block > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; column-gap: 1rem; row-gap: .3rem; padding-block: 1.05rem 1.15rem; }
-.block > summary::-webkit-details-marker { display: none; }
-.block > summary::after { content: ""; grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: center; width: .6rem; height: .6rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: translateY(-.15rem) rotate(45deg); }
-.block[open] > summary::after { transform: translateY(.15rem) rotate(225deg); }
+.block > summary { row-gap: .3rem; padding-block: 1.05rem 1.15rem; }
+.block > summary::after { grid-column: 2; grid-row: 1 / span 2; }
 .block h3 { font-size: 1.3125rem; font-weight: 660; font-stretch: 92%; letter-spacing: -.008em; line-height: 1.22; }
-.block > summary:hover h3 { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; }
+.when { overflow-wrap: normal; }
+.ago::before { content: ", "; }
+.fresh { color: var(--new); font-weight: 700; margin-left: .7rem; }
+/* The one fact that changed, in proofreader's marks, before anyone opens the story. */
+.glance { grid-column: 1; font: 400 1rem/1.4 var(--head); color: var(--soft); }
+.glance :is(del, ins) { display: inline-block; }
+.glance del { text-decoration: line-through var(--new) .1em; }
+.glance ins { text-decoration: none; color: var(--new); font-weight: 650; }
+.inside { padding-bottom: 1.6rem; max-width: 38rem; }
+.inside p + p { margin-top: 1rem; }
+/* Sources stand on a line of their own, apart without commas: some names have one. */
+.cites { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: .2rem; }
+.cites a { padding-block: .2rem; }
+.thread { color: var(--soft); }
+.thread a { color: var(--ink); }
+.correction { background: var(--alert-paper); color: var(--alert); padding: .7rem .9rem; border-radius: 4px; }
+.correction .cites { color: inherit; }
 /* What is ahead is not a story yet, so it is lighter than one. */
-.ahead { padding-block: .8rem .85rem; font: 400 1rem/1.4 var(--head); }
+.ahead { padding-block: .8rem .85rem; }
+.plain + .ahead { padding-top: 0; }
 .ahead .when { display: block; }
 .ahead a { text-decoration-color: var(--rule); }
-.more, .story { border-top: 1px solid var(--rule); }
-.story > summary { list-style: none; padding-block: .85rem; font: 600 1rem/1.5 var(--head); }
-.story > summary::-webkit-details-marker { display: none; }
-.story > summary span { text-decoration: underline 1px var(--soft); text-underline-offset: .22em; }
-.story > summary:hover span { text-decoration: underline 2px currentColor; }
 .story > p { max-width: 38rem; padding-bottom: .5rem; }
 .story > .added { padding-bottom: 1.1rem; }
+.more[open] > summary .closed, .more:not([open]) > summary .opened { display: none; }
 /* History is for scanning, so it is set smaller. */
 .more .block h3 { font-size: 1.125rem; font-stretch: 94%; }
 .more .block > summary { padding-block: .85rem .95rem; }
-.more > summary { list-style: none; padding-block: .95rem; font: 600 1rem/1.5 var(--head); }
-.more > summary::-webkit-details-marker { display: none; }
-.more > summary span:not(.fresh) { text-decoration: underline 1px var(--soft); text-underline-offset: .22em; }
-.more > summary:hover span:not(.fresh) { text-decoration: underline 2px currentColor; }
-.more[open] > summary .closed, .more:not([open]) > summary .opened { display: none; }
-/* The one fact that changed, in proofreader's marks, before anyone opens the story. */
-.glance { grid-column: 1; font: 400 1rem/1.4 var(--head); color: var(--soft); }
-.glance del { text-decoration: line-through var(--new) .1em; color: var(--soft); }
-.glance :is(del, ins) { display: inline-block; }
-.glance ins { text-decoration: none; color: var(--new); font-weight: 650; }
-.when { font: 500 .9375rem/1.4 var(--head); color: var(--soft); overflow-wrap: normal; }
-.ago::before { content: ", "; }
-.fresh { color: var(--new); font-weight: 700; margin-left: .7rem; }
-.inside { padding-bottom: 1.6rem; max-width: 38rem; }
-.inside p + p { margin-top: 1rem; }
-.tally { display: inline-block; width: 100%; margin-top: .35rem; font-size: .9375rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; color: var(--soft); }
-.issue { font: 400 .9375rem/1.45 var(--head); color: var(--soft); border-top: 1px solid var(--rule); padding-block: .75rem .6rem; }
-.banner { display: block; width: 100%; height: auto; border-radius: calc(.5rem - 1px) calc(.5rem - 1px) 0 0; }
-@media (prefers-color-scheme: dark) { .banner { filter: brightness(.88); } }
+
+/* 7 Science. */
+.views { display: inline-flex; margin-top: .5rem; border: 1px solid var(--edge); border-radius: var(--round); padding: 2px; }
+.views button { margin: 0; padding: .5rem .85rem; font-size: .9375rem; font-weight: 550; color: var(--soft); background: none; border-radius: calc(var(--round) - 3px); }
+.views button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
 .week { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding-top: .9rem; }
 .week + .week { border-top: 1px solid var(--rule); }
-.week > .tally { width: auto; margin: 0; font-family: var(--head); }
 .week > :is(.papers, .others) { grid-column: 1 / -1; }
 .week > .papers { margin-top: .75rem; }
 /* An older week is one quiet line until it is opened. */
+.block.past { --arrow: .5rem; }
 .block.past > summary { grid-template-columns: minmax(0, 1fr) auto 1.25rem; align-items: baseline; padding-block: .8rem; }
 .block.past > summary::after { grid-column: 3; grid-row: 1; }
-.block.past h3 { font: 500 .9375rem/1.4 var(--head); font-stretch: 100%; letter-spacing: 0; color: var(--soft); }
-.past .tally { width: auto; margin: 0; font-family: var(--head); }
+.block.past h3 { font: 500 .9375rem/1.4 var(--head); letter-spacing: 0; color: var(--soft); }
 .past .inside { padding-bottom: .4rem; }
-.past > summary::after { width: .5rem; height: .5rem; }
 .papers > li { border-top: 1px solid var(--rule); }
 .inside > .papers > li:first-child { border-top: 0; }
-.pick > summary { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr) 1.25rem; column-gap: 1rem; align-items: center; padding-block: .75rem; }
-.pick > summary::-webkit-details-marker { display: none; }
-.pick > summary::after { content: ""; justify-self: center; width: .5rem; height: .5rem; border: solid var(--soft); border-width: 0 2px 2px 0; transform: translateY(-.12rem) rotate(45deg); }
-.pick[open] > summary::after { transform: translateY(.12rem) rotate(225deg); }
+.pick { --arrow: .5rem; }
+.pick > summary { align-items: center; padding-block: .75rem; }
 .pick h4 { font: 620 1.125rem/1.28 var(--head); font-stretch: 94%; text-wrap: pretty; }
-.pick > summary:hover h4 { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; }
 .pick .fresh { display: inline-block; font-size: .9375rem; }
+[data-view="lead"] .papers > li:first-child h4 { font-size: 1.5rem; font-weight: 680; font-stretch: 90%; line-height: 1.18; }
 .paper { padding-bottom: 1.1rem; max-width: 38rem; }
 .paper p + p { margin-top: .3rem; }
-[data-view="lead"] .papers > li:first-child h4 { font-size: 1.5rem; font-weight: 680; font-stretch: 90%; line-height: 1.18; }
-.papers .title { font: 500 1rem/1.38 var(--head); }
-.papers .title a { display: inline-block; padding-block: .2rem; }
-.papers .who { font: 400 .9375rem/1.45 var(--head); color: var(--soft); }
-.others { padding-block: .8rem; border-top: 1px solid var(--rule); font: 400 1rem/1.4 var(--head); }
-.others > summary { list-style: none; width: fit-content; padding-block: .25rem; font-weight: 600; text-decoration: underline 1px var(--soft); text-underline-offset: .22em; }
-.others > summary::-webkit-details-marker { display: none; }
-.others > summary:hover { text-decoration: underline 2px currentColor; }
+.title { font: 500 1rem/1.38 var(--head); }
+.title a { display: inline-block; padding-block: .2rem; }
+.others ul { padding-bottom: .8rem; font: 400 1rem/1.4 var(--head); }
 .others li { padding-block: .45rem; }
-.others ul { padding-top: .35rem; }
-:is(.papers, .others) :is(sub, sup) { font-size: .72em; line-height: 0; }
-/* On a line of their own, and apart without commas: some publishers' names have one. */
-.cites { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: .2rem; font: 400 .875rem/1.4 var(--head); color: var(--soft); }
-.cites a { padding-block: .2rem; }
-.thread { font: 400 1rem/1.45 var(--head); color: var(--soft); }
-.thread a { color: var(--ink); }
-.added { font: 400 .875rem/1.45 var(--head); color: var(--soft); }
-.correction { background: var(--alert-paper); color: var(--alert); padding: .7rem .9rem; border-radius: 4px; }
-.correction .cites { color: inherit; }
+.topic :is(sub, sup) { font-size: .72em; line-height: 0; }
+.issue { border-top: 1px solid var(--rule); padding-block: .75rem .6rem; }
 
-
-.checked { color: var(--soft); }
-.checked.late { font: 500 1rem/1.45 var(--head); color: var(--alert); background: var(--alert-paper); padding: .7rem .9rem; margin-top: 1rem; border-radius: 4px; }
-
-.desk { padding-block: 1.5rem 1rem; max-width: 40rem; display: grid; gap: 2.25rem; }
-.desk h1 { font-size: 2.25rem; font-weight: 750; font-stretch: 88%; margin-bottom: .6rem; }
-.desk h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .85rem; }
-.desk h3 { font-size: 1rem; font-weight: 650; margin-block: 1rem .35rem; }
-.desk section > details { border-top: 1px solid var(--rule); padding-block: .7rem; }
-.desk section > details > ul { list-style: disc; padding-left: 1.2rem; }
-.desk summary { font: 600 1rem/1.5 var(--head); padding-block: .2rem; }
-.checks > li { border-top: 1px solid var(--rule); padding-block: .35rem; }
-.check > summary { padding-block: .35rem; }
-.check > summary span { display: block; font-weight: 500; font-size: .9375rem; color: var(--soft); }
-.check[open] > summary span { display: none; }
-.check .verdict:last-child { margin-bottom: .8rem; }
-.verdict + .verdict { margin-top: 1rem; }
-.verdict > p:first-child { font: 500 1rem/1.5 var(--head); }
-.verdict strong { font-weight: 500; color: var(--soft); margin-left: .4rem; }
-.check > summary strong { font-weight: 500; }
-:is(.verdict, .check) strong.added { color: var(--new); }
-:is(.verdict, .check) strong.failed { color: var(--alert); }
-.verdict summary { font-weight: 500; font-size: .9375rem; color: var(--soft); }
-.verdict li { padding-block: .4rem; font-size: 1rem; line-height: 1.5; }
-
-/* One card: the city, what to plan around, and the day itself. */
-.weather { --pad: 1rem; margin-top: .5rem; border: 1px solid var(--edge); border-radius: .5rem; }
-.weather .titled { margin: 0; }
-.weather[data-state="loading"] :is(.ready, .failed), .weather[data-state="failed"] :is(.ready, .loading), .weather[data-state="ready"] :is(.loading, .failed) { display: none; }
-.weather[data-state="loading"] .today { min-height: 31rem; } /* about what is coming, so nothing below it jumps */
-.weather h2 { font-size: 1.25rem; font-weight: 700; }
-.weather .today { padding: 1.1rem var(--pad) 1.3rem; }
-.weather .note { padding: .85rem var(--pad) .95rem; background: var(--level-paper); color: var(--level); }
-.heads-up { display: block; margin-top: .5rem; padding: .7rem var(--pad, 1rem); border-radius: .5rem; background: var(--level-paper); color: var(--level); font: 400 1rem/1.4 var(--head); text-decoration: none; }
-.heads-up:hover span { text-decoration: underline 1px; text-underline-offset: .2em; }
+/* 8 Weather. One card: the city, what to plan around, and the day itself. The note's
+   colors belong to it alone. */
 .note[data-level="green"] { --level-paper: var(--green-paper); --level: var(--green); }
 .note[data-level="yellow"] { --level-paper: var(--yellow-paper); --level: var(--yellow); }
 .note[data-level="red"] { --level-paper: var(--red-paper); --level: var(--red); }
 .note[data-level="none"] { --level-paper: transparent; --level: var(--soft); }
-.weather .note[data-level="none"] { border-bottom: 1px solid var(--rule); }
+.note { background: var(--level-paper); color: var(--level); }
+/* Its first sentence, above the news. */
+.heads-up { display: block; margin-top: .5rem; padding: .7rem 1rem; border-radius: var(--round); text-decoration: none; }
+.heads-up:hover span { text-decoration: underline 1px; text-underline-offset: .2em; }
 .heads-up[data-level="none"] { border: 1px solid var(--edge); }
-.note p { font-size: 1.0625rem; line-height: 1.5; max-width: 40rem; margin-top: .25rem; }
-.note .byline { font: 400 .875rem/1.4 var(--head); margin-top: .5rem; }
-.date { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
+
+.weather { margin-top: .5rem; }
+.weather[data-state="loading"] :is(.ready, .failed), .weather[data-state="failed"] :is(.ready, .loading), .weather[data-state="ready"] :is(.loading, .failed) { display: none; }
+.weather[data-state="loading"] .today { min-height: 31rem; } /* about what is coming, so nothing below it jumps */
+.weather h2 { font-size: 1.25rem; font-weight: 700; }
+.warning, .unread { padding: .8rem var(--pad); border-bottom: 1px solid var(--edge); }
+.warning { background: var(--alert-paper); color: var(--alert); }
+.warning summary { font: 400 1rem/1.45 var(--head); }
+.warning summary strong { font-weight: 700; margin-right: .5rem; }
+.official { white-space: pre-line; margin-top: .7rem; font-size: 1rem; }
+.weather .note { padding: .85rem var(--pad) .95rem; }
+.weather .note[data-level="none"] { border-bottom: 1px solid var(--rule); }
+.weather .note p { max-width: 40rem; margin-top: .25rem; line-height: 1.5; }
+.weather .note .byline { margin-top: .5rem; line-height: 1.4; color: inherit; }
+.today { padding: 1.1rem var(--pad) 1.3rem; }
+.today > p { max-width: 38rem; }
 .temperature { display: flex; flex-wrap: wrap; align-items: baseline; font: 300 5.5rem/.95 var(--head); font-stretch: 80%; letter-spacing: -.04em; margin-block: .9rem .5rem; }
 .temperature span { font-size: 1.1875rem; font-weight: 500; font-stretch: 92%; letter-spacing: 0; color: var(--soft); margin-left: .5rem; }
 .temperature .beside { margin-left: auto; }
 .temperature b { font-size: 1.75rem; font-weight: 500; color: var(--ink); }
-.key { margin-top: .35rem; font: 400 .875rem/1.45 var(--head); color: var(--soft); }
 .headline { font: 660 1.3125rem/1.25 var(--head); font-stretch: 92%; margin-bottom: .5rem; }
-.today > p { max-width: 38rem; }
-.next:empty { display: none; }
-.next { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
-.next strong { font-family: var(--head); font-weight: 650; }
 .today table { width: 100%; border-collapse: collapse; margin-top: 1.6rem; table-layout: fixed; font-family: var(--head); text-align: left; }
 .today th { width: 0; padding: 0; }
-.today td { padding: .1rem 0; font-size: min(.8125rem, 3.4vw); line-height: 1.6; white-space: nowrap; }
-.today .degrees { height: 4rem; vertical-align: top; font-size: min(1.1875rem, 5vw); font-weight: 600; font-stretch: 88%; }
+.today td { padding: .1rem 0; font-size: min(.8125rem, 3.4vw); line-height: 1.6; white-space: nowrap; color: var(--soft); }
+.today .degrees { height: 4rem; vertical-align: top; font-size: min(1.1875rem, 5vw); font-weight: 600; font-stretch: 88%; color: var(--ink); }
 .today .degrees span { position: relative; top: calc(var(--drop) * 2rem); }
-.today .time, .today .chance { color: var(--soft); }
 .today .times td { padding-top: .3rem; border-top: 1px solid var(--rule); }
 .today .bar { display: flex; align-items: end; width: 1.5rem; height: 2.5rem; margin-bottom: .1rem; }
 .today .bar i { width: 100%; height: max(2px, var(--chance)); border-radius: 2px 2px 0 0; background: var(--edge); }
 .today .likely { color: var(--ink); font-weight: 650; }
 .today .likely .bar i { background: var(--soft); }
-.unread { padding: .8rem var(--pad); border-bottom: 1px solid var(--rule); font: 400 1rem/1.4 var(--head); }
-.warning { background: var(--alert-paper); color: var(--alert); border-bottom: 1px solid var(--edge); padding: .8rem var(--pad); }
-.warning summary { font: 400 1rem/1.45 var(--head); }
-.warning summary strong { font-weight: 700; margin-right: .5rem; }
-.official { white-space: pre-line; margin-top: .7rem; font-size: 1rem; }
+.key { margin-top: .35rem; }
+.next { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.next:empty { display: none; }
+.next strong { font-family: var(--head); font-weight: 650; }
 .failed p + p { margin-top: .8rem; }
-button { font: 600 1rem/1.2 var(--head); color: var(--paper); background: var(--ink); border: 0; border-radius: 4px; padding: .7rem 1rem; margin-right: .75rem; cursor: pointer; }
 #updated.late { color: var(--alert); font-weight: 600; }
 
-footer a + a { margin-left: 1rem; }
-.credits a + a { margin-left: 0; }
-footer { margin-top: 1.5rem; padding-block: 1rem 3rem; font: 400 .9375rem/1.55 var(--head); color: var(--soft); }
-footer p { max-width: 40rem; }
-footer p + p { margin-top: .7rem; }
+/* 9 The log. */
+.desk { padding-block: 1.5rem 1rem; max-width: 40rem; display: grid; gap: 2.25rem; }
+.desk h1 { font-size: 2.25rem; font-weight: 750; font-stretch: 88%; margin-bottom: .6rem; }
+.desk h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .85rem; }
+.desk h3 { font-size: 1rem; font-weight: 650; margin-block: 1rem .35rem; }
+.desk summary { font: 600 1rem/1.5 var(--head); padding-block: .2rem; }
+.desk section > details { border-top: 1px solid var(--rule); padding-block: .7rem; }
+.desk section > details > ul { list-style: disc; padding-left: 1.2rem; }
+.checks > li { border-top: 1px solid var(--rule); padding-block: .35rem; }
+.check > summary { padding-block: .35rem; }
+.check > summary span { display: block; font-weight: 500; font-size: .9375rem; color: var(--soft); }
+.check > summary strong { font-weight: 500; }
+.check[open] > summary span { display: none; }
+.verdict + .verdict { margin-top: 1rem; }
+.verdict:last-child { margin-bottom: .8rem; }
+.verdict > p:first-child { font: 500 1rem/1.5 var(--head); }
+.verdict strong { font-weight: 500; color: var(--soft); margin-left: .4rem; }
+.verdict summary { font-weight: 500; font-size: .9375rem; color: var(--soft); }
+.verdict li { padding-block: .4rem; font-size: 1rem; line-height: 1.5; }
+.check strong.was-added { color: var(--new); }
+.check strong.was-failed { color: var(--alert); }
 
-/* Sections are laid out by their own width, not the screen's: a third of a wide
-   screen is a phone. */
+/* 10 More room. A section is laid out by its own width, not the screen's: a third of
+   a wide screen is a phone. */
 @media (min-width: 44rem) {
   .topic, .weather { --pad: 1.5rem; }
   .today td:not(.degrees) { font-size: .9375rem; }
@@ -245,22 +248,22 @@ footer p + p { margin-top: .7rem; }
   .inside, .story { margin-left: 11.5rem; }
   .ahead { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); column-gap: 1rem; }
   .week { grid-template-columns: 10.5rem minmax(0, 1fr); grid-template-rows: auto auto 1fr; padding-top: 1.1rem; }
-  .week > .when, .week > .tally { grid-column: 1; }
-  .week > .papers { grid-column: 2; grid-row: 1 / span 3; margin-top: 0; }
+  .week > :is(.when, .tally) { grid-column: 1; }
+  .week > :is(.papers, .others) { grid-column: 2; }
+  .week > .papers { grid-row: 1 / span 3; margin-top: 0; }
   .week > .papers > li:first-child { border-top: 0; }
   .week > .papers > li:first-child > .pick > summary { padding-top: 0; }
-  .week > .others { grid-column: 2; }
 }
-/* Room for the sections side by side: everything at a glance. */
+/* The sections side by side: everything at a glance. */
 @media (min-width: 72rem) {
-  .onward { display: none; }
-  .masthead, main, footer { max-width: 88rem; }
   body { padding-inline: 2rem; }
+  .masthead, main, footer { max-width: 88rem; }
+  .onward { display: none; }
   .topic { --pad: 1.25rem; }
   .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; align-items: start; }
-  .topics > .topic:nth-child(n) { margin-top: 0; }
-  .weather .page { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .topic + .topic { margin-top: 0; }
   .weather { max-width: 64rem; }
+  .weather .page { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .weather .note:has(#text) { border: 0; border-right: 1px solid var(--rule); border-radius: 0 0 0 calc(var(--round) - 1px); }
   .weather .note:not(:has(#text)) { grid-column: 1 / -1; }
-  .weather .note:has(#text) { border: 0; border-right: 1px solid var(--rule); border-radius: 0 0 0 calc(.5rem - 1px); }
 }
