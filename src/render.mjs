@@ -177,7 +177,7 @@ ${others.map((paper) => `            <li>${paperLink(paper)}</li>`).join("\n")}
         </details>`}`;
 
 const weekId = ({journal, week}) => `${journal.toLowerCase()}-${week}`;
-const weekTally = ({picks, others}) => (others.length > 0 ? `Top ${picks.length} of ${picks.length + others.length} papers` : `${picks.length} paper${picks.length === 1 ? "" : "s"}`);
+const weekTally = ({picks, others}) => (others.length > 0 ? `Top ${picks.length} of ${picks.length + others.length}` : `${picks.length} paper${picks.length === 1 ? "" : "s"}`);
 const marks = ({picks}) => esc(picks.map(({doi}) => doi).join(" "));
 
 const openWeek = (item) => `      <div class="week" id="${weekId(item)}" data-marks="${marks(item)}">
@@ -189,7 +189,7 @@ ${weekList(item)}
 const closedWeek = (item) => `      <details class="block past" id="${weekId(item)}" data-marks="${marks(item)}">
         <summary>
           <h3>Week of ${short(item.week)}<span class="fresh" hidden>New</span></h3>
-          <span class="tally">${weekTally(item).replace(/^(Top .+) papers$/, "$1")}</span>
+          <span class="tally">${weekTally(item)}</span>
         </summary>
         <div class="inside">
 ${weekList(item)}

@@ -36,9 +36,9 @@ summary { cursor: pointer; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
-.masthead { display: flex; align-items: baseline; justify-content: space-between; padding-block: 1.1rem .9rem; }
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1.25rem; padding-block: 1.1rem .9rem; }
 .wordmark, .wordmark:hover { font: 800 1.5rem/1 var(--head); font-stretch: 112%; letter-spacing: -.02em; text-decoration: underline dotted currentColor .13em; text-underline-offset: .22em; }
-nav { display: flex; gap: 1.25rem; font: 500 .9375rem/1.4 var(--head); }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font: 500 .9375rem/1.4 var(--head); }
 nav a { text-decoration: none; color: var(--soft); padding-block: .5rem; }
 nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline 2px currentColor; text-underline-offset: .35em; }
 
@@ -84,7 +84,7 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .glance del { text-decoration: line-through var(--new) .1em; color: var(--soft); }
 .glance :is(del, ins) { display: inline-block; }
 .glance ins { text-decoration: none; color: var(--new); font-weight: 650; }
-.when { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
+.when { font: 500 .9375rem/1.4 var(--head); color: var(--soft); overflow-wrap: normal; }
 .ago::before { content: ", "; }
 .fresh { color: var(--new); font-weight: 700; margin-left: .7rem; }
 .inside { padding-bottom: 1.6rem; max-width: 38rem; }
@@ -179,7 +179,7 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .note p { font-size: 1.0625rem; line-height: 1.5; max-width: 40rem; margin-top: .25rem; }
 .note .byline { font: 400 .875rem/1.4 var(--head); margin-top: .5rem; }
 .date { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
-.temperature { display: flex; align-items: baseline; font: 300 5.5rem/.95 var(--head); font-stretch: 80%; letter-spacing: -.04em; margin-block: .9rem .5rem; }
+.temperature { display: flex; flex-wrap: wrap; align-items: baseline; font: 300 5.5rem/.95 var(--head); font-stretch: 80%; letter-spacing: -.04em; margin-block: .9rem .5rem; }
 .temperature span { font-size: 1.1875rem; font-weight: 500; font-stretch: 92%; letter-spacing: 0; color: var(--soft); margin-left: .5rem; }
 .temperature .beside { margin-left: auto; }
 .temperature b { font-size: 1.75rem; font-weight: 500; color: var(--ink); }
@@ -190,8 +190,8 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .next strong { font-family: var(--head); font-weight: 650; }
 .today table { width: 100%; border-collapse: collapse; margin-top: 1.6rem; table-layout: fixed; font-family: var(--head); text-align: left; }
 .today th { width: 0; padding: 0; }
-.today td { padding: .1rem 0; font-size: .8125rem; line-height: 1.6; white-space: nowrap; }
-.today .degrees { height: 4rem; vertical-align: top; font-size: 1.25rem; font-weight: 600; }
+.today td { padding: .1rem 0; font-size: min(.8125rem, 3.4vw); line-height: 1.6; white-space: nowrap; }
+.today .degrees { height: 4rem; vertical-align: top; font-size: min(1.25rem, 5.4vw); font-weight: 600; }
 .today .degrees span { position: relative; top: calc(var(--drop) * 2rem); }
 .today .time, .today .chance { color: var(--soft); }
 .today .times td { padding-top: .3rem; border-top: 1px solid var(--rule); }
@@ -217,7 +217,7 @@ footer p + p { margin-top: .7rem; }
    screen is a phone. */
 @media (min-width: 44rem) {
   .topic, .weather { --pad: 1.5rem; }
-  .today td { font-size: .9375rem; }
+  .today td:not(.degrees) { font-size: .9375rem; }
 }
 @container section (min-width: 44rem) {
   .block > summary { grid-template-columns: 10.5rem minmax(0, 1fr) 1.25rem; align-items: baseline; }

@@ -67,6 +67,14 @@ for (const {name, scheme, ...device} of [
     for (const selector of expected(file)) if (await page.locator(selector).count() === 0) problems.push(`${where}: nothing matches ${selector}`);
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (extra > 0) problems.push(`${where}: ${extra}px wider than the screen`);
+    // Some readers set their text half as large again.
+    const large = await page.evaluate(() => {
+      document.documentElement.style.fontSize = "150%";
+      const wide = [...document.querySelectorAll(".masthead, .masthead *, main *")].filter((element) => element.checkVisibility() && !element.closest(".sr") && element.getBoundingClientRect().right > innerWidth + 1);
+      document.documentElement.style.fontSize = "";
+      return wide.slice(0, 3).map((element) => element.className || element.tagName);
+    });
+    if (large.length > 0) problems.push(`${where}: with large text, ${large.join(", ")} runs off the screen`);
     if (await page.locator(".checked.late").count() > 0) problems.push(`${where}: warns that the check is late when it is not`);
     // A section's picture is part of its heading, and on the science page all of it.
     for (const banner of await page.locator(".banner").all()) {
