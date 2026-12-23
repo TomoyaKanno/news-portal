@@ -1,15 +1,17 @@
 {
   "story": {
-    "written_on": "2026-12-22",
-    "text": "Both companies are struggling to build jets as fast as they planned. Boeing has had good news: the 737 MAX 10 is approved, China is buying again, and it won the Navy’s next fighter. But building more 737s has slipped into 2027, and an engine problem has pushed the giant 777X out of its main customers’ 2027 plans. Airbus is short of engines for the A320, its best seller. As of December 21 it still needed about 90 deliveries to reach its 2026 goal. Its joint fighter with Dassault has collapsed.",
+    "written_on": "2026-12-23",
+    "text": "Airlines want new jets faster than anyone can build them. Boeing has fallen behind on the 737 and its giant 777X, and Airbus is short of engines for the A320, its best seller. Fuel is the other squeeze. War has pushed up its price, which finished off Spirit Airlines in May and is set to halve the industry’s profits in 2026. The strong are still growing: Korean Air has absorbed Asiana, Delta has ordered 61 long-haul jets, and United plans its biggest international expansion in 2027. Its bid to merge with American was refused.",
     "rests_on": [
       "2026-12-20-777x-dropped-from-2027-plans",
-      "2026-11-24-china-orders-50-jets",
+      "2026-12-17-korean-air-absorbs-asiana",
+      "2026-12-08-fuel-halves-airline-profits",
       "2026-10-27-737-ramp-slips",
-      "2026-10-20-737-max-10-approved",
-      "2026-09-29-navy-fighter",
-      "2026-06-08-airbus-joint-fighter-ends",
-      "2026-02-19-airbus-a320-plan-slips"
+      "2026-08-25-united-ten-new-cities",
+      "2026-05-02-spirit-shuts-down",
+      "2026-04-27-united-american-merger-refused",
+      "2026-02-19-airbus-a320-plan-slips",
+      "2026-01-13-delta-long-haul-fleet"
     ]
   },
   "coming_up": [

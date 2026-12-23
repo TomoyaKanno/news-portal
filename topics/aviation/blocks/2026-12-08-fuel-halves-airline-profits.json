@@ -1,0 +1,35 @@
+{
+  "happened_on": "2026-12-08",
+  "added_on": "2026-12-23",
+  "headline": "War and costly jet fuel are set to halve the world’s airline profits in 2026",
+  "body": [
+    {
+      "text": "IATA, the airlines’ trade group, expects them to earn $21.6 billion between them in 2026, down from $44.4 billion in 2025. For 2027 it expects only $13.9 billion, or $2.70 for each passenger.",
+      "sources": [
+        "flightglobal",
+        "iata"
+      ]
+    },
+    {
+      "text": "The cause is fuel. The war with Iran disrupted oil supplies, and refineries cannot keep up. IATA expects prices to stay high through 2027 even if the war ends, and puts that year’s fuel bill at a record $438 billion.",
+      "sources": [
+        "iata",
+        "flightglobal"
+      ]
+    }
+  ],
+  "sources": {
+    "iata": {
+      "publisher": "IATA",
+      "title": "Airline Margins Will Be Squeezed in 2027",
+      "url": "https://www.iata.org/en/pressroom/2026-releases/12-08-airline-margins-will-be-squeezed-in-2027/",
+      "date": "2026-12-08"
+    },
+    "flightglobal": {
+      "publisher": "FlightGlobal",
+      "title": "IATA sees airline profits falling further to $13.9bn in 2027 on fuel cost impact",
+      "url": "https://www.flightglobal.com/airlines/2026/12/iata-sees-airline-profits-falling-further-to-13-9bn-in-2027-on-fuel-cost-impact/",
+      "date": "2026-12-08"
+    }
+  }
+}

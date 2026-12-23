@@ -101,6 +101,7 @@ export function briefProblems(brief, id) {
   for (const field of ["adds_a_block", "leaves_it_alone", "searches"]) {
     if (!Array.isArray(brief[field]) || brief[field].length === 0 || !brief[field].every(isText)) problems.push(`${field} needs at least one line`);
   }
+  if (brief.test !== undefined && !isText(brief.test)) problems.push("test must be one paragraph, or left out");
   // A picture made from other people's photos must say whose they are.
   if (brief.picture) {
     const {alt, credits} = brief.picture;

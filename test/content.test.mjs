@@ -62,7 +62,7 @@ test("two topics cannot share the name of a block", () => {
 test("a topic nobody could check is not published", () => {
   const site = busySite();
   site.topics[0].checkedAt = undefined;
-  assert.deepEqual(siteProblems(site, NOW), ["boeing: never checked, so it cannot be published"]);
+  assert.deepEqual(siteProblems(site, NOW), ["aviation: never checked, so it cannot be published"]);
 });
 
 test("long quotes are refused", () => {
@@ -146,9 +146,16 @@ test("a paper is listed once", () => {
   assert.match(repeatedPapers([{...week(paper()), others: [paper()]}]).join(), /listed twice/);
 });
 
+test("a topic's test is optional, but never empty", () => {
+  const problems = (test) => briefProblems({id: "aviation", name: "Commercial Aviation", about: "Planes.", adds_a_block: ["x"], leaves_it_alone: ["x"], searches: ["x"], test}, "aviation").join();
+  assert.equal(problems(undefined), "");
+  assert.equal(problems("Would anyone else care?"), "");
+  assert.match(problems(" "), /test must be/);
+});
+
 test("a topic's picture says whose photos it is made from", () => {
   const credit = {what: "Boeing 777", by: "Boeing Dreamscape", url: "https://example.com/photo", license: "CC BY 2.0", license_url: "https://example.com/license"};
-  const problems = (picture) => briefProblems({id: "boeing", name: "Boeing", about: "Planes.", adds_a_block: ["x"], leaves_it_alone: ["x"], searches: ["x"], picture}, "boeing").join();
+  const problems = (picture) => briefProblems({id: "aviation", name: "Commercial Aviation", about: "Planes.", adds_a_block: ["x"], leaves_it_alone: ["x"], searches: ["x"], picture}, "aviation").join();
   assert.equal(problems(undefined), "");
   assert.equal(problems({alt: "A plane", credits: [credit]}), "");
   assert.match(problems({credits: [credit]}), /alt text/);

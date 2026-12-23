@@ -1,0 +1,42 @@
+{
+  "happened_on": "2026-05-02",
+  "added_on": "2026-12-23",
+  "headline": "Spirit Airlines shuts down overnight after a government rescue falls through",
+  "body": [
+    {
+      "text": "The budget airline canceled every flight before dawn and told passengers not to come to the airport. More than 17,000 people at Spirit and the companies that worked for it lost their jobs.",
+      "sources": [
+        "cnbc",
+        "reuters"
+      ]
+    },
+    {
+      "text": "Spirit was already in its second bankruptcy when war with Iran broke out and the price of jet fuel doubled. A $500 million government rescue collapsed when some of the airline’s creditors would not accept it.",
+      "sources": [
+        "cnn",
+        "reuters",
+        "cnbc"
+      ]
+    }
+  ],
+  "sources": {
+    "cnbc": {
+      "publisher": "CNBC",
+      "title": "Spirit Airlines’ final hours: ‘Godspeed my friend’ as terminals go dark",
+      "url": "https://www.cnbc.com/2026/05/02/spirit-airlines-shutdown-inside-the-final-hours.html",
+      "date": "2026-05-02"
+    },
+    "cnn": {
+      "publisher": "CNN",
+      "title": "Spirit Airlines canceled all flights and is going out of business",
+      "url": "https://www.cnn.com/2026/05/02/business/spirit-to-halt-all-flights",
+      "date": "2026-05-02"
+    },
+    "reuters": {
+      "publisher": "Reuters, via The Detroit News",
+      "title": "Spirit Airlines ceases operations after bailout fails",
+      "url": "https://www.detroitnews.com/story/news/nation/2026/05/02/spirit-airlines-shuts-down-ceases-operations-after-bailout-fails/89906771007/",
+      "date": "2026-05-02"
+    }
+  }
+}

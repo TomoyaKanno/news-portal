@@ -28,7 +28,7 @@
   {
     "checked_at": "2026-12-22T15:47:43-05:00",
     "topics": {
-      "boeing": {
+      "aviation": {
         "outcome": "added",
         "note": "New topic. The first six blocks, covering May to December 2026.",
         "set_aside": [
@@ -70,7 +70,7 @@
   {
     "checked_at": "2026-12-22T17:57:18-05:00",
     "topics": {
-      "boeing": {
+      "aviation": {
         "outcome": "added",
         "note": "Emirates and Lufthansa no longer expect to fly the 777X in 2027, so the date the May block left standing has moved for its main customers.",
         "set_aside": [
@@ -119,7 +119,7 @@
   {
     "checked_at": "2026-12-22T18:19:13-05:00",
     "topics": {
-      "boeing": {
+      "aviation": {
         "outcome": "nothing",
         "note": "Reports that the 777X is now headed for 2028 rest on the same Emirates and Lufthansa news as the last block, and no new date from Boeing was found.",
         "set_aside": [
@@ -169,7 +169,7 @@
   {
     "checked_at": "2026-12-22T20:32:36-05:00",
     "topics": {
-      "boeing": {
+      "aviation": {
         "outcome": "added",
         "note": "Airbus joined this topic, so its five biggest developments of 2026 were added at once.",
         "set_aside": [
@@ -195,7 +195,7 @@
   {
     "checked_at": "2026-12-23T05:49:32-05:00",
     "topics": {
-      "boeing": {
+      "aviation": {
         "outcome": "nothing",
         "note": "No approval, launch, delivery date or production rate was found to have changed since the last check.",
         "set_aside": [
@@ -223,6 +223,32 @@
     "weather": {
       "outcome": "written",
       "note": "Yellow. The storm will disrupt Christmas Eve and may flood low roads, but the city is under watches, not warnings, and Wednesday stays mostly dry until evening."
+    }
+  },
+  {
+    "checked_at": "2026-12-23T09:47:48-05:00",
+    "topics": {
+      "aviation": {
+        "outcome": "added",
+        "note": "This topic grew from Boeing and Airbus to all of commercial aviation, so its seven biggest missing developments of 2026 were added at once.",
+        "set_aside": [
+          {
+            "title": "United takes the Airbus A350 out of its delivery plans",
+            "url": "https://simpleflying.com/united-airlines-removes-airbus-a350-fleet-plans/",
+            "reason": "The 45 jets were still on order, as they have been since 2009. A cancellation would be a block."
+          },
+          {
+            "title": "Airbus seeks damages from Pratt & Whitney over late engines",
+            "url": "https://www.globalbankingandfinance.com/exclusive-airbus-seeks-pratt-whitney-damages-over-engine/",
+            "reason": "One report from March, from unnamed sources. A ruling or a settlement would be a block."
+          },
+          {
+            "title": "Rolls-Royce wants to build engines for single-aisle jets again",
+            "url": "https://aviationweek.com/podcasts/check-6/podcast-rolls-royce-wants-piece-next-gen-narrowbody-market",
+            "reason": "Still a test engine and a plan. A jet choosing it would be a block."
+          }
+        ]
+      }
     }
   }
 ]

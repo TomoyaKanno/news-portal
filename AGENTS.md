@@ -12,6 +12,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 
 ## Where things are
 
+- `topics/<topic>/brief.json` says what counts as news for a topic: two lists of examples, and an optional `test`, one question to judge by. The log page shows all three.
 - `src/content.mjs` decides whether content is valid, and `src/papers.mjs` does so for papers. Put a new content rule there, with a test.
 - `src/pages/` has one file for each page, and `parts.mjs` for what they share. `src/build.mjs` writes the site to a folder.
 - `src/site/` is what the browser gets. `weather.js` turns the forecast into what the page shows, with no page or network code, so it can be tested.

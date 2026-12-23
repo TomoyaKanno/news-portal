@@ -1,0 +1,49 @@
+{
+  "happened_on": "2026-01-13",
+  "added_on": "2026-12-23",
+  "headline": "Delta orders 61 new long-haul jets in two weeks, split between Boeing and Airbus",
+  "body": [
+    {
+      "text": "First came 30 of the 787-10, the largest version of Boeing’s Dreamliner, with the right to buy 30 more. Delta had never bought the 787 directly from Boeing. Its only long-haul Boeings were about 60 of the older 767. Then it ordered 16 A330neos and 15 A350s from Airbus.",
+      "sources": [
+        "boeing",
+        "forbes",
+        "simpleflying"
+      ]
+    },
+    {
+      "text": "The jets are meant to renew its fleet and add flights abroad, but not soon: the first of the Boeings are due in 2031. Long waits are normal. As of December, airlines were waiting for more than 18,000 aircraft, over half as many as were flying.",
+      "sources": [
+        "boeing",
+        "forbes",
+        "iata"
+      ]
+    }
+  ],
+  "sources": {
+    "boeing": {
+      "publisher": "Boeing",
+      "title": "Delta Air Lines Orders up to 60 Boeing 787 Dreamliners to Grow, Modernize Widebody Fleet",
+      "url": "https://boeing.mediaroom.com/2026-01-13-Delta-Air-Lines-Orders-up-to-60-Boeing-787-Dreamliners-to-Grow,-Modernize-Widebody-Fleet",
+      "date": "2026-01-13"
+    },
+    "forbes": {
+      "publisher": "Forbes",
+      "title": "Delta Air Lines Will Restart Boeing Widebody Orders With Thirty 787s",
+      "url": "https://www.forbes.com/sites/tedreed/2026/01/13/delta-air-lines-will-restart-boeing-widebody-orders-with--thirty-787s/",
+      "date": "2026-01-13"
+    },
+    "simpleflying": {
+      "publisher": "Simple Flying",
+      "title": "Delta Air Lines Doubles Down On Fleet Renewal With New Order For 31 Airbus Widebody Aircraft",
+      "url": "https://simpleflying.com/delta-air-lines-doubles-down-fleet-renewal-new-order-31-airbus-widebody-aircraft/",
+      "date": "2026-01-27"
+    },
+    "iata": {
+      "publisher": "IATA",
+      "title": "Global Outlook for Air Transport: The Big Squeeze",
+      "url": "https://www.iata.org/en/iata-repository/publications/economic-reports/global-outlook-for-air-transport-december-2026/",
+      "date": "2026-12-08"
+    }
+  }
+}

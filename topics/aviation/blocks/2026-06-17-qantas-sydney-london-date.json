@@ -1,0 +1,55 @@
+{
+  "happened_on": "2026-06-17",
+  "added_on": "2026-12-23",
+  "headline": "Qantas sets October 2027 for 22-hour nonstop flights from Sydney to London",
+  "edit": {
+    "subject": "First flight",
+    "was": "First half of 2027",
+    "now": "October 2027",
+    "sources": [
+      "flightbrief",
+      "cnn"
+    ]
+  },
+  "body": [
+    {
+      "text": "The flights will use a version of the Airbus A350 built for the job. Qantas has ordered 12 of them, and says New York will follow London.",
+      "sources": [
+        "cnn",
+        "paxfly"
+      ]
+    },
+    {
+      "text": "The plan had already slipped. Qantas had expected its first jet in late 2026, but supply problems at Airbus pushed that to April 2027.",
+      "sources": [
+        "simpleflying"
+      ]
+    }
+  ],
+  "sources": {
+    "cnn": {
+      "publisher": "CNN",
+      "title": "Qantas locks in launch date for Sydney-London nonstop flights as it debuts the custom jet designed for the trip",
+      "url": "https://www.cnn.com/2026/06/19/travel/qantas-project-sunrise-airbus-a350-1000ulr-date",
+      "date": "2026-06-19"
+    },
+    "paxfly": {
+      "publisher": "2PAXfly",
+      "title": "Project Sunrise announces first route, Sydney to London non-stop",
+      "url": "https://www.2paxfly.com/2026/06/18/qantas-project-sunrise-announces-first-route-sydney-to-london-non-stop-surprise-surprise/",
+      "date": "2026-06-18"
+    },
+    "simpleflying": {
+      "publisher": "Simple Flying",
+      "title": "Project Sunrise Nears Reality As Qantas’ First Airbus A350-1000ULR Makes Maiden Flight",
+      "url": "https://simpleflying.com/project-sunrise-qantas-a350-1000ulr-maiden-flight/",
+      "date": "2026-06-02"
+    },
+    "flightbrief": {
+      "publisher": "The Flight Brief",
+      "title": "Qantas Project Sunrise A350-1000ULR: Testing, Delivery and Routes",
+      "url": "https://www.theflightbrief.com/articles/a350-1000ulr-qantas-project-sunrise",
+      "date": "2026-07-15"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "happened_on": "2026-04-27",
+  "added_on": "2026-12-23",
+  "headline": "United proposes a merger with American Airlines and is turned down",
+  "body": [
+    {
+      "text": "United’s chief executive, Scott Kirby, confirmed that he had approached American about joining two of the country’s biggest airlines. American had refused in public ten days earlier, saying it would be bad for competition.",
+      "sources": [
+        "cnbc",
+        "upi",
+        "aeronautics"
+      ]
+    },
+    {
+      "text": "Kirby said a deal this big could not happen without a willing partner. JetBlue also talked to United that summer about being bought, the Wall Street Journal reported, but as of December 11 nothing had come of it.",
+      "sources": [
+        "cnbc",
+        "wing"
+      ]
+    }
+  ],
+  "sources": {
+    "cnbc": {
+      "publisher": "CNBC",
+      "title": "United Airlines CEO confirms he approached American Airlines about merger",
+      "url": "https://www.cnbc.com/2026/04/27/united-airlines-merger-with-american-airlines-ceo-airline-confirms.html",
+      "date": "2026-04-27"
+    },
+    "upi": {
+      "publisher": "UPI",
+      "title": "United Airlines CEO approached American Airlines with merger plan",
+      "url": "https://www.upi.com/Top_News/US/2026/04/27/United-Airlines-American-Airlines-merger-rejected-Scott-Kirby/3641777304183/",
+      "date": "2026-04-27"
+    },
+    "aeronautics": {
+      "publisher": "Aeronautics Magazine",
+      "title": "‘Not Interested’: American Airlines Shuts Down United CEO’s Months-Long Merger Push",
+      "url": "https://aeronauticsmagazine.com/news/not-interested-american-airlines-shuts-down-united-ceos-months-long-merger-push",
+      "date": "2026-04-17"
+    },
+    "wing": {
+      "publisher": "View from the Wing",
+      "title": "JetBlue’s Sale Talks With United And Southwest Went Nowhere",
+      "url": "https://viewfromthewing.com/jetblues-sale-talks-with-united-and-southwest-went-nowhere-can-it-avoid-bankruptcy/",
+      "date": "2026-12-11"
+    }
+  }
+}

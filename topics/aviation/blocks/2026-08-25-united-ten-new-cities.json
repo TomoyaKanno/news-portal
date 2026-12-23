@@ -1,0 +1,41 @@
+{
+  "happened_on": "2026-08-25",
+  "added_on": "2026-12-23",
+  "headline": "United plans its biggest international expansion, with 10 new cities in 2027",
+  "body": [
+    {
+      "text": "Nine are in Europe, including Valencia, Marseille, Luxembourg and Ljubljana, and the tenth is Okinawa in Japan. No other US airline flies to eight of them. Flights begin in March 2027, most of them from Newark.",
+      "sources": [
+        "united",
+        "upi",
+        "cbs"
+      ]
+    },
+    {
+      "text": "United will also fly from Washington to Milan, Denver to Paris and Los Angeles to Osaka. Some of the new cities will get its newest international jet, the single-aisle Airbus A321XLR.",
+      "sources": [
+        "united"
+      ]
+    }
+  ],
+  "sources": {
+    "united": {
+      "publisher": "United Airlines",
+      "title": "United Adds 10 International Cities for 2027; Largest Expansion in Airline’s History",
+      "url": "https://united.mediaroom.com/2026-08-25-United-Adds-10-International-Cities-for-2027-Largest-Expansion-in-Airlines-History",
+      "date": "2026-08-25"
+    },
+    "upi": {
+      "publisher": "UPI",
+      "title": "United Airlines announces international expansion to 10 cities",
+      "url": "https://www.upi.com/Top_News/US/2026/08/26/united-airlines-announces-international-expansion/7961787767573/",
+      "date": "2026-08-26"
+    },
+    "cbs": {
+      "publisher": "CBS News",
+      "title": "United Airlines to add 10 new international routes starting next year. See where.",
+      "url": "https://www.cbsnews.com/news/united-airlines-new-international-routes/",
+      "date": "2026-08-25"
+    }
+  }
+}

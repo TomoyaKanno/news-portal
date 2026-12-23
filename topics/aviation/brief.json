@@ -1,0 +1,61 @@
+{
+  "id": "aviation",
+  "name": "Commercial Aviation",
+  "about": "The airlines, the jets they fly, and the companies that build the jets and their engines.",
+  "picture": {
+    "alt": "A Boeing 777 and an Airbus A350, nose to nose above the clouds",
+    "credits": [
+      {
+        "what": "Boeing 777",
+        "by": "Boeing Dreamscape",
+        "url": "https://commons.wikimedia.org/wiki/File:Boeing_777_in_then-Boeing_livery_K58552.jpg",
+        "license": "CC BY 2.0",
+        "license_url": "https://creativecommons.org/licenses/by/2.0/"
+      },
+      {
+        "what": "Airbus A350",
+        "by": "Julian Herzog",
+        "url": "https://commons.wikimedia.org/wiki/File:Airbus_A350-941_F-WWCF_MSN002_ILA_Berlin_2016_22.jpg",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/"
+      }
+    ]
+  },
+  "test": "Would someone who likes to fly, but does not follow the industry, be glad to know this, and still find it worth knowing in six months? If it would only please an aircraft spotter, leave it out. The lists below are examples, not limits.",
+  "adds_a_block": [
+    "Airlines merge, collapse, enter bankruptcy, are bought or are rescued, or such a deal is blocked",
+    "United Airlines changes course: a merger bid, a large order or cancellation, a new hub, a big step in its route map, or a change of chief executive",
+    "A major airline reshapes its fleet: it replaces or retires a whole type of aircraft, or changes who it buys from",
+    "A route plan changes where or how far people can fly: a first of its kind, a very large expansion, or a retreat from a whole region",
+    "An Airbus or Boeing airliner is launched, approved, cancelled or delayed, or the pace of building them is raised, held back or capped",
+    "An engine problem, or a new engine, changes which jets can be built, sold or flown",
+    "An order stands out by its size, or reopens a market that was closed",
+    "A fatal accident, a grounding, an official finding or a court ruling points to how aircraft are designed, built or flown",
+    "Something moves the whole industry, such as the price of fuel, a war, air traffic control or a new rule",
+    "Large job cuts, a strike that stops a major airline or factory, a major loss or settlement, or a change of chief executive at Airbus or Boeing"
+  ],
+  "leaves_it_alone": [
+    "One more route, a seasonal change or a schedule tweak, however exotic the destination",
+    "Paint schemes, cabins, lounges, menus, loyalty programs, fare sales and flight reviews",
+    "Ordinary orders and options, and an airline receiving its first jet of a type others already fly",
+    "Monthly delivery counts and quarterly results that fit what a block already says",
+    "Rumors, talks and plans to decide something later",
+    "Diversions, delays, turbulence and minor incidents with no wider finding",
+    "Military and space contracts, unless one is big enough to change the company behind it",
+    "Share price moves, analyst ratings and law firms advertising class actions",
+    "Extra detail or reaction on something a block already tells"
+  ],
+  "searches": [
+    "airline news this week",
+    "airline merger bankruptcy collapse",
+    "United Airlines news",
+    "airline fleet renewal aircraft order",
+    "airline route expansion new hub",
+    "Boeing news",
+    "Boeing 737 777X production certification FAA",
+    "Airbus news",
+    "Airbus A320 A350 A220 production deliveries launch",
+    "jet engine Pratt & Whitney GE Aerospace Rolls-Royce CFM news",
+    "aircraft accident investigation report grounding"
+  ]
+}

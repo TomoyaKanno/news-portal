@@ -1,0 +1,34 @@
+{
+  "happened_on": "2026-12-17",
+  "added_on": "2026-12-23",
+  "headline": "Korean Air absorbs Asiana, leaving South Korea with one full-service airline",
+  "body": [
+    {
+      "text": "Asiana’s name left the schedules on December 17, and its flights now run as Korean Air. The takeover was announced six years ago. The combined airline has about 230 aircraft and flies to 126 cities in 41 countries, and it expects to rank among the world’s 15 largest by passengers.",
+      "sources": [
+        "travelweek",
+        "yonhap"
+      ]
+    },
+    {
+      "text": "Regulators at home and abroad took four years to approve it. To win them over, Korean Air gave up airport slots and flying rights on four European routes, and sold Asiana’s cargo business.",
+      "sources": [
+        "yonhap"
+      ]
+    }
+  ],
+  "sources": {
+    "yonhap": {
+      "publisher": "Yonhap, via K-Vibe",
+      "title": "Korean Air launches integrated airline after Asiana merger",
+      "url": "https://korean-vibe.com/article/179528841227862",
+      "date": "2026-12-17"
+    },
+    "travelweek": {
+      "publisher": "Travelweek",
+      "title": "Two airlines become one as Korean Air completes Asiana integration",
+      "url": "https://www.travelweek.ca/news/two-airlines-become-one-as-korean-air-completes-asiana-integration/",
+      "date": "2026-12-17"
+    }
+  }
+}

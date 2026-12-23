@@ -55,7 +55,7 @@ const MONDAY = 2; // days ago
 
 export const busySite = () => ({
   topics: [
-    topic("boeing", "Boeing and Airbus", crowded, {
+    topic("aviation", "Commercial Aviation", crowded, {
       picture: {alt: "Two planes", credits: [{what: "Two planes", by: "Someone", url: "https://example.com/photo", license: "CC BY 4.0", license_url: "https://example.com/license"}]},
       now: now(crowded, [ahead(5, cut("A committee votes on whether the money may be spent this year ", 80)), ahead(12, "The company reports its results"), ahead(12, "A second thing on the same day")], 95),
     }),
@@ -74,7 +74,7 @@ export const busySite = () => ({
   log: Array.from({length: 35}, (_, i) => ({
     checked_at: `${daysAgo(34 - i)}T06:00:00-05:00`,
     topics: {
-      boeing: {outcome: i % 3 ? "nothing" : "added", note: sentence(12), set_aside: [{title: "A minor thing", url: "https://example.com/minor", reason: "Too small."}]},
+      aviation: {outcome: i % 3 ? "nothing" : "added", note: sentence(12), set_aside: [{title: "A minor thing", url: "https://example.com/minor", reason: "Too small."}]},
       "one-story": {outcome: i % 5 ? "nothing" : "failed", note: sentence(8)}, science: {outcome: "added", note: sentence(8)},
     },
     weather: {outcome: i % 5 ? "written" : "failed", note: sentence(10)},

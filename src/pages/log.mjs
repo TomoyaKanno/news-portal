@@ -8,7 +8,9 @@ const list = (lines) => `<ul>${lines.map((line) => `<li>${esc(line)}</li>`).join
 
 const topicRules = ({brief}) => `        <details>
           <summary>${esc(brief.name)}</summary>
-          <p>${esc(brief.about)}</p>
+          <p>${esc(brief.about)}</p>${brief.test ? `
+          <h3>The test</h3>
+          <p>${esc(brief.test)}</p>` : ""}
           <h3>Adds a story</h3>
           ${list(brief.adds_a_block)}
           <h3>Leaves it alone</h3>
