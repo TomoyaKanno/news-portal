@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, briefProblems, isList, launchProblems, loadContent, logProblems, modelProblems, nowProblems, siteProblems} from "../src/content.mjs";
+import {blockProblems, briefProblems, launchProblems, loadContent, logProblems, modelProblems, nowProblems, siteProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
 import {current, currentBlocks} from "../src/current.mjs";
@@ -104,10 +104,10 @@ test("a lab has one row: its two best models, and at most three rumors with a na
   assert.equal(current(busySite()).topics.find(({id}) => id === "models").blocks.length, 3, "a lab stays, however old its models are");
 });
 
-test("a list stands last, however new its lines are", async () => {
+test("the stories come first, then the models, then the launches", async () => {
   const {topics} = await loadContent(process.cwd());
-  const lists = topics.map(isList);
-  assert.deepEqual(lists, lists.toSorted((a, b) => a - b));
+  const formats = topics.map(({brief}) => brief.format).filter((format, i) => i >= topics.findIndex(({brief}) => brief.format));
+  assert.deepEqual(formats, ["models", "launches"]);
 });
 
 test("papers stay for four weeks", () => {

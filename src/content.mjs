@@ -271,9 +271,11 @@ export async function loadContent(root) {
     const now = isList({brief}) ? null : await readJson(path.join(folder, "now.json"));
     return {id, brief, now, blocks, checkedAt: checkedAt(id)};
   }));
-  // The topic with the latest development comes first. A list always comes after the news.
-  const latest = (topic) => (isModels(topic) ? topic.blocks.map(({models}) => models[0].id).sort().at(-1) : topic.blocks[0]?.id) ?? "";
-  topics.sort((a, b) => isList(a) - isList(b) || latest(b).localeCompare(latest(a)) || a.id.localeCompare(b.id));
+  // The story with the latest development comes first. What is looked up rather than read
+  // stands at the bottom, however new it is: the models, then the launches.
+  const place = ({brief}) => ["models", "launches"].indexOf(brief.format);
+  const latest = ({blocks}) => blocks[0]?.id ?? "";
+  topics.sort((a, b) => place(a) - place(b) || latest(b).localeCompare(latest(a)) || a.id.localeCompare(b.id));
 
   const journals = await loadPapers(path.join(root, "papers"));
   const science = {id: "science", journals, total: journals.flatMap(({weeks}) => weeks.flatMap(allPapers)).length, checkedAt: checkedAt("science")};
