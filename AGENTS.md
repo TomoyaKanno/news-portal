@@ -24,6 +24,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - Sections are laid out by their own width (`@container section`), so a narrow column on a computer looks like a phone. From 72rem they stand side by side.
 - Blue (`--new`) means new, and nothing else is blue. A story is marked until it is opened, or until the day after its headline was on screen, so nobody has to clear marks by hand. A dot on a tab means something new is waiting on that page.
 - A block with an `edit` shows it while closed: the old fact struck out, the new one written in. Keep it short enough for one or two lines.
+- A page that was left open checks for a newer edition when the reader comes back to it, and loads it (`src/site/nav.js`). Yesterday's page must not pass for today's.
 - Nothing may move once the page is up. Safari does not hold the reader's place when something appears higher up.
 
 ## Science

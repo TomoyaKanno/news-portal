@@ -1,4 +1,5 @@
-// On every page: what this browser remembers, and the dots on the tabs.
+// On every page: what this browser remembers, the dots on the tabs, and a fresh
+// copy for a page that wakes up old.
 export const store = {
   get(key, fallback) {
     let saved = null;
@@ -28,3 +29,13 @@ for (const tab of document.querySelectorAll("a[data-holds]")) {
   const visited = seen.some((id) => isPaper(id) === isPaper(holds[0]));
   tab.querySelector(".dot").hidden = !visited || holds.every((id) => met.has(id));
 }
+
+// A tab left open overnight, or an app opened from the home screen, can wake up with
+// yesterday's page. It loads again if a newer one has been published since.
+let looked = Date.now();
+document.addEventListener("visibilitychange", async () => {
+  if (document.hidden || Date.now() - looked < 600_000) return;
+  looked = Date.now();
+  const answer = await fetch(location.pathname, {method: "HEAD", cache: "no-cache"}).catch(() => null);
+  if (Date.parse(answer?.headers.get("last-modified")) > Date.parse(document.lastModified)) location.reload();
+});

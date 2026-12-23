@@ -130,6 +130,20 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
+    async function wakingUp() {
+      const session = await visit("waking up");
+      await session.open("");
+      const wakes = async (time) => {
+        await session.at(time);
+        await session.page.evaluate(() => { window.old = true; document.dispatchEvent(new Event("visibilitychange")); });
+        return session.page.waitForFunction(() => !window.old, null, {timeout: 1500}).then(() => true, () => false);
+      };
+      expect(!await wakes(now + HOUR), "news: a page that wakes up loads again although nothing was published");
+      site.publish();
+      expect(await wakes(now + 2 * HOUR), "news: a page that wakes up stays old after a new one was published");
+      await session.close();
+    },
+
     async function layouts() {
       const session = await visit("science layouts", PHONE);
       await session.open("science/");

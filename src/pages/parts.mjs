@@ -78,7 +78,7 @@ function tab(site, page, root, [href, label]) {
 
 // Nothing on a page comes from anywhere else, except the forecast. Links do not
 // tell other sites where the reader came from.
-const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src https://api.weather.gov; base-uri 'none'; form-action 'none'";
+const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src 'self' https://api.weather.gov; base-uri 'none'; form-action 'none'";
 
 // `page` is the page's own folder, such as "science/", or "" for the front page.
 export function frame(site, page, {title, description, body, footer, scripts = ["site.js"], ahead = ""}) {
