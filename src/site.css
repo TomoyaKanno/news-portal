@@ -41,6 +41,12 @@ nav { display: flex; gap: 1.25rem; font: 500 .9375rem/1.4 var(--head); }
 nav a { text-decoration: none; color: var(--soft); padding-block: .5rem; }
 nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline 2px currentColor; text-underline-offset: .35em; }
 
+.dot { display: inline-block; width: .45rem; height: .45rem; margin-left: .3rem; border-radius: 50%; background: var(--new); vertical-align: .35em; }
+/* The way on, for a thumb that has reached the end of a page. */
+.onward { gap: .75rem; max-width: 52rem; margin: 1.25rem auto 0; }
+.onward a { flex: 1; padding: .8rem 1rem; border: 1px solid var(--edge); border-radius: .5rem; color: var(--ink); font-weight: 600; text-align: center; }
+.onward:not(:has(a)) { display: none; }
+
 /* Each section is a box. The picture on a science section fills the top of it. */
 .topic, .weather .today { --pad: 1rem; border: 1px solid var(--edge); border-radius: .5rem; padding: 1.3rem var(--pad) .25rem; }
 .topic { margin-top: 1.25rem; container: section / inline-size; }
@@ -52,7 +58,8 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .views { display: inline-flex; margin-top: .5rem; border: 1px solid var(--edge); border-radius: .5rem; padding: 2px; }
 .views button { margin: 0; padding: .5rem .85rem; font-size: .9375rem; font-weight: 550; color: var(--soft); background: none; border-radius: calc(.5rem - 3px); }
 .views button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
-.topics > .topic:first-child { margin-top: .75rem; }
+.topics { margin-top: .75rem; }
+.topics > .topic:first-child { margin-top: 0; }
 .topic > .blocks:nth-child(2) > .block:first-child { border-top: 0; }
 
 .block { border-top: 1px solid var(--rule); scroll-margin-top: .5rem; }
@@ -152,6 +159,8 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .weather h2 { font-size: 1.25rem; font-weight: 700; }
 .weather .today { padding-bottom: 1.4rem; }
 .weather .note { border-radius: .5rem; padding: 1.1rem var(--pad, 1rem) 1.2rem; margin-bottom: 1.25rem; background: var(--level-paper); color: var(--level); }
+.heads-up { display: block; margin-top: .5rem; padding: .7rem var(--pad, 1rem); border-radius: .5rem; background: var(--level-paper); color: var(--level); font: 400 1rem/1.4 var(--head); text-decoration: none; }
+.heads-up:hover span { text-decoration: underline 1px; text-underline-offset: .2em; }
 .note[data-level="green"] { --level-paper: var(--green-paper); --level: var(--green); }
 .note[data-level="yellow"] { --level-paper: var(--yellow-paper); --level: var(--yellow); }
 .note[data-level="red"] { --level-paper: var(--red-paper); --level: var(--red); }
@@ -211,10 +220,11 @@ footer p + p { margin-top: .7rem; }
 }
 /* Room for the sections side by side: everything at a glance. */
 @media (min-width: 72rem) {
+  .onward { display: none; }
   .masthead, main, footer { max-width: 88rem; }
   body { padding-inline: 2rem; }
   .topic { --pad: 1.25rem; }
-  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; align-items: start; margin-top: .75rem; }
+  .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; align-items: start; }
   .topics > .topic:nth-child(n) { margin-top: 0; }
   .weather .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; align-items: start; }
   .weather .note { margin-bottom: 0; }

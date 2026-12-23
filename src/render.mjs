@@ -29,9 +29,17 @@ const newsFooter = (root, checkedAt) => `${checkedLine(checkedAt)}
     <p>${SITE} is a proofreader’s mark that means “let it stand”. Claude, an AI, checks the news each morning and adds a story only when something meaningful has happened. It works from the linked reports, which can be wrong, and so can it.</p>
     <p><a href="${root}feed.xml">RSS feed</a> <a href="${root}log/">Editor’s log</a></p>`;
 
-function layout({title, description, root, page, body, footer, script = "site.js"}) {
-  const nav = [["", "News", "home"], ["science/", "Science", "science"], ["weather/", "Weather", "weather"]]
-    .map(([href, label, id]) => `<a href="${root}${href || "./"}"${page === id ? ' aria-current="page"' : ""}>${label}</a>`).join("\n      ");
+// What a page holds now, for the dot on its tab. The older weeks of papers are
+// left out, because a new pick there is rare and small.
+const holdsNews = (topics) => topics.flatMap(({blocks}) => blocks.map(({id}) => id));
+const holdsPapers = (science) => science.journals.flatMap(({weeks}) => splitWeeks(weeks)[0].flatMap(({picks}) => picks.map(({doi}) => doi)));
+
+function layout({title, description, root, page, body, footer, site, script = "site.js"}) {
+  const holds = {home: holdsNews(site.topics), science: holdsPapers(site.science)};
+  const pages = [["", "News", "home"], ["science/", "Science", "science"], ["weather/", "Weather", "weather"]];
+  const tab = ([href, label, id]) => (page === id ? `<a href="${root}${href || "./"}" aria-current="page">${label}</a>`
+    : `<a href="${root}${href || "./"}"${holds[id] ? ` data-holds="${esc(holds[id].join(" "))}"` : ""}>${label}${holds[id] ? '<span class="dot" hidden><span class="sr"> (new)</span></span>' : ""}</a>`);
+  const nav = pages.map(tab).join("\n      ");
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -50,6 +58,7 @@ function layout({title, description, root, page, body, footer, script = "site.js
   <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}site.css">
+  <script type="module" src="${root}nav.js"></script>
   <script type="module" src="${root}${script}"></script>
 </head>
 <body>
@@ -62,6 +71,9 @@ function layout({title, description, root, page, body, footer, script = "site.js
   <main>
 ${body}
   </main>
+  <nav class="onward" aria-label="Other pages">
+    ${pages.filter(([, , id]) => id !== page && page !== "log").map(tab).join("\n    ")}
+  </nav>
   <footer>
     ${footer}
   </footer>
@@ -106,11 +118,21 @@ function pictureCredits(topics) {
     <p class="credits">Header photos, cut out and altered: ${credits.map(credit).join(", ")}.${credits.some(({license}) => license.includes("-SA")) ? " The altered pictures are shared under the same licenses." : ""}</p>`;
 }
 
-export function homePage({topics, checkedAt, art}) {
+// On a day that calls for it, the first sentence of the weather note stands above
+// the news until the reader has seen the note itself. A calm day says nothing.
+const ABOVE_NEWS = {yellow: "Weather to plan around", red: "Dangerous weather"};
+function headsUp({level, text, written_at: written, official_warnings: knew}) {
+  if (level === "green") return "";
+  return `    <a class="note heads-up" href="weather/" data-level="${level}" data-written="${esc(written)}" data-knew="${esc(knew.join("|"))}" hidden><strong>${ABOVE_NEWS[level]}:</strong> <span>${esc(/^.+?[.!?](?=\s|$)/.exec(text)?.[0] ?? text)}</span></a>\n`;
+}
+
+export function homePage(site) {
+  const {topics, checkedAt, art, note} = site;
   return layout({
+    site,
     title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt) + pictureCredits(topics),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
-    <div class="topics">
+${headsUp(note)}    <div class="topics">
 ${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
       ${brief.picture ? `<div class="titled">
         <img class="banner" src="${art[id]}" width="1600" height="210" alt="${esc(brief.picture.alt)}">
@@ -182,11 +204,12 @@ export function splitWeeks(weeks) {
 
 // `art` holds the address of our own header picture for each journal. The name is
 // drawn in the picture, so the picture's alt text is the heading.
-export function sciencePage({science, art}) {
+export function sciencePage(site) {
+  const {science, art} = site;
   const about = "The five papers most worth knowing about each week in Nature, Science and Cell.";
   const journals = science.journals.map(({journal, weeks}) => ({journal, parts: splitWeeks(weeks.slice(0, WEEKS))})).filter(({parts}) => parts[0].length > 0);
   return layout({
-    title: `Science | ${SITE}`, description: about, root: "../", page: "science",
+    site, title: `Science | ${SITE}`, description: about, root: "../", page: "science",
     footer: `${checkedLine(science.checkedAt)}
     <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author, then the lab of the last author. News, comments, reviews and sister journals are left out.</p>
     <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
@@ -210,10 +233,11 @@ const LEVELS = {green: "All clear", yellow: "Plan around it", red: "Be careful"}
 
 // Today and any warnings are read live when the page opens. The note is written
 // each morning, and the page drops it when it gets old.
-export function weatherPage({note}) {
+export function weatherPage(site) {
+  const {note} = site;
   const official = "https://forecast.weather.gov/MapClick.php?lat=39.9526&amp;lon=-75.1652";
   return layout({
-    title: `Weather | ${SITE}`, description: "Today in Philadelphia, and anything worth knowing about in the coming days.", root: "../", page: "weather", script: "weather-page.js",
+    site, title: `Weather | ${SITE}`, description: "Today in Philadelphia, and anything worth knowing about in the coming days.", root: "../", page: "weather", script: "weather-page.js",
     body: `    <div class="weather" id="weather" data-state="loading">
       <h1>Philadelphia</h1>
       <div id="warnings"></div>
@@ -251,7 +275,8 @@ export function weatherPage({note}) {
 
 const OUTCOME = {added: "Added to", nothing: "Left alone", failed: "Could not be checked"};
 
-export function logPage({topics, log, checkedAt}) {
+export function logPage(site) {
+  const {topics, log, checkedAt} = site;
   const names = {science: "Science papers", ...Object.fromEntries(topics.map((topic) => [topic.id, topic.brief.name]))};
   const rules = topics.map(({brief}) => `        <details>
           <summary>${esc(brief.name)}</summary>
@@ -275,7 +300,7 @@ ${entry.weather ? `          <div class="verdict">
             <p>${esc(entry.weather.note)}</p>
           </div>\n` : ""}        </li>`);
   return layout({
-    title: `Editor’s log | ${SITE}`, description: "What each morning check looked at, and why it did or did not add a story.", root: "../", page: "log", footer: newsFooter("../", checkedAt),
+    site, title: `Editor’s log | ${SITE}`, description: "What each morning check looked at, and why it did or did not add a story.", root: "../", page: "log", footer: newsFooter("../", checkedAt),
     body: `    <div class="desk">
       <header>
         <h1>Editor’s log</h1>

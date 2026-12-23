@@ -33,7 +33,7 @@ const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
 
 // Every script and style must carry its version, or browsers mix old and new.
-for (const file of ["index.html", "science/index.html", "log/index.html", "weather/index.html", "weather-page.js"]) {
+for (const file of ["index.html", "science/index.html", "log/index.html", "weather/index.html", "weather-page.js", "site.js"]) {
   const loose = (await readFile(path.join(dist, file), "utf8")).match(/[\w./-]+\.(?:css|js)"/g);
   if (loose) problems.push(`${file}: loads ${loose.join(", ")} without a version`);
 }
@@ -225,6 +225,57 @@ await late.reload();
 if (await late.locator(".block > summary .fresh:visible").count() !== 1) problems.push("science: an older week with a new pick is not marked");
 await late.goto(origin);
 if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: visiting the science page changed what is new here");
+
+// A headline that was on screen stops being new the day after, opened or not.
+const browserForgets = (id) => late.evaluate((name) => {
+  localStorage.setItem("stet-seen-blocks", JSON.stringify(JSON.parse(localStorage.getItem("stet-seen-blocks")).filter((item) => item !== name)));
+  localStorage.setItem("stet-shown", "{}");
+}, id);
+const tabs = async (page) => late.goto(`${origin}${page}`).then(() => late.locator("header .dot:visible").count());
+await browserForgets(newest);
+if (await tabs("science/") !== 1) problems.push("science: the News tab has no dot when a block is new");
+if (await tabs("weather/") !== 1) problems.push("weather: the News tab has no dot when a block is new");
+await late.goto(origin);
+if (await late.locator(".fresh:visible").count() !== 1) problems.push("home: the new block is not marked on the first look");
+if (await tabs("science/") !== 0) problems.push("science: the News tab keeps its dot after the headline was seen");
+await late.clock.setFixedTime(new Date(Date.parse(checkedAt) + 5 * 86_400_000));
+await late.goto(origin);
+if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: a headline seen yesterday is still marked as new");
+const pick = await late.evaluate(() => JSON.parse(localStorage.getItem("stet-seen-blocks")).find((id) => document.querySelector('a[data-holds^="10."]').dataset.holds.split(" ").includes(id)));
+await browserForgets(pick);
+if (await tabs("") !== 1) problems.push("home: the Science tab has no dot when a pick is new");
+await tabs("science/");
+if (await tabs("") !== 0) problems.push("home: the Science tab keeps its dot after a visit");
+{
+  const stranger = await browser.newPage();
+  await stranger.goto(origin);
+  if (await stranger.locator(".dot:visible").count() !== 0) problems.push("home: a first visit shows a dot for a page never opened");
+  await stranger.close();
+}
+
+// The weather note's first sentence on the news page: on a day that calls for it,
+// until it is read, never when it is old, and never over a newer warning.
+{
+  const written = JSON.parse(await readFile(new URL("../weather/note.json", import.meta.url), "utf8"));
+  const at = Date.parse(written.written_at) + 3_600_000;
+  const page = await browser.newPage({viewport: {width: 375, height: 812}, deviceScaleFactor: 2});
+  const level = async (time, alerts) => {
+    await page.unroute("https://api.weather.gov/**");
+    await serveWeather(page, {...QUIET(new Date(time).toISOString()), alerts: {features: alerts.map((event) => ({properties: {event, status: "Actual", severity: "Severe", description: "Test.", expires: new Date(time + 7_200_000).toISOString()}}))}});
+    await page.clock.setFixedTime(new Date(time));
+    await page.goto(origin, {waitUntil: "networkidle"});
+    return await page.locator(".heads-up:visible").count() === 0 ? "hidden" : page.locator(".heads-up").getAttribute("data-level");
+  };
+  const wanted = written.level === "green" ? "hidden" : written.level;
+  if (await level(at, written.official_warnings) !== wanted) problems.push("home: the weather note is not shown on the day it was written");
+  if (screenshots) await page.screenshot({path: path.join(screenshots, "home-heads-up.png")});
+  if (wanted !== "hidden" && await level(at, ["Tornado Warning"]) !== "none") problems.push("home: the weather note is shown over a newer warning");
+  if (await level(at + 40 * 3_600_000, []) !== "hidden") problems.push("home: yesterday's weather note is still shown");
+  await level(at, written.official_warnings);
+  await page.goto(`${origin}weather/`, {waitUntil: "networkidle"});
+  if (await level(at, written.official_warnings) !== "hidden") problems.push("home: the weather note is repeated after it was read");
+  await page.close();
+}
 
 // The two layouts. The lead story opens the first pick of each week, and the
 // choice is still there on the next visit.

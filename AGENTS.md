@@ -11,11 +11,12 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - One topic is one segment. Do not split a topic into several stories.
 - `src/content.mjs` is the one place that decides whether content is valid. Put new content rules there, with a test.
 - Published blocks are permanent. The only edit they can receive is a `correction`.
-- News pages are plain HTML and must read fully without scripts. Keep runtime dependencies at zero; fonts ship with the build.
+- News pages are plain HTML and must read fully without scripts: marks, dots and the line from the weather note are extras. Keep runtime dependencies at zero; fonts ship with the build.
 - The weather page is the one exception: it reads the National Weather Service in the visitor's browser, so it is never stale. `src/weather.js` turns that data into what the page shows, and is pure and tested. Warnings are shown exactly as issued.
 - The colored note on the weather page is the morning run's own judgement, in `weather/note.json`. Do not turn it back into rules. The page takes it down after 30 hours and greys it out when a warning appears that the note did not know about. Keep both: old or overtaken advice must never look current.
 - Green, yellow and red belong to that note only, and always come with words.
-- Blue (`--new`) means new. Do not use it for anything else.
+- Blue (`--new`) means new. Do not use it for anything else. A story is marked until it is opened, or until the day after its headline was on screen, so nobody has to clear marks by hand. A dot on a tab means something new is waiting on that page (`src/nav.js`).
+- On a yellow or red day the first sentence of the weather note stands above the news until the reader has opened the weather page. It is never shown on a green day, never when it is old, and it gives way to a newer official warning.
 - Each section sits in a thin border (`--edge`), a little darker than the lines between its blocks (`--rule`). Keep the two apart, so a section reads as one box.
 - Design for a phone first. The page must be useful with every block closed. The first screen belongs to stories: explain the site in the footer or the log, not above the first headline.
 - When a block has an `edit`, the closed block already shows it: the old fact struck out, the new one written in. That is the site's own way of saying what changed, so keep it short enough for one or two lines.

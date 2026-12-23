@@ -4,6 +4,8 @@
 
 A news page for people who follow a few things closely and don't want a daily report about them. Each topic is one running list of major developments, collapsed to their headlines. The three newest are on show and older ones sit behind "Show more". A new one appears only when something meaningful happens.
 
+On a wide screen the topics stand side by side. A dot on a tab means something new is waiting there, and a "New" mark goes away once you have opened the story or the day after you saw its headline.
+
 *Stet* is a proofreader's mark. It means "let it stand".
 
 ## How it works

@@ -1,11 +1,9 @@
 // Fetches the forecast when the page opens and writes it in. All text from the
 // service is set as text, never as markup.
-import {TIME_ZONE, current, hours, warnings} from "./weather.js";
+import {store} from "./nav.js";
+import {API, NOTE_LASTS, PLACE, TIME_ZONE, current, hours, unknownTo, warnings} from "./weather.js";
 
-const API = "https://api.weather.gov";
-const PLACE = "39.9526,-75.1652"; // Philadelphia City Hall
 const STALE = 18 * 3_600_000;
-const NOTE_LASTS = 30 * 3_600_000; // a day, and a morning run that is a few hours late
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, className, ...children) => {
@@ -88,6 +86,7 @@ function dateNote() {
     $("byline").remove();
     return;
   }
+  store.set("stet-note-read", $("note").dataset.written); // so the news page need not repeat it
   const day = (time) => new Intl.DateTimeFormat("en-US", {timeZone: TIME_ZONE, dateStyle: "short"}).format(time);
   const clock = written.toLocaleTimeString("en-US", {timeZone: TIME_ZONE, hour: "numeric", minute: "2-digit"});
   $("byline").textContent = `Claude, ${day(written) === day(Date.now()) ? "today" : "yesterday"} at ${clock}`;
@@ -96,8 +95,7 @@ function dateNote() {
 // A note written this morning cannot know about a warning from this afternoon,
 // and must not go on calling the day clear.
 function checkNote(list) {
-  const knew = $("note").dataset.knew.split("|");
-  if ($("note").dataset.level !== "none" && list.some(({event}) => !knew.includes(event))) setNote("none", "Written before the warning above");
+  if ($("note").dataset.level !== "none" && unknownTo($("note").dataset.knew, list).length > 0) setNote("none", "Written before the warning above");
 }
 
 $("retry").addEventListener("click", load);

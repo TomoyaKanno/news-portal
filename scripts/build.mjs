@@ -24,7 +24,7 @@ const site = {topics, science, log, note, checkedAt, art};
 
 // Browsers keep files for ten minutes. A stamp that changes with their contents
 // means a page never runs with a mix of old and new ones.
-const ASSETS = ["site.css", "site.js", "weather.js", "weather-page.js"];
+const ASSETS = ["site.css", "nav.js", "site.js", "weather.js", "weather-page.js"];
 const assets = Object.fromEntries(await Promise.all(ASSETS.map(async (file) => [file, await readFile(path.join(root, "src", file), "utf8")])));
 const stamp = createHash("sha256").update(Object.values(assets).join("\0")).digest("hex").slice(0, 10);
 const stamped = (text) => ASSETS.reduce((result, file) => result.replaceAll(`${file}"`, `${file}?v=${stamp}"`), text);
