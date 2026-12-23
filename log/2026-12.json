@@ -191,5 +191,38 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T05:49:32-05:00",
+    "topics": {
+      "boeing": {
+        "outcome": "nothing",
+        "note": "No approval, launch, delivery date or production rate was found to have changed since the last check.",
+        "set_aside": [
+          {
+            "title": "Germany hires Airbus to build two missile-warning satellites",
+            "url": "https://www.airbus.com/en/newsroom/press-releases/2026-12-german-armed-forces-awards-contract-to-airbus-for-space-based-missile-detection-satellites",
+            "reason": "From December 17. Airbus gave no price, and the only figure found, a €2.7 billion budget, is in one paywalled report. If a second source confirms that size, it deserves a block."
+          },
+          {
+            "title": "Boeing says the 777X has finished 75% of its certification test flights",
+            "url": "https://www.malaymail.com/news/money/2026/12/22/boeings-delayed-777x-completes-75pc-of-certification-flights-but-delivery-still-years-away/248122",
+            "reason": "Progress, but Boeing gave no new date for approval or the first delivery."
+          }
+        ]
+      },
+      "rapidus": {
+        "outcome": "nothing",
+        "note": "No loan, order or new production date was found; the cabinet’s budget decision is now set for December 25, so “Coming up” gives that day."
+      },
+      "science": {
+        "outcome": "nothing",
+        "note": "PubMed’s 74 records from the last ten days held no research paper that was not already listed."
+      }
+    },
+    "weather": {
+      "outcome": "written",
+      "note": "Yellow. The storm will disrupt Christmas Eve and may flood low roads, but the city is under watches, not warnings, and Wednesday stays mostly dry until evening."
+    }
   }
 ]
