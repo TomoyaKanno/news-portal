@@ -150,8 +150,8 @@ ${Object.entries(FIELDS).map(([field, label]) => `      <button type="button" da
     </div>`;
 }
 
-// `art` holds a stand-in drawing for each journal. The covers themselves belong
-// to the journals, so they wait until the site is private.
+// `art` holds the address of our own header picture for each journal. The name is
+// drawn in the picture, so the picture's alt text is the heading.
 export function sciencePage({science, art}) {
   const about = "New research papers in Nature, Science and Cell, by the day they came out, each summed up in one sentence.";
   const journals = science.journals.map(({journal, days}) => ({journal, days: days.slice(0, DAYS)})).filter(({days}) => days.length > 0);
@@ -159,16 +159,14 @@ export function sciencePage({science, art}) {
     title: `Science | ${SITE}`, description: about, root: "../", page: "science",
     footer: `${checkedLine(science.checkedAt)}
     <p>Claude, an AI, finds these papers through PubMed each morning and writes each summary from the paper’s abstract, so a summary can miss something or be wrong. Each entry names the first author, then the lab of the last author. News, comments, reviews and sister journals are left out.</p>
+    <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>
     <p class="lead">${about}</p>
 ${fieldPicker(journals.flatMap(({days}) => days.flatMap(({papers}) => papers)))}
-${journals.map(({journal, days}) => `    <section class="topic" id="${journal.toLowerCase()}">
-      <h2>${journal}</h2>
-      <figure>
-        ${art[journal].trim()}
-        <figcaption class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></figcaption>
-      </figure>
+${journals.map(({journal, days}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
+      <h2><img class="banner" src="../${art[journal]}" width="1600" height="600" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
+      <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
 ${renderBlocks(days.map(renderDay))}
       <p class="none" hidden>No recent papers in these fields.</p>
     </section>`).join("\n")}`,

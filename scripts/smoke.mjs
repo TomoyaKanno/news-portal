@@ -10,7 +10,7 @@ import {chromium} from "playwright-core";
 import {QUIET, SNOWY} from "../test/weather-fixture.mjs";
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
-const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".woff2": "font/woff2", ".xml": "application/xml"};
+const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".xml": "application/xml"};
 const server = createServer(async (request, response) => {
   // Served from a subfolder, as GitHub Pages does, so root-relative links fail here too.
   const {pathname} = new URL(request.url, "http://localhost");
@@ -27,7 +27,7 @@ await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
 const origin = `http://127.0.0.1:${server.address().port}/news-portal/`;
 
 const pages = (await readdir(dist, {recursive: true})).filter((file) => file.endsWith("index.html")).map((file) => file.replace(/index\.html$/, "").replaceAll("\\", "/")).sort();
-const expected = (page) => (page === "science/" ? ["#nature .papers .title a", "#science .papers .title a", "#cell .papers .title a", ".papers .who", ".group h4", ".issue a", ".art path", ".fields button"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
+const expected = (page) => (page === "science/" ? ["#nature .papers .title a", "#science .papers .title a", "#cell .papers .title a", ".papers .who", ".group h4", ".issue a", "#nature .banner", "#science .banner", "#cell .banner", ".fields button"] : page === "weather/" ? ["#title", "#retry", ".note[data-level] h2", "#text"] : page === "log/" ? [".checks > li", ".verdict"] : [".topic > h2", ".block summary time", ".block summary h3", ".block .inside .cites a"]);
 const checkedAt = /data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1];
 const screenshots = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -67,6 +67,13 @@ for (const {name, scheme, ...device} of [
     const extra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     if (extra > 0) problems.push(`${where}: ${extra}px wider than the screen`);
     if (await page.locator(".checked.late").count() > 0) problems.push(`${where}: warns that the check is late when it is not`);
+    // The headings of the science page are pictures, so one that fails to load is a missing heading.
+    for (const banner of await page.locator(".banner").all()) {
+      await banner.scrollIntoViewIfNeeded();
+      const loaded = await banner.evaluate((image) => image.decode().then(() => image.naturalWidth > 0, () => false));
+      if (!loaded) problems.push(`${where}: the ${await banner.getAttribute("alt")} header does not load`);
+    }
+    await page.evaluate(() => scrollTo(0, 0));
     const shot = async (label) => screenshots && page.screenshot({path: path.join(screenshots, `${name}-${scheme}-${label}.png`), fullPage: true});
     await shot(file.replace(/\W+/g, "") || "home");
     if (file !== "" && file !== "science/") continue;
