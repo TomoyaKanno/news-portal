@@ -250,5 +250,31 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T11:08:40-05:00",
+    "topics": {
+      "dram": {
+        "outcome": "added",
+        "note": "DRAM supply is a new topic, so it starts with the three outlooks from this autumn that define where things stand.",
+        "set_aside": [
+          {
+            "title": "Samsung considers moving machines into its next big factory two months early",
+            "url": "https://www.digitimes.com/news/a20261208VL211/equipment-samsung-sk-hynix-fab-2027.html",
+            "reason": "Still being considered. A firm new date for output would be a block."
+          },
+          {
+            "title": "China’s CXMT is projected to add 100,000 wafers a month by 2027",
+            "url": "https://xenospectrum.com/en/cxmt-dram-capacity-consumer-supply-g5/",
+            "reason": "The same estimate has been out since July. A change to it would be a block."
+          },
+          {
+            "title": "Congress passes tighter controls on chipmaking exports to China",
+            "url": "https://www.khan.co.kr/en/article/202612230616017/",
+            "reason": "Not signed yet, and as written it leaves out the Korean makers’ plants. Their licenses are in “Coming up”."
+          }
+        ]
+      }
+    }
   }
 ]

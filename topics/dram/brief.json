@@ -1,0 +1,38 @@
+{
+  "id": "dram",
+  "name": "DRAM Supply",
+  "about": "How much DRAM, the working memory in every phone, computer and AI server, the world will have, and when the shortage ends.",
+  "picture": {
+    "alt": "A row of memory modules, with black DRAM chips on green boards above gold contacts",
+    "drawn_here": true
+  },
+  "test": "Does this change how much DRAM the world is expected to have, or when the shortage is expected to end? If the outlook is the same after the news as before it, leave it out.",
+  "adds_a_block": [
+    "Samsung, SK hynix, Micron or a leading research firm changes its view of when supply will meet demand",
+    "The expected growth of the world’s DRAM output is raised or cut by enough to matter",
+    "A large factory or expansion is approved, opens, is cancelled, or moves by months",
+    "Makers shift a large share of their capacity between ordinary DRAM and HBM, the stacked memory for AI chips",
+    "Output is lost or at risk, through an accident, a strike, an export rule, or a shortage of machines or materials",
+    "CXMT or another newer maker adds enough to change the world’s total, or is stopped from doing so",
+    "A maker cuts output on purpose"
+  ],
+  "leaves_it_alone": [
+    "Prices going up or down by the week, month or quarter, unless the outlook for supply changed with them",
+    "Profits, share prices, analyst ratings and price targets",
+    "The same forecast repeated, or one more smaller firm agreeing with it",
+    "Flash memory, SSDs and hard drives",
+    "New chip generations, speeds and customer wins that do not change the total",
+    "Retail deals and advice on when to buy",
+    "Plans and talks with no size or date"
+  ],
+  "searches": [
+    "DRAM supply forecast shortage",
+    "TrendForce DRAM supply demand outlook",
+    "Samsung SK hynix DRAM capacity new fab",
+    "Micron DRAM supply outlook fab",
+    "CXMT DRAM capacity expansion",
+    "DRAM output halt strike export license",
+    "HBM DRAM wafer capacity shift",
+    "D램 공급 전망 증설"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "happened_on": "2026-10-29",
+  "added_on": "2026-12-23",
+  "headline": "Samsung expects memory to stay scarce into 2028, and SK hynix until 2030",
+  "body": [
+    {
+      "text": "Samsung and SK hynix are the other two big makers of DRAM. They gave their outlooks a day apart. Both said that customers building AI want more memory than they can supply.",
+      "sources": [
+        "samsung",
+        "hynix"
+      ]
+    },
+    {
+      "text": "New factories take years to build, and HBM, the stacked memory for AI chips, uses up capacity that ordinary DRAM would have had. Samsung plans to build factory space early but to fit it with machines only as demand becomes clear.",
+      "sources": [
+        "investing",
+        "samsung"
+      ]
+    }
+  ],
+  "sources": {
+    "samsung": {
+      "publisher": "Samsung earnings call, via Yahoo Finance",
+      "title": "Samsung Electronics Q3 FY2026 earnings call transcript",
+      "url": "https://finance.yahoo.com/quote/005930.KS/earnings/005930.KS-Q3-2026-earnings_call-718820.html",
+      "date": "2026-10-29"
+    },
+    "hynix": {
+      "publisher": "SK hynix earnings call, via Yahoo Finance",
+      "title": "SK hynix (SKHY) Q3 2026 Earnings Call Transcript",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/sk-hynix-skhy-q3-2026-154435867.html",
+      "date": "2026-10-28"
+    },
+    "investing": {
+      "publisher": "Investing.com",
+      "title": "Earnings call transcript: Samsung Electronics posts record Q3 2026 profit",
+      "url": "https://www.investing.com/news/transcripts/earnings-call-transcript-samsung-electronics-posts-record-q3-2026-profit-93CH-4981365",
+      "date": "2026-10-29"
+    }
+  }
+}

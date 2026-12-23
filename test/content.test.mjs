@@ -173,6 +173,7 @@ test("a topic's picture says whose photos it is made from", () => {
   assert.equal(problems({alt: "A plane", credits: [credit]}), "");
   assert.match(problems({credits: [credit]}), /alt text/);
   assert.match(problems({alt: "A plane"}), /needs its credits/);
+  assert.equal(problems({alt: "A plane", drawn_here: true}), "");
   assert.match(problems({alt: "A plane", credits: [{...credit, license_url: undefined}]}), /each picture credit/);
 });
 

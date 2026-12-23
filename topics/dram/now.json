@@ -1,0 +1,46 @@
+{
+  "story": {
+    "written_on": "2026-12-23",
+    "text": "DRAM is the working memory in every phone, computer and server, and the rush to build AI has made it scarce. The three companies that make most of it expect that to last: Micron and Samsung into 2028, and SK hynix until 2030. New factories take years, and AI’s stacked memory uses up capacity. In December the research firm TrendForce broke with them. It now expects slightly too much DRAM in 2027, because cloud companies are buying fewer servers. The makers gave their outlooks before that.",
+    "rests_on": [
+      "2026-12-21-trendforce-sees-oversupply",
+      "2026-12-17-micron-scarcer-through-2028",
+      "2026-10-29-samsung-sk-hynix-stay-short"
+    ]
+  },
+  "coming_up": [
+    {
+      "when": "December 31",
+      "until": "2026-12-31",
+      "what": "US licenses to equip SK hynix’s and Samsung’s plants in China run out",
+      "source": {
+        "publisher": "Korea JoongAng Daily",
+        "title": "U.S. chip bill clouds license renewals for Samsung, SK hynix plants in China",
+        "url": "https://www.koreajoongangdaily.com/business/us-chip-bill-clouds-license-renewals-for-samsung-sk-hynix-plants-in-chinanbsp/13034496",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "when": "Late January",
+      "until": "2027-01-31",
+      "what": "SK hynix is expected to report results and its new outlook for supply",
+      "source": {
+        "publisher": "Capital Markets Elite Group",
+        "title": "SK hynix Stock: Listings, Latest Results and HBM Position",
+        "url": "https://www.cmelitegroup.com/knowledge-hub/sk-hynix-stock/",
+        "date": "2026-12-07"
+      }
+    },
+    {
+      "when": "February",
+      "until": "2027-02-28",
+      "what": "SK hynix should start fitting out its first big factory in Yongin",
+      "source": {
+        "publisher": "Tech Times",
+        "title": "SK hynix DRAM Capacity Roadmap Revealed: Yongin Alone Adds 360K Wafers Monthly",
+        "url": "https://www.techtimes.com/articles/317859/20260606/sk-hynix-dram-capacity-roadmap-revealed-yongin-alone-adds-360k-wafers-monthly.htm",
+        "date": "2026-06-06"
+      }
+    }
+  ]
+}

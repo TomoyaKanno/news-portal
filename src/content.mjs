@@ -102,10 +102,12 @@ export function briefProblems(brief, id) {
     if (!Array.isArray(brief[field]) || brief[field].length === 0 || !brief[field].every(isText)) problems.push(`${field} needs at least one line`);
   }
   if (brief.test !== undefined && !isText(brief.test)) problems.push("test must be one paragraph, or left out");
-  // A picture made from other people's photos must say whose they are.
+  // A picture made from other people's photos must say whose they are. One that was
+  // drawn for this site says so instead.
   if (brief.picture) {
-    const {alt, credits} = brief.picture;
+    const {alt, credits, drawn_here: drawn} = brief.picture;
     if (!isText(alt)) problems.push("the picture needs alt text");
+    if (drawn === true && credits === undefined) return problems;
     if (!Array.isArray(credits) || credits.length === 0) problems.push("the picture needs its credits");
     else if (!credits.every((credit) => ["what", "by", "license"].every((field) => isText(credit[field])) && ["url", "license_url"].every((field) => /^https:\/\/\S+$/.test(credit[field] ?? "")))) problems.push("each picture credit needs what, by, url, license and license_url");
   }

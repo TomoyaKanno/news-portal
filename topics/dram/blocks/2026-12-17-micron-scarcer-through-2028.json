@@ -1,0 +1,47 @@
+{
+  "happened_on": "2026-12-17",
+  "added_on": "2026-12-23",
+  "headline": "Micron says DRAM will be scarcer in 2027 and 2028 than in 2026",
+  "body": [
+    {
+      "text": "Micron is one of the three companies that make most of the world’s DRAM. It expects customers to want more than there is in both years, even with the industry’s output growing by a little over 20% a year.",
+      "sources": [
+        "call",
+        "growth"
+      ]
+    },
+    {
+      "text": "One cause is HBM, the stacked memory that AI chips use. It takes much more of a factory’s capacity than ordinary DRAM for the same amount of memory. Micron has already sold all the HBM it will make in 2027.",
+      "sources": [
+        "cnbc",
+        "hbm"
+      ]
+    }
+  ],
+  "sources": {
+    "call": {
+      "publisher": "Micron earnings call, via The Motley Fool",
+      "title": "Micron (MU) Q1 2027 Earnings Call Transcript",
+      "url": "https://www.fool.com/earnings/call-transcripts/2026/12/18/micron-mu-q1-2027-earnings-call-transcript/",
+      "date": "2026-12-18"
+    },
+    "growth": {
+      "publisher": "Yahoo Finance",
+      "title": "Micron Sees Supply Growth “in the Low 20s” for 2027 and 2028, Yet Tighter Than 2026",
+      "url": "https://finance.yahoo.com/markets/stocks/articles/micron-sees-supply-growth-low-180624037.html",
+      "date": "2026-12-10"
+    },
+    "cnbc": {
+      "publisher": "CNBC",
+      "title": "Micron stock falls after hours despite Q1 earnings beat",
+      "url": "https://www.cnbc.com/investingclub/2026/12/17/micron-earnings-q1-2027-stock-reaction.html",
+      "date": "2026-12-17"
+    },
+    "hbm": {
+      "publisher": "Communications Today",
+      "title": "Micron sells out 2027 HBM supply, warns of DRAM shortage until 2028",
+      "url": "https://communicationstoday.co.in/micron-sells-out-2027-hbm-supply-warns-of-dram-shortage-until-2028",
+      "date": "2026-12-20"
+    }
+  }
+}

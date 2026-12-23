@@ -48,7 +48,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - The headers in `src/site/art/` are 1600 × 210 AVIF files, slim on purpose. The originals, source photos and scripts are on the `pictures` branch.
 - News and weather titles are real text laid over the picture in white, so keep its left 60% dark. The browser check measures the contrast behind the letters and fails under 4.5.
 - A topic's picture is `<topic>.avif`, with a `picture` in its brief that gives the alt text and the credits. The licenses ask for the credits and the note about changes in the footer, so keep them there.
-- Use only real photos that are free to edit and share: never a company's press photos or an AI-made picture. Never mirror a plane, because its lettering would read backwards.
+- Use real photos that are free to edit and share, never a company's press photos. A picture drawn in code for this site is fine too, as DRAM's is; its brief says `drawn_here` instead of naming credits. No generated images. Never mirror a plane, because its lettering would read backwards.
 - Journal covers are copyrighted. Link to the current issue, and never copy or embed a cover. The lettering on our own headers is not the journals' logos.
 
 ## Publishing

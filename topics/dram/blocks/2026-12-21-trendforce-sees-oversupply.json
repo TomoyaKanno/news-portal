@@ -1,0 +1,69 @@
+{
+  "happened_on": "2026-12-21",
+  "added_on": "2026-12-23",
+  "headline": "TrendForce now expects slightly too much DRAM in 2027, not too little",
+  "edit": {
+    "subject": "TrendForce on DRAM in 2027",
+    "was": "Short all year",
+    "now": "Slight oversupply",
+    "sources": [
+      "november",
+      "report"
+    ]
+  },
+  "body": [
+    {
+      "text": "The research firm said in late November that DRAM would stay short all through 2027. It now expects a little more than buyers need. Stricter US rules on renting AI chips to Chinese companies have squeezed cloud companies’ cash, so they are buying fewer servers. High prices are also holding back sales of laptops and phones.",
+      "sources": [
+        "report",
+        "november",
+        "toms"
+      ]
+    },
+    {
+      "text": "Not everyone sees a surplus. The report’s own summary is more careful and says only that the shortage will ease. On the same day the Korean broker KB Securities said the shortage would last through 2028.",
+      "sources": [
+        "report",
+        "kb"
+      ]
+    },
+    {
+      "text": "What changed is demand. TrendForce already expected output to grow strongly from 2026 through 2028, as makers open more capacity.",
+      "sources": [
+        "supply"
+      ]
+    }
+  ],
+  "sources": {
+    "report": {
+      "publisher": "TrendForce",
+      "title": "2027 Memory Outlook: BIS Rules Ease Memory Shortage",
+      "url": "https://www.trendforce.com/research/download/RP261218KL",
+      "date": "2026-12-21"
+    },
+    "november": {
+      "publisher": "TrendForce, November",
+      "title": "Cuts to Chinese CSP Demand Weigh on Price Outlook, Slowing Memory Industry Revenue Growth in 2027",
+      "url": "https://www.trendforce.com/presscenter/news/20261125-13321.html",
+      "date": "2026-11-25"
+    },
+    "toms": {
+      "publisher": "Tom’s Hardware",
+      "title": "TrendForce forecasts mild NAND flash oversupply and improving DRAM supply in 2027",
+      "url": "https://www.tomshardware.com/pc-components/ddr5/trendforce-forecasts-mild-nand-flash-oversupply-and-improving-dram-supply-in-2027-stricter-us-government-rules-against-remote-ai-gpu-access-from-china-squeeze-cloud-service-provider-revenues-tightening-spending-plans",
+      "date": "2026-12-23"
+    },
+    "kb": {
+      "publisher": "VLSI Korea",
+      "title": "KB Securities: Memory Shortage Through 2028",
+      "url": "https://vlsi.kr/en/kb-memory-shortage-2028-7-facts-en",
+      "date": "2026-12-21"
+    },
+    "supply": {
+      "publisher": "TrendForce, on supply",
+      "title": "Limited Demand Visibility and Growing Supply Chain Caution Heighten Risk of DRAM Contract Price Declines in 2028",
+      "url": "https://www.trendforce.com/presscenter/news/20261127-13327.html",
+      "date": "2026-11-27"
+    }
+  }
+}
