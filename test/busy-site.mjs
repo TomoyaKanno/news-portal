@@ -49,6 +49,10 @@ const launches = Array.from({length: 24}, (_, i) => {
   return {id: `${day}-roadster-${i}`, added_on: day, kind: i % 3 ? "refresh" : "new", maker, model, source: {publisher: "Example Post", title: "A launch", url: `https://example.com/launch/${i}`}};
 });
 
+const rumor = (days, when) => ({when, what: sentence(24), said_on: daysAgo(days), source: {publisher: "The Example Gazette", title: "A report", url: `https://example.com/rumor/${days}`}});
+const labs = [[0, "Example AI", "Model 7.7 Colossus", [rumor(1, "Week of September 21"), rumor(9, "Early 2027"), rumor(9, "No date")]], [1, "Anthropic", "Claude Fable 5.2", []], [48, "Moonshot", "Kimi K3.1 Pro", [rumor(30, "Around mid-2027")]], [1234, "DeepSeek", "V4 Pro", []]]
+  .map(([days, lab, model, next]) => ({id: `${daysAgo(days)}-${lab.toLowerCase().replace(" ", "-")}`, added_on: daysAgo(days), lab, model, released_on: daysAgo(days), source: {publisher: "Example Post", title: "A release", url: "https://example.com/release"}, next}));
+
 const paper = (doi, date, more = {}) => ({doi, title: "Trapping CO_2_ with ^13^C-labelled frameworks in unusually long and hyphenated-everything conditions", author: "Maximiliane Schwarzenegger-Leutheusser", lab: "Aikaterini Papadopoulou-Konstantinidis", date, ...more});
 const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), org: "The University of Texas MD Anderson Cancer Center", lab_org: "Max Planck Institute for Evolutionary Anthropology", summary: sentence(30)});
 const week = (journal, doi, monday, picks, others) => ({
@@ -70,6 +74,7 @@ export const busySite = () => ({
     topic("two-stories", "Rail", [block(15, "second"), block(40, "earlier")], {now: now([block(15, "second")], [ahead(1, "A decision")])}),
     topic("four-stories", "Fusion", [4, 30, 31, 32].map((days) => block(days, `fusion-${days}`))),
     topic("launches", "New products", launches, {format: "launches"}),
+    topic("models", "Frontier models", labs, {format: "models"}),
     topic("quiet", "Tidal power", [100, 130, 200, 300].map((days) => block(days, `tidal-${days}`))),
   ],
   science: {

@@ -1,4 +1,4 @@
-import {isList} from "./content.mjs";
+import {isList, isModels} from "./content.mjs";
 
 // The site is a dashboard, not an archive. Stories and papers leave it by themselves
 // as they age. Their files stay in the repository, where nothing is ever deleted.
@@ -11,6 +11,7 @@ export const NEWEST_LISTED = 5; // the same for a list, where each is one line
 // Counted up to the topic's last check, not the clock: if the mornings stop, the
 // page stays as it was instead of slowly emptying.
 export function currentBlocks({brief, blocks, checkedAt}) {
+  if (isModels({brief})) return blocks; // one row for each lab, however old its model is
   const [always, most] = isList({brief}) ? [NEWEST_LISTED, Infinity] : [NEWEST, MOST];
   const oldest = new Date(Date.parse(checkedAt.slice(0, 10)) - DAYS * 86_400_000).toISOString().slice(0, 10);
   return blocks.filter(({added_on: added, happened_on: day = added}, i) => i < always || (i < most && day >= oldest));

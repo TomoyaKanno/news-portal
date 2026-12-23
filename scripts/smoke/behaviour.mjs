@@ -63,6 +63,26 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
+    async function modelTable() {
+      const session = await visit("model table");
+      await session.open("");
+      const {blocks: rows} = content.topics.find(({id}) => id === "models");
+      const days = () => session.page.locator("#models [data-since]").allTextContents();
+      const before = await days();
+      expect(before[0] === "0", `news: a model released today is ${before[0]} days old`);
+      const rumor = await session.page.locator(`[id="${rows[0].id}"]`).evaluate((row) => row.dataset.marks.split(" ").at(-1));
+      await session.forget([rumor]);
+      await session.open("");
+      expect(await session.count(`[id="${rows[0].id}"] ${FRESH}`) === 1 && await session.count(FRESH) === 1, "news: a new rumor does not mark its lab, or marks more than that");
+      await session.page.locator(`[id="${rows[0].id}"] > summary`).click();
+      await session.page.waitForFunction((id) => JSON.parse(localStorage.getItem("stet-seen-blocks")).includes(id), rumor, {timeout: 5000}).catch(() => expect(false, "news: reading a rumor is not remembered"));
+      await session.at(now + DAY);
+      await session.open("");
+      expect((await days()).every((count, i) => Number(count) === Number(before[i]) + 1), "news: the days since a release do not go up by one overnight");
+      expect(await session.count(FRESH) === 0, "news: a rumor that was read is still marked");
+      await session.close();
+    },
+
     async function newPapers() {
       const session = await visit("new papers");
       await session.open("science/");

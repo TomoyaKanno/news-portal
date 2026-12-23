@@ -36,6 +36,8 @@ for (const date of $$(".block:not(.past) .when time")) {
   date.after(ago);
 }
 
+for (const count of $$("[data-since]")) count.textContent = Math.max(0, daysSince(count.dataset.since));
+
 // The next date that has not passed. None is better than an old one.
 for (const topic of $$(".topic")) {
   const dates = $$(".ahead", topic);
@@ -47,7 +49,7 @@ for (const topic of $$(".topic")) {
 // or until the day after its headline was on show. A topic seen for the first time
 // is not marked: all of it would be. A week of papers is known by its picks, so a
 // new pick makes it new again.
-const ROWS = ".block, .launch";
+const ROWS = ".block, .launch, .model";
 const blocks = $$(`${ROWS}, .week`);
 if (blocks.length > 0) {
   const seen = new Set(store.get(SEEN, []));
@@ -74,7 +76,7 @@ if (blocks.length > 0) {
   // behind "Show more" counts as shown too: the mark beside those words was.
   for (const block of blocks) {
     if (block.matches(".week")) marksOf(block).forEach((id) => seen.add(id));
-    else if (!block.matches(".past") && !isSeen(block)) shown[block.id] ??= today;
+    else if (!block.matches(".past")) for (const id of marksOf(block)) if (!seen.has(id)) shown[id] ??= today;
   }
   remember();
 
@@ -84,7 +86,7 @@ if (blocks.length > 0) {
     marksOf(block).forEach((id) => seen.add(id));
     remember();
   };
-  for (const block of $$(".block")) block.addEventListener("toggle", () => read(block));
+  for (const block of $$(".block, .model")) block.addEventListener("toggle", () => read(block));
   for (const more of $$(".more")) more.addEventListener("toggle", () => $$(".block", more).forEach(read));
 }
 
@@ -92,7 +94,7 @@ if (blocks.length > 0) {
 // here: the page must have its full height before it scrolls.
 function openTarget() {
   const target = document.getElementById(location.hash.slice(1));
-  if (!target?.matches(".block, .launch")) return;
+  if (!target?.matches(ROWS)) return;
   const more = target.closest(".more");
   document.documentElement.classList.add("instant");
   if (more) more.open = true;

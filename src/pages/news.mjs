@@ -1,6 +1,6 @@
-import {isList} from "../content.mjs";
+import {isList, isModels} from "../content.mjs";
 import {NEWEST, NEWEST_LISTED} from "../current.mjs";
-import {blockList, day, esc, frame, newsFooter, pictureCredits, SITE, TAGLINE, titled} from "./parts.mjs";
+import {blockList, day, esc, frame, marksOf, newsFooter, pictureCredits, SITE, TAGLINE, titled, today} from "./parts.mjs";
 import {noteEnds} from "./weather.mjs";
 
 // Each link is named after its publisher, so a reader can judge a claim at a glance.
@@ -40,6 +40,28 @@ const renderLaunch = (launch) => `      <div class="launch" id="${launch.id}">
         <span class="kind" data-kind="${launch.kind}">${KIND[launch.kind]}</span>
       </div>`;
 
+// One row for each lab. The script counts the days again where the reader is, so the
+// number is right between two mornings too. What is expected, and when, waits inside.
+const daysUntil = (today, date) => Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
+const from = ({publisher, title, url}) => `<a href="${esc(url)}" title="${esc(title)}">${esc(publisher)}</a>`;
+const renderModel = (row, today) => `        <details class="model" id="${row.id}" data-marks="${marksOf(row).join(" ")}">
+          <summary>
+            <span class="lab">${esc(row.lab)}</span>
+            <h3>${esc(row.model)}<span class="fresh dot" hidden><span class="sr"> (something new since your last visit)</span></span></h3>
+            <span class="days"><span data-since="${row.released_on}">${daysUntil(today, row.released_on)}</span><span class="sr"> days since release</span></span>
+          </summary>
+          <div class="inside">
+${row.next.length === 0 ? '            <p class="nothing">Nothing credible about the next one yet.</p>' : `            <ul class="rumors">
+${row.next.map(({when, what, said_on: said, source}) => `              <li><strong>${esc(when)}</strong> <div><p>${esc(what)}</p> <p class="from">${from(source)}, ${day(said)}</p></div></li>`).join("\n")}
+            </ul>`}
+            <p class="from released">Released ${day(row.released_on)}. ${from(row.source)}</p>
+          </div>
+        </details>`;
+const modelTable = (rows, today) => `      <p class="columns" aria-hidden="true"><span>Top public model</span> <span>Days since release</span></p>
+      <div class="blocks">
+${rows.map((row) => renderModel(row, today)).join("\n")}
+      </div>`;
+
 // The next known date stands where the future belongs, above the newest story. The
 // later ones wait their turn: the script moves on when a date has passed, so the
 // page never calls something old "coming up".
@@ -63,7 +85,7 @@ export const newsPage = (site) => frame(site, "", {
 ${headsUp(site.note)}    <div class="topics">
 ${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic" id="${id}">
       ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2 class="plain">${esc(brief.name)}</h2>`}
-${isList({brief})
+${isModels({brief}) ? modelTable(blocks, today()) : isList({brief})
     ? blockList(blocks.map(renderLaunch), NEWEST_LISTED)
     : comingUp(now) + blockList(blocks.map((block) => renderBlock(block, blocks)), NEWEST, storySoFar(now))}
     </section>`).join("\n")}
@@ -72,7 +94,7 @@ ${isList({brief})
 
 // One entry per block. A quiet morning adds nothing.
 export function feed({topics}, siteUrl) {
-  const headline = (block) => block.headline ?? `${launchName(block)} (${KIND[block.kind].toLowerCase()})`;
+  const headline = (block) => block.headline ?? (block.lab ? `${block.lab} releases ${block.model}` : null) ?? `${launchName(block)} (${KIND[block.kind].toLowerCase()})`;
   const entries = topics.flatMap(({brief, blocks}) => blocks.map((block) => ({brief, block})))
     .sort((a, b) => b.block.added_on.localeCompare(a.block.added_on) || b.block.id.localeCompare(a.block.id)).slice(0, 40)
     .map(({brief, block}) => `  <item>

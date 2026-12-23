@@ -91,12 +91,20 @@ async function checkAccess(session, file, name, {expect}) {
 async function checkSections(session, file, name, {expect, shot}) {
   const where = `${name} /${file}`;
   const {page} = session;
-  expect(await page.locator(".block[open]").count() === 0, `${where}: a block is open before anyone opened it`);
+  expect(await page.locator(":is(.block, .model)[open]").count() === 0, `${where}: a block is open before anyone opened it`);
   const tops = await page.locator(".topic").evaluateAll((topics) => topics.map((topic) => Math.round(topic.getBoundingClientRect().top)));
   if (name.startsWith("desktop") && tops.length > 1) expect(tops[0] === tops[1], `${where}: the sections are not side by side (${tops.join(", ")})`);
   for (const topic of await page.locator(".topic").all()) {
     const id = await topic.getAttribute("id");
     const list = await topic.locator(".launch").count() > 0;
+    const rows = await topic.locator(".model").count(); // a table of labs: all of it in sight, and every row on one line
+    if (rows > 0) {
+      const seen = await topic.locator(".model > summary:visible").evaluateAll((all) => all.map((row) => ({height: row.getBoundingClientRect().height, days: row.querySelector("[data-since]").textContent})));
+      expect(seen.length === rows, `${where}: ${id} shows ${seen.length} of ${rows} labs`);
+      expect(seen.every(({days}) => /^\d+$/.test(days)), `${where}: ${id} has a lab without a number of days`);
+      if (!name.includes("large")) expect(seen.every(({height}) => height < 60), `${where}: ${id} has a row on two lines (${seen.map(({height}) => Math.round(height)).join(", ")})`);
+      continue;
+    }
     const total = await topic.locator(".block, .launch").count();
     const visible = () => topic.locator(":is(.block, .launch):visible").count();
     const shown = file === "" ? Math.min(total, list ? 5 : 3) : total; // every week of papers is in sight

@@ -318,5 +318,31 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T15:34:48-05:00",
+    "topics": {
+      "ai": {
+        "outcome": "added",
+        "note": "A new section: eight labs, the best model each offers the public, and the last credible word on the next one.",
+        "set_aside": [
+          {
+            "title": "Claude Opus 5.6 comes out",
+            "url": "https://projetcelsius.com/en/blog/claude-opus-5-6/",
+            "reason": "Newer, but Claude Fable 5.2 still ranks above it."
+          },
+          {
+            "title": "Google releases Gemini Helium",
+            "url": "https://adigitalboom.com/insights/gemini-new-features-december-2026/",
+            "reason": "Built for speed and lower cost, not Google’s strongest model."
+          },
+          {
+            "title": "DeepSeek V4.1 Pro was expected on December 4",
+            "url": "https://apimaster.ai/blog/deepseek-v4-1-pro-overview",
+            "reason": "Only what “the community expects”, and the day passed without it."
+          }
+        ]
+      }
+    }
   }
 ]

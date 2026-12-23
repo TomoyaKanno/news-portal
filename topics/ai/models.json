@@ -1,0 +1,187 @@
+[
+  {
+    "lab": "OpenAI",
+    "model": "GPT-6.3 Astra",
+    "released_on": "2026-12-11",
+    "source": {
+      "publisher": "Yahoo Finance",
+      "title": "OpenAI launches GPT-6.3 Astra following criticisms of prior AI model",
+      "url": "https://finance.yahoo.com/technology/article/openai-launches-gpt-63-astra-following-criticisms-of-prior-ai-model-212237182.html"
+    },
+    "next": [
+      {
+        "when": "No date",
+        "what": "GPT-Ada, a stronger model, is open to invited companies only. OpenAI plans no wide release for now.",
+        "said_on": "2026-12-21",
+        "source": {
+          "publisher": "MindStudio",
+          "title": "GPT-Ada: Inside OpenAI's Invite-Only Voyager Model and What It Can Do",
+          "url": "https://www.mindstudio.ai/blog/gpt-ada-openai-voyager-program"
+        }
+      }
+    ]
+  },
+  {
+    "lab": "Alibaba",
+    "model": "Qwen4-Max",
+    "released_on": "2026-11-16",
+    "source": {
+      "publisher": "Alibaba Cloud",
+      "title": "Model releases and updates",
+      "url": "https://www.alibabacloud.com/help/en/model-studio/newly-released-models"
+    },
+    "next": [
+      {
+        "when": "No date",
+        "what": "Qwen 4.5 comes next on Alibaba’s own roadmap, then Qwen 5.",
+        "said_on": "2026-09-22",
+        "source": {
+          "publisher": "CellCog",
+          "title": "Qwen 4 Release Date: Qwen4-Max Is Out at $1.50 per Million",
+          "url": "https://cellcog.ai/blog/qwen-4-release-date/"
+        }
+      }
+    ]
+  },
+  {
+    "lab": "Google",
+    "model": "Gemini 4 Carbon",
+    "released_on": "2026-11-10",
+    "source": {
+      "publisher": "Hidekazu Konishi",
+      "title": "Google Gemini Model Release Timeline",
+      "url": "https://hidekazu-konishi.com/entry/google_gemini_model_release_timeline.html"
+    },
+    "next": [
+      {
+        "when": "No date",
+        "what": "Google’s research points to a much better Gemini 5, says Sundar Pichai.",
+        "said_on": "2026-10-21",
+        "source": {
+          "publisher": "Apple Scoop",
+          "title": "AI in 2027: what OpenAI, Google, Anthropic and Meta will launch",
+          "url": "https://applescoop.org/story/ai-2027-timeline-openai-google-anthropic-meta-models-devices"
+        }
+      }
+    ]
+  },
+  {
+    "lab": "Anthropic",
+    "model": "Claude Fable 5.2",
+    "released_on": "2026-11-09",
+    "source": {
+      "publisher": "Hidekazu Konishi",
+      "title": "Anthropic Claude Model Release Timeline",
+      "url": "https://hidekazu-konishi.com/entry/anthropic_claude_model_release_timeline.html"
+    },
+    "next": [
+      {
+        "when": "After January",
+        "what": "Training of the next frontier model starts in January at the earliest, says Dario Amodei, and could slip again.",
+        "said_on": "2026-11-30",
+        "source": {
+          "publisher": "VentureBeat",
+          "title": "Anthropic CEO says next major AI model will be delayed for 6 weeks to improve safety",
+          "url": "https://venturebeat.com/security/anthropic-ceo-says-next-major-ai-model-will-be-delayed-for-6-weeks-to-improve-safety-what-does-it-mean-for-customers"
+        }
+      }
+    ]
+  },
+  {
+    "lab": "Moonshot",
+    "model": "Kimi K3.1 Pro",
+    "released_on": "2026-10-23",
+    "source": {
+      "publisher": "Apple Scoop",
+      "title": "Kimi K4 release date: what we know about Moonshot's next AI",
+      "url": "https://applescoop.org/story/kimi-k4-release-date-moonshot-what-we-know"
+    },
+    "next": [
+      {
+        "when": "Around mid-2027",
+        "what": "Kimi K4 could slip this far if Moonshot loses its computing outside China, Reuters reports.",
+        "said_on": "2026-11-26",
+        "source": {
+          "publisher": "TrendForce",
+          "title": "Distillation Crackdown, U.S. Curbs Hit China’s AI Roadmaps; Z.AI, Moonshot Face Potential Model Delays",
+          "url": "https://www.trendforce.com/news/2026/11/27/news-distillation-crackdown-u-s-curbs-hit-chinas-ai-roadmaps-z-ai-moonshot-face-potential-model-delays/"
+        }
+      }
+    ]
+  },
+  {
+    "lab": "Meta",
+    "model": "Muse Wonder",
+    "released_on": "2026-10-12",
+    "source": {
+      "publisher": "AIToolsReview",
+      "title": "Meta Muse Wonder: Is It Worth Using?",
+      "url": "https://aitoolsreview.co.uk/insights/meta-muse-wonder-frontier-model"
+    },
+    "next": []
+  },
+  {
+    "lab": "xAI",
+    "model": "Grok 4.7",
+    "released_on": "2026-09-21",
+    "source": {
+      "publisher": "Apple Scoop",
+      "title": "Grok 5 release date: what xAI has promised and what slipped",
+      "url": "https://applescoop.org/story/grok-5-release-date-delays-what-xai-promised"
+    },
+    "next": [
+      {
+        "when": "Week of December 21",
+        "what": "Grok 4.8, says Elon Musk. He missed an earlier target in November.",
+        "said_on": "2026-12-17",
+        "source": {
+          "publisher": "Yahoo Finance",
+          "title": "Chamath Palihapitiya Places 7-Figure Order With Elon Musk’s SpaceXAI",
+          "url": "https://finance.yahoo.com/technology/ai/articles/chamath-palihapitiya-places-7-figure-003004324.html"
+        }
+      },
+      {
+        "when": "January",
+        "what": "Grok 4.9, about three or four weeks later, says Musk.",
+        "said_on": "2026-12-17",
+        "source": {
+          "publisher": "Grok Mag",
+          "title": "Grok 4.8 Release Date: Musk Says Next Week, Grok 4.9 a Month Later",
+          "url": "https://grokmag.com/news/grok-4-8-next-week/"
+        }
+      }
+    ]
+  },
+  {
+    "lab": "DeepSeek",
+    "model": "V4 Pro",
+    "released_on": "2026-08-13",
+    "source": {
+      "publisher": "DeepSeek AI Guide",
+      "title": "DeepSeek V4 Models: Flash vs Pro, Prices, Timeline",
+      "url": "https://deepseekai.guide/models/deepseek-v4/"
+    },
+    "next": [
+      {
+        "when": "2027",
+        "what": "V5 is still being planned, reports the Chinese financial outlet Caiwen.",
+        "said_on": "2026-11-03",
+        "source": {
+          "publisher": "AI Understanding",
+          "title": "DeepSeek V5 remains unreleased as reports point to 2027 launch",
+          "url": "https://aiunderstanding.org/news/deepseek-v5-remains-unreleased-as-reports-point-to-2027-launch"
+        }
+      },
+      {
+        "when": "No date",
+        "what": "V4.1 Pro is the next model, says DeepSeek.",
+        "said_on": "2026-09-10",
+        "source": {
+          "publisher": "Apple Scoop",
+          "title": "DeepSeek V4.1 Pro: release date and what we know so far",
+          "url": "https://applescoop.org/story/deepseek-v4-1-pro-release-date-what-we-know"
+        }
+      }
+    ]
+  }
+]

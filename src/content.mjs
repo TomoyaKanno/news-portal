@@ -98,6 +98,33 @@ export function launchProblems({added_on: day, kind, maker, model, source, ...re
   return problems;
 }
 
+// A topic whose brief says `"format": "models"` is a table with one row for each AI
+// lab: its best public model, and the last credible word on the next one. All of it
+// stands in `models.json`, which is brought up to date in place.
+export const isModels = ({brief}) => brief.format === "models";
+export const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+const RUMORS = 3;
+const isSource = (source) => isText(source?.publisher) && isText(source?.title) && /^https:\/\/\S+$/.test(source?.url ?? "");
+
+export function modelProblems({lab, model, released_on: day, source, next}, today, earlier = []) {
+  const problems = [];
+  const need = (ok, message) => ok || problems.push(message);
+  need(isText(lab) && lab.length <= 10, "needs a lab, 10 characters at most");
+  need(isText(model) && model.length <= 18, "needs a model, 18 characters at most, so the row stays one line");
+  need(isDate(day) && day <= today, "released_on must be a real date, not in the future");
+  need(isSource(source), "needs a source for the release, with publisher, title and https link");
+  need(!earlier.some((row) => row.lab === lab), `${lab} already has a row; each lab has one`);
+  if (!Array.isArray(next) || next.length > RUMORS) return [...problems, `next must hold ${RUMORS} rumors at most, or be empty`];
+  next.forEach(({when, what, said_on: said, source: from}, i) => {
+    need(isText(when) && when.length <= 24, `rumor ${i + 1} needs a "when", 24 characters at most, such as "Early 2027" or "No date"`);
+    need(isText(what) && words(what) <= 25, `rumor ${i + 1} needs a "what" of 25 words at most`);
+    need(isDate(said) && said <= today, `rumor ${i + 1} needs a real said_on date, not in the future`);
+    need(isSource(from), `rumor ${i + 1} needs a source with publisher, title and https link`);
+    need(i === 0 || next[i - 1].said_on >= said, "the newest rumor comes first");
+  });
+  return problems;
+}
+
 const LONGEST_NOTE = 45; // words: one glance
 
 export function noteProblems(note, now = Date.now()) {
@@ -122,7 +149,7 @@ export function briefProblems(brief, id) {
   for (const field of ["adds_a_block", "leaves_it_alone", "searches"]) {
     if (!Array.isArray(brief[field]) || brief[field].length === 0 || !brief[field].every(isText)) problems.push(`${field} needs at least one line`);
   }
-  if (brief.format !== undefined && brief.format !== "launches") problems.push('format must be "launches", or left out');
+  if (brief.format !== undefined && !["launches", "models"].includes(brief.format)) problems.push('format must be "launches" or "models", or left out');
   if (brief.test !== undefined && !isText(brief.test)) problems.push("test must be one paragraph, or left out");
   // A picture made from other people's photos must say whose they are. One that was
   // drawn for this site says so instead.
@@ -193,7 +220,7 @@ export function siteProblems({topics, science, log, note}, time = Date.now()) {
   const names = new Map(); // blocks are linked by name on one page, so two topics cannot share one
   for (const topic of topics) {
     const {id, brief, now, blocks} = topic;
-    const problemsOf = isList(topic) ? launchProblems : blockProblems;
+    const problemsOf = isModels(topic) ? (row, _, earlier) => modelProblems(row, today, earlier) : isList(topic) ? launchProblems : blockProblems;
     add(`${id}/brief`, briefProblems(brief, id));
     if (blocks.length === 0) add(id, ["no blocks yet"]);
     const oldestFirst = blocks.toReversed();
@@ -202,7 +229,7 @@ export function siteProblems({topics, science, log, note}, time = Date.now()) {
       if (names.has(block.id)) add(`${id}/${block.id}`, [`${names.get(block.id)} has a block of this name too; give one a more specific name`]);
       names.set(block.id, id);
     });
-    if (!isList(topic)) add(`${id}/now`, nowProblems(now, blocks, today));
+    if (!isList(topic) && !isModels(topic)) add(`${id}/now`, nowProblems(now, blocks, today));
   }
   const weeks = science.journals.flatMap((journal) => journal.weeks);
   for (const week of weeks) add(`papers/${week.journal.toLowerCase()}/${week.week}`, paperProblems(week, today));
@@ -227,8 +254,12 @@ export async function loadContent(root) {
   const folders = (await readdir(path.join(root, "topics"), {withFileTypes: true})).filter((entry) => entry.isDirectory());
   const topics = await Promise.all(folders.map(async ({name: id}) => {
     const folder = path.join(root, "topics", id);
-    const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
     const brief = await readJson(path.join(folder, "brief.json"));
+    if (isModels({brief})) {
+      const rows = (await readJson(path.join(folder, "models.json"))).map((row) => ({...row, id: `${row.released_on}-${slug(`${row.lab} ${row.model}`)}`, added_on: row.released_on}));
+      return {id, brief, now: null, blocks: rows.sort((a, b) => b.id.localeCompare(a.id)), checkedAt: checkedAt(id)};
+    }
+    const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
     if (isList({brief})) blocks.sort((a, b) => b.added_on.localeCompare(a.added_on) || a.id.localeCompare(b.id)); // by name within a day
     const now = isList({brief}) ? null : await readJson(path.join(folder, "now.json"));
     return {id, brief, now, blocks, checkedAt: checkedAt(id)};

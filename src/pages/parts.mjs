@@ -1,4 +1,5 @@
 // What every page shares: escaping, dates, the frame around the content.
+import {slug} from "../content.mjs";
 import {PICKS} from "../papers.mjs";
 
 export const SITE = "Stet";
@@ -16,6 +17,7 @@ const written = (date, format) => `<time datetime="${date}">${format.format(new 
 // The site is built every morning, so "this year" is never more than a day behind.
 export const day = (date) => written(date, date.startsWith(thisYear) ? dayMonth : dayYear);
 export const shortDay = (date) => written(date, dayMonth);
+export const today = () => new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
 export const moment = (time) => dayTime.format(new Date(time));
 
 export const checkedLine = (checkedAt) => `<p class="checked" data-checked="${esc(checkedAt)}">Last checked ${moment(checkedAt)} Eastern.</p>`;
@@ -61,10 +63,14 @@ export function splitWeeks(weeks) {
   return [weeks.slice(0, count), weeks.slice(count)];
 }
 
+// What makes a block new to a reader. A lab's row is new with its model, and again
+// with each thing that is said about the next one.
+export const marksOf = ({id, lab, next = []}) => [id, ...next.map(({when, said_on: said}) => slug(`${lab} ${said} ${when}`))];
+
 // What a page holds now, for the dot on its tab. The older weeks of papers are
 // left out, because a new pick there is rare and small.
 const HOLDS = {
-  "": ({topics}) => topics.flatMap(({blocks}) => blocks.map(({id}) => id)),
+  "": ({topics}) => topics.flatMap(({blocks}) => blocks.flatMap(marksOf)),
   "science/": ({science}) => science.journals.flatMap(({weeks}) => splitWeeks(weeks)[0].flatMap(({picks}) => picks.map(({doi}) => doi))),
 };
 const TABS = [["", "News"], ["science/", "Science"], ["weather/", "Weather"]];
