@@ -1,7 +1,7 @@
 // Fetches the forecast when the page opens and writes it in. All text from the
 // service is set as text, never as markup.
 import {store} from "./nav.js";
-import {API, NOTE_LASTS, PLACE, TIME_ZONE, current, hours, unknownTo, warnings} from "./weather.js";
+import {API, PLACE, TIME_ZONE, current, hours, unknownTo, warnings} from "./weather.js";
 
 const STALE = 18 * 3_600_000;
 
@@ -102,7 +102,7 @@ const setNote = (level, heading) => {
 function dateNote() {
   if ($("note").dataset.level === "none") return;
   const written = new Date($("note").dataset.written);
-  if (Date.now() - written > NOTE_LASTS) {
+  if (Date.now() > Date.parse($("note").dataset.until)) {
     setNote("none", "No note yet today");
     $("text").remove();
     $("byline").remove();

@@ -35,7 +35,7 @@ export const PHONE = {viewport: {width: 375, height: 812}, deviceScaleFactor: 2,
 export async function reader({browser, origin, expect}, name, settings = {}) {
   const {isMobile, ...common} = settings;
   const mobile = isMobile && browser.browserType().name() !== "firefox" ? {isMobile} : {}; // Firefox has no such mode
-  const context = await browser.newContext({...common, ...mobile});
+  const context = await browser.newContext({timezoneId: "America/New_York", ...common, ...mobile});
   const page = await context.newPage();
   let answers = null;
   let place = name;

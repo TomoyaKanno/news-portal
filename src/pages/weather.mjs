@@ -8,6 +8,9 @@ const SKYLINE = {
   credits: [{what: "Philadelphia", by: "King of Hearts", url: "https://commons.wikimedia.org/wiki/File:Philadelphia_from_South_Street_Bridge_July_2016_panorama_3.jpg", license: "CC BY-SA 3.0", license_url: "https://creativecommons.org/licenses/by-sa/3.0/"}],
 };
 
+// A note is good for a day, and for a morning run that is a few hours late.
+export const noteEnds = (written) => new Date(Date.parse(written) + 30 * 3_600_000).toISOString();
+
 // Today and any warnings are read live when the page opens. The note is written
 // each morning, and the page drops it when it gets old.
 export const weatherPage = (site) => frame(site, "weather/", {
@@ -18,7 +21,7 @@ export const weatherPage = (site) => frame(site, "weather/", {
       ${titled(1, "Philadelphia", SKYLINE, `../${site.art.Philadelphia}`)}
       <div id="warnings"></div>
       <div class="page">
-        <section class="note" id="note" data-level="${site.note.level}" data-written="${esc(site.note.written_at)}" data-knew="${esc(site.note.official_warnings.join("|"))}">
+        <section class="note" id="note" data-level="${site.note.level}" data-written="${esc(site.note.written_at)}" data-until="${noteEnds(site.note.written_at)}" data-knew="${esc(site.note.official_warnings.join("|"))}">
           <h2 id="level">${LEVELS[site.note.level]}</h2>
           <p id="text">${esc(site.note.text)}</p>
           <p class="byline" id="byline">Claude, ${moment(site.note.written_at)}</p>

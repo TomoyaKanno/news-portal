@@ -14,6 +14,7 @@ import {serve} from "./smoke/browser.mjs";
 import {checkFiles, pageChecks} from "./smoke/pages.mjs";
 
 const AT_ONCE = 4;
+const TALLEST = 12_000; // browsers refuse to draw a picture of 32,768 pixels, and phones have two per point
 const engine = process.env.SMOKE_BROWSER ?? "chrome";
 const pictures = process.env.SMOKE_SCREENSHOTS;
 const problems = [];
@@ -28,7 +29,12 @@ const checkedAt = Date.parse(/data-checked="([^"]+)"/.exec(await readFile(path.j
 
 const browser = await (engine === "chrome" ? playwright.chromium.launch({channel: "chrome"}) : playwright[engine].launch());
 const site = async (name, folder, now) => {
-  const shot = async (page, label) => pictures && page.screenshot({path: path.join(pictures, `${name}-${label}.png`), fullPage: true});
+  const shot = async (page, label) => {
+    if (!pictures) return;
+    const {width, height} = await page.evaluate(() => ({width: innerWidth, height: document.documentElement.scrollHeight}));
+    const clip = {x: 0, y: 0, width, height: Math.min(height, TALLEST)};
+    await page.screenshot({path: path.join(pictures, `${name}-${label}.png`), fullPage: true, clip, caret: "initial"}); // hiding the caret would break our own content policy in Safari
+  };
   return {name, folder, now, browser, expect, shot, ...await serve(folder)};
 };
 const real = await site("real", dist, checkedAt + 3_600_000);

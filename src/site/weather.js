@@ -4,7 +4,6 @@
 export const TIME_ZONE = "America/New_York";
 export const PLACE = "39.9526,-75.1652"; // Philadelphia City Hall
 export const API = "https://api.weather.gov";
-export const NOTE_LASTS = 30 * 3_600_000; // a day, and a morning run that is a few hours late
 
 // The warnings that came out after the note was written, so it cannot speak for them.
 export const unknownTo = (knew, list) => list.filter(({event}) => !knew.split("|").includes(event));

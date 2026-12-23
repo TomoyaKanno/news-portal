@@ -6,6 +6,12 @@ const DAY = 86_400_000;
 const today = new Date().toLocaleDateString("en-CA"); // 2027-01-15, where the reader is
 const daysSince = (date) => Math.round((Date.parse(today) - Date.parse(date)) / DAY);
 
+// The weather note's first sentence, until the note was read or is old. It comes
+// first, before anything scrolls: whatever appears later pushes the page down.
+const headsUp = document.querySelector(".heads-up");
+const warns = headsUp !== null && Date.now() < Date.parse(headsUp.dataset.until) && store.get("stet-note-read") !== headsUp.dataset.written;
+if (warns) headsUp.hidden = false;
+
 // Say how long ago the last check was, and warn when the mornings have stopped:
 // otherwise a broken check and a quiet week would look the same.
 for (const line of $$("[data-checked]")) {
@@ -116,23 +122,18 @@ if (views) {
   if (store.get("stet-view") === "lead") lay("lead");
 }
 
-// The weather note's first sentence. It goes once the note was read or is old,
-// and gives way to any official warning that came out after it.
-const headsUp = document.querySelector(".heads-up");
-if (headsUp && store.get("stet-note-read") !== headsUp.dataset.written) {
-  const {API, NOTE_LASTS, PLACE, unknownTo, warnings} = await import("./weather.js");
-  if (Date.now() - new Date(headsUp.dataset.written) < NOTE_LASTS) {
-    headsUp.hidden = false;
-    try {
-      const response = await fetch(`${API}/alerts/active?point=${PLACE}`);
-      const [newer] = unknownTo(headsUp.dataset.knew, warnings(await response.json(), Date.now()));
-      if (newer) {
-        headsUp.dataset.level = "none";
-        headsUp.querySelector("strong").textContent = `${newer.event}:`;
-        headsUp.querySelector("span").textContent = newer.when;
-      }
-    } catch (error) {
-      console.warn("Warnings unavailable:", error);
+// A sentence written this morning gives way to a warning that came out after it.
+if (warns) {
+  const {API, PLACE, unknownTo, warnings} = await import("./weather.js");
+  try {
+    const response = await fetch(`${API}/alerts/active?point=${PLACE}`);
+    const [newer] = unknownTo(headsUp.dataset.knew, warnings(await response.json(), Date.now()));
+    if (newer) {
+      headsUp.dataset.level = "none";
+      headsUp.querySelector("strong").textContent = `${newer.event}:`;
+      headsUp.querySelector("span").textContent = newer.when;
     }
+  } catch (error) {
+    console.warn("Warnings unavailable:", error);
   }
 }

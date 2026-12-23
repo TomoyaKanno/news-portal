@@ -1,4 +1,5 @@
 import {blockList, day, esc, frame, newsFooter, pictureCredits, SITE, TAGLINE, titled} from "./parts.mjs";
+import {noteEnds} from "./weather.mjs";
 
 // Each link is named after its publisher, so a reader can judge a claim at a glance.
 const cites = (item, sources) => `<span class="cites">${item.sources.map((id) => {
@@ -43,7 +44,7 @@ const storySoFar = ({story}) => `      <details class="story">
 // On a day that calls for it, the first sentence of the weather note stands above
 // the news until the reader has seen the note itself. A calm day says nothing.
 const ABOVE_NEWS = {yellow: "Weather to plan around", red: "Dangerous weather"};
-const headsUp = ({level, text, written_at: written, official_warnings: knew}) => (ABOVE_NEWS[level] ? `    <a class="note heads-up" href="weather/" data-level="${level}" data-written="${esc(written)}" data-knew="${esc(knew.join("|"))}" hidden><strong>${ABOVE_NEWS[level]}:</strong> <span>${esc(/^.+?[.!?](?=\s|$)/.exec(text)?.[0] ?? text)}</span></a>\n` : "");
+const headsUp = ({level, text, written_at: written, official_warnings: knew}) => (ABOVE_NEWS[level] ? `    <a class="note heads-up" href="weather/" data-level="${level}" data-written="${esc(written)}" data-until="${noteEnds(written)}" data-knew="${esc(knew.join("|"))}" hidden><strong>${ABOVE_NEWS[level]}:</strong> <span>${esc(/^.+?[.!?](?=\s|$)/.exec(text)?.[0] ?? text)}</span></a>\n` : "");
 
 export const newsPage = (site) => frame(site, "", {
   description: TAGLINE,
