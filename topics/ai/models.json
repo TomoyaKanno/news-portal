@@ -7,9 +7,18 @@
         "name": "Claude Opus 5.6",
         "released_on": "2026-12-21",
         "source": {
-          "publisher": "Projet Celsius",
-          "title": "Claude Opus 5.6: release date, price and what's new",
-          "url": "https://projetcelsius.com/en/blog/claude-opus-5-6/"
+          "publisher": "9to5Mac",
+          "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models",
+          "url": "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/"
+        }
+      },
+      {
+        "name": "Claude Sonnet 5.6",
+        "released_on": "2026-12-21",
+        "source": {
+          "publisher": "9to5Mac",
+          "title": "Anthropic upgrades Claude with new Opus 5.6 and Sonnet 5.6 models",
+          "url": "https://9to5mac.com/2026/12/21/claude-opus-5-6-sonnet-5-6/"
         }
       },
       {
@@ -19,6 +28,15 @@
           "publisher": "Hidekazu Konishi",
           "title": "Anthropic Claude Model Release Timeline",
           "url": "https://hidekazu-konishi.com/entry/anthropic_claude_model_release_timeline.html"
+        }
+      },
+      {
+        "name": "Claude Haiku 5.5",
+        "released_on": "2026-10-07",
+        "source": {
+          "publisher": "9to5Mac",
+          "title": "Anthropic upgrades Claude with new Haiku 5.5 model",
+          "url": "https://9to5mac.com/2026/10/07/anthropic-upgrades-claude-with-new-haiku-5-5-model-details-here/"
         }
       }
     ],
@@ -66,6 +84,24 @@
           "title": "OpenAI upgrades ChatGPT and Codex with new GPT-6.2 Astra and Sol models",
           "url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/"
         }
+      },
+      {
+        "name": "GPT-6.1 Terra",
+        "released_on": "2026-10-26",
+        "source": {
+          "publisher": "Yahoo Tech",
+          "title": "GPT-6.1 Terra arrives at half the rate of a model OpenAI shipped 27 days ago",
+          "url": "https://tech.yahoo.com/ai/chatgpt/articles/gpt-6-1-terra-arrives-225051469.html"
+        }
+      },
+      {
+        "name": "GPT-6 Luna",
+        "released_on": "2026-09-22",
+        "source": {
+          "publisher": "Toloka",
+          "title": "GPT models explained: from GPT-1 to GPT-6.3",
+          "url": "https://toloka.ai/blog/gpt-models-explained/"
+        }
       }
     ],
     "next": [
@@ -96,7 +132,16 @@
     "expected": "no date yet",
     "models": [
       {
-        "name": "Gemini 4 Neon",
+        "name": "Gemini Helium",
+        "released_on": "2026-12-18",
+        "source": {
+          "publisher": "9to5Google",
+          "title": "Google announces Gemini Helium to replace one-month-old Hydrogen",
+          "url": "https://9to5google.com/2026/12/18/gemini-helium/"
+        }
+      },
+      {
+        "name": "Gemini Neon",
         "released_on": "2026-11-18",
         "source": {
           "publisher": "Hidekazu Konishi",
@@ -105,12 +150,21 @@
         }
       },
       {
-        "name": "Gemini 4 Carbon",
+        "name": "Gemini Carbon",
         "released_on": "2026-11-10",
         "source": {
           "publisher": "Hidekazu Konishi",
           "title": "Google Gemini Model Release Timeline",
           "url": "https://hidekazu-konishi.com/entry/google_gemini_model_release_timeline.html"
+        }
+      },
+      {
+        "name": "Gemini 3.5 Flash-Lite",
+        "released_on": "2026-07-21",
+        "source": {
+          "publisher": "innFactory",
+          "title": "Google Gemini 4: Hydrogen, Neon, Carbon",
+          "url": "https://innfactory.ai/en/ai-models/google-gemini/"
         }
       }
     ],

@@ -40,27 +40,32 @@ const renderLaunch = (launch) => `      <div class="launch" id="${launch.id}">
         <span class="kind" data-kind="${launch.kind}">${KIND[launch.kind]}</span>
       </div>`;
 
-// One row for each lab. The script counts the days again where the reader is, so the
-// numbers are right between two mornings too. What was said about the next model, and
-// where the release dates come from, waits inside.
+// One tile for each lab. The newest model is part of the tile. The others lie in a slot
+// below it, as a list that the script puts on a drum. It also counts the days again where
+// the reader is, so the numbers are right between two mornings. What was said about the
+// next model, and where the release dates come from, waits inside.
 const daysUntil = (today, date) => Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
 const from = ({publisher, title, url}, text = esc(publisher)) => `<a href="${esc(url)}" title="${esc(text === esc(publisher) ? title : `${publisher}: ${title}`)}">${text}</a>`;
-const renderLab = (row, today) => `        <details class="model" id="${row.id}" data-marks="${marksOf(row).join(" ")}">
+const renderModel = ({name, released_on: date}, today, kind = "") => `<p${kind}><strong>${esc(name)}</strong> <span class="days"><span data-since="${date}">${daysUntil(today, date)}</span><span class="sr"> days since release</span></span></p>`;
+const renderLab = ({models: [newest, ...others], ...row}, today) => `        <details class="model" id="${row.id}" data-marks="${marksOf({...row, models: [newest, ...others]}).join(" ")}">
           <summary>
             <h3 class="lab">${esc(row.lab)}<span class="fresh dot" hidden><span class="sr"> (something new since your last visit)</span></span></h3>
+            <p class="expected">Next: ${esc(row.expected)}</p>
             <div class="top">
-${row.models.map(({name, released_on: date}) => `              <p><strong>${esc(name)}</strong> <span class="days"><span data-since="${date}">${daysUntil(today, date)}</span><span class="sr"> days since release</span></span></p>`).join("\n")}
-              <p class="expected">Next: ${esc(row.expected)}</p>
+              ${renderModel(newest, today, ' class="newest"')}${others.length === 0 ? "" : `
+              <div class="slot"><div class="drum">
+${others.map((model) => `                ${renderModel(model, today)}`).join("\n")}
+              </div></div>`}
             </div>
           </summary>
           <div class="inside">
 ${row.next.length === 0 ? '            <p class="nothing">Nothing credible about the next one yet.</p>' : `            <ul class="rumors">
 ${row.next.map(({when, what, said_on: said, source}) => `              <li><strong>${esc(when)}</strong> <div><p>${esc(what)}</p> <p class="from">${from(source)}, ${day(said)}</p></div></li>`).join("\n")}
             </ul>`}
-            <p class="from released">Released: ${row.models.map(({name, released_on: date, source}) => `<span>${esc(name)} on ${from(source, day(date))}</span>`).join(", ")}</p>
+            <p class="from released">Released: ${[newest, ...others].map(({name, released_on: date, source}) => `<span>${esc(name)} on ${from(source, day(date))}</span>`).join(", ")}</p>
           </div>
         </details>`;
-const labTable = (rows, today) => `      <p class="columns" aria-hidden="true"><span>Top public models</span> <span>Days since release</span></p>
+const labTable = (rows, today) => `      <div class="columns"><label class="switch" hidden><input type="checkbox" role="switch" checked> Ticker</label> <span aria-hidden="true">Days since release</span></div>
       <div class="blocks">
 ${rows.map((row) => renderLab(row, today)).join("\n")}
       </div>`;
@@ -86,7 +91,7 @@ export const newsPage = (site) => frame(site, "", {
   footer: newsFooter("", site.checkedAt) + pictureCredits(site.topics.map(({brief}) => brief.picture)),
   body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
 ${headsUp(site.note)}    <div class="topics">
-${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic" id="${id}">
+${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic${isModels({brief}) ? " soft" : ""}" id="${id}">
       ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2 class="plain">${esc(brief.name)}</h2>`}
 ${isModels({brief}) ? labTable(blocks, today()) : isList({brief})
     ? blockList(blocks.map(renderLaunch), NEWEST_LISTED)

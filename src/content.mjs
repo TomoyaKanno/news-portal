@@ -99,12 +99,12 @@ export function launchProblems({added_on: day, kind, maker, model, source, ...re
 }
 
 // A topic whose brief says `"format": "models"` is a table with one row for each AI
-// lab: its strongest public models, when the next one is expected, and the last
+// lab: its current public models, when the next one is expected, and the last
 // credible things said about it. All of it stands in `models.json`, which is brought
 // up to date in place.
 export const isModels = ({brief}) => brief.format === "models";
 export const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const [TOP, RUMORS] = [2, 3];
+const [LINEUP, RUMORS] = [5, 3]; // four of the five turn on a drum with twelve faces, which 1, 2, 3 and 4 divide
 const isSource = (source) => isText(source?.publisher) && isText(source?.title) && /^https:\/\/\S+$/.test(source?.url ?? "");
 
 export function modelProblems({lab, expected, models, next}, today, earlier = []) {
@@ -113,9 +113,9 @@ export function modelProblems({lab, expected, models, next}, today, earlier = []
   need(isText(lab) && lab.length <= 10, "needs a lab, 10 characters at most");
   need(!earlier.some((row) => row.lab === lab), `${lab} already has a row; each lab has one`);
   need(isText(expected) && expected.length <= 22, 'needs "expected", 22 characters at most, such as "early 2027" or "no date yet"');
-  if (!Array.isArray(models) || models.length === 0 || models.length > TOP) return [...problems, `needs its strongest public models, ${TOP} at most`];
+  if (!Array.isArray(models) || models.length === 0 || models.length > LINEUP) return [...problems, `needs its current public models, ${LINEUP} at most`];
   models.forEach(({name, released_on: day, source}, i) => {
-    need(isText(name) && name.length <= 18, "each model needs a name, 18 characters at most, so it stays on one line");
+    need(isText(name) && name.length <= 22, "each model needs a name, 22 characters at most, so it stays on one line");
     need(isDate(day) && day <= today, `${name} needs a real released_on date, not in the future`);
     need(isSource(source), `${name} needs a source with publisher, title and https link`);
     need(i === 0 || models[i - 1].released_on >= day, "the newest model comes first");

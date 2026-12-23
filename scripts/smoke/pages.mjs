@@ -97,12 +97,11 @@ async function checkSections(session, file, name, {expect, shot}) {
   for (const topic of await page.locator(".topic").all()) {
     const id = await topic.getAttribute("id");
     const list = await topic.locator(".launch").count() > 0;
-    const rows = await topic.locator(".model").count(); // a table of labs: all of it in sight, and every row on one line
+    const rows = await topic.locator(".model").count(); // a tile for each lab: with the drum flat, every model is in sight, on one line
     if (rows > 0) {
-      const seen = await topic.locator(".top:visible").evaluateAll((all) => all.map((top) => ({lines: [...top.children].map((line) => line.getBoundingClientRect().height), days: [...top.querySelectorAll("[data-since]")].map((count) => count.textContent)})));
-      expect(seen.length === rows, `${where}: ${id} shows ${seen.length} of ${rows} labs`);
-      expect(seen.every(({days}) => days.length > 0 && days.every((count) => /^\d+$/.test(count))), `${where}: ${id} has a model without a number of days`);
-      if (!name.includes("large")) expect(seen.every(({lines}) => lines.every((height) => height < 34)), `${where}: ${id} has a model or a date on two lines (${seen.map(({lines}) => lines.map(Math.round).join("+")).join(", ")})`);
+      const tiles = await topic.locator(".model").evaluateAll((all) => all.map((tile) => ({days: [...tile.querySelectorAll("[data-since]")].map((count) => count.checkVisibility() && count.textContent), lines: [...tile.querySelectorAll("summary :is(strong, .expected)")].map((line) => line.getClientRects().length > 1 ? 99 : line.getBoundingClientRect().height)})));
+      expect(tiles.every(({days}) => days.length > 0 && days.every((count) => /^\d+$/.test(count))), `${where}: ${id} has a model out of sight, or without a number of days`);
+      expect(tiles.every(({lines}) => lines.every((height) => height < 40)), `${where}: ${id} has a model or a date on two lines (${tiles.map(({lines}) => lines.map(Math.round).join("+")).join(", ")})`);
       continue;
     }
     const total = await topic.locator(".block, .launch").count();

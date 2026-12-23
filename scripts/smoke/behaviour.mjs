@@ -83,6 +83,29 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
+    // The checks of the pages ask for less motion and see the models flat. This one does not.
+    async function modelDrum() {
+      const session = await visit("model drum", PHONE);
+      await session.open("");
+      const lab = session.page.locator("#models .model").first();
+      const inSight = () => lab.locator(".drum > :not([aria-hidden])").evaluateAll((faces) => { const slot = faces[0].closest(".slot").getBoundingClientRect(); return faces.filter((face) => { const {top, bottom} = face.getBoundingClientRect(); return (top + bottom) / 2 > slot.top && (top + bottom) / 2 < slot.bottom; }).length; });
+      await lab.scrollIntoViewIfNeeded();
+      const comesRound = (number) => session.page.waitForFunction((at) => {
+        const [slot, face] = [document.querySelector(".slot"), document.querySelectorAll(".drum > p")[at]].map((element) => element.getBoundingClientRect());
+        return Math.abs(slot.top + slot.bottom - face.top - face.bottom) < 3;
+      }, number, {timeout: 9000}).catch(() => expect(false, `news: model ${number + 2} does not come round on the drum`));
+      for (const number of [0, 1, 2]) await comesRound(number);
+      await shot(session.page, "drum");
+      await lab.locator("summary").click();
+      expect(await inSight() === 4, "news: an open lab does not show all its models");
+      await lab.locator("summary").click();
+      await session.page.locator(".switch input").click();
+      expect(await inSight() === 4, "news: with the ticker off, a model is out of sight");
+      await session.open("");
+      expect(await session.count(".drum.round") === 0 && !await session.page.locator(".switch input").isChecked(), "news: the ticker is on again after a reload");
+      await session.close();
+    },
+
     async function newPapers() {
       const session = await visit("new papers");
       await session.open("science/");

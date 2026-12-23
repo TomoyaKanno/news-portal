@@ -38,6 +38,59 @@ for (const date of $$(".block:not(.past) .when time")) {
 
 for (const count of $$("[data-since]")) count.textContent = Math.max(0, daysSince(count.dataset.since));
 
+// The models under a lab's newest one ride on a drum that turns in its slot, one face at
+// a time. It starts one face early, so it rolls into place when the reader arrives. With
+// the switch off the models lie flat, all in sight, and so they do for a reader who asked
+// for less motion. A drum waits while its lab is open or under the pointer.
+const FACES = 12;
+const EVERY = 3000;
+const ticker = document.querySelector(".switch");
+if (ticker && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const power = ticker.querySelector("input");
+  const pointer = matchMedia("(hover: hover)").matches ? ", :hover" : "";
+  const turns = new Map($$(".drum").filter((drum) => drum.children.length > 1).map((drum) => [drum, -1]));
+  const inSight = new Set();
+  // Only the four faces in front are drawn, from the top down: not every browser hides
+  // the far side of a drum by itself, or draws a face that comes after the one below it.
+  const turnTo = (drum, count) => {
+    turns.set(drum, count);
+    drum.style.setProperty("--turn", count);
+    for (const [at, face] of [...drum.children].entries()) {
+      const place = (((at - count + 2) % FACES) + FACES) % FACES;
+      face.style.zIndex = place;
+      face.classList.toggle("behind", place > 3);
+    }
+  };
+  const turn = (drum) => turnTo(drum, turns.get(drum) + 1);
+  const watcher = new IntersectionObserver((entries) => {
+    for (const {target: drum, isIntersecting} of entries) {
+      inSight[isIntersecting ? "add" : "delete"](drum);
+      if (isIntersecting && turns.get(drum) < 0) turn(drum);
+    }
+  });
+  for (const drum of turns.keys()) {
+    const own = [...drum.children];
+    for (let at = 0; at < FACES; at++) {
+      const face = own[at] ?? own[at % own.length].cloneNode(true);
+      face.style.setProperty("--at", at);
+      if (at < own.length) continue;
+      face.setAttribute("aria-hidden", "true");
+      drum.append(face);
+    }
+    turnTo(drum, -1);
+    watcher.observe(drum);
+  }
+  const set = () => { for (const drum of turns.keys()) drum.classList.toggle("round", power.checked); };
+  power.checked = store.get("stet-ticker") !== "off";
+  power.addEventListener("change", () => { store.set("stet-ticker", power.checked ? "on" : "off"); set(); });
+  set();
+  setInterval(() => {
+    if (!power.checked || document.hidden) return;
+    for (const drum of inSight) if (!drum.closest(".model").matches(`[open], :has(:focus-visible)${pointer}`)) turn(drum);
+  }, EVERY);
+  ticker.hidden = false;
+}
+
 // The next date that has not passed. None is better than an old one.
 for (const topic of $$(".topic")) {
   const dates = $$(".ahead", topic);

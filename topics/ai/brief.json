@@ -2,19 +2,19 @@
   "id": "ai",
   "name": "Frontier AI",
   "format": "models",
-  "about": "The two strongest models that Anthropic, OpenAI and Google each offer the public, how many days ago they came out, and the last credible word on what comes next.",
+  "about": "The models that Anthropic, OpenAI and Google offer the public today, how many days ago each came out, and the last credible word on what comes next.",
   "picture": {
     "alt": "A landscape made of points of light, with a glowing path that runs down into its lowest valley",
     "drawn_here": true
   },
   "test": "Would someone who asks “when is the next one coming?” trust this answer? A rumor needs a name behind it: the lab, one of its leaders, or a news organization with its own sources.",
   "adds_a_block": [
-    "One of the three labs releases a model to everyone that joins or replaces its two strongest",
+    "One of the three labs releases a model to everyone, at any size, or retires one",
     "A lab or one of its leaders says on the record what comes next, or when",
     "A news organization reports from its own sources when the next model is expected, or that it is delayed"
   ],
   "leaves_it_alone": [
-    "Smaller, faster and cheaper models, and models for one job such as voice, images or video",
+    "Models for one job, such as voice, images, video or coding alone, and older versions that a newer one of the same size replaced",
     "Previews and models for invited customers only. They can be a rumor about what comes next",
     "Forecasts from betting markets, or from the usual gap between releases",
     "Anonymous accounts, names found in code, and what “the community expects”",
@@ -22,12 +22,12 @@
     "Labs other than Anthropic, OpenAI and Google"
   ],
   "searches": [
-    "new flagship AI model released this week",
-    "Anthropic next Claude Opus Fable model release",
+    "new AI model released this week Anthropic OpenAI Google",
+    "Anthropic new Claude Opus Fable Sonnet Haiku release",
     "Anthropic Amodei next frontier model timing",
-    "OpenAI next GPT model release",
+    "OpenAI new GPT Astra Sol Terra Luna release",
     "OpenAI Altman next model timing report",
-    "Google next Gemini model release",
+    "Google new Gemini model release",
     "Google Pichai Kavukcuoglu Gemini 5 timing"
   ]
 }

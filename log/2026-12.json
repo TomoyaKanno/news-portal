@@ -370,5 +370,26 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T16:17:57-05:00",
+    "topics": {
+      "ai": {
+        "outcome": "added",
+        "note": "Each lab now shows its whole current lineup, the newest model first and the others on a turning drum. New here: Claude Sonnet 5.6 and Haiku 5.5, GPT-6.1 Terra and GPT-6 Luna, Gemini Helium and Gemini 3.5 Flash-Lite.",
+        "set_aside": [
+          {
+            "title": "Gemini 4 Hydrogen",
+            "url": "https://9to5google.com/2026/12/18/gemini-helium/",
+            "reason": "Gemini Helium replaced it on December 18."
+          },
+          {
+            "title": "GPT-6.2 Astra",
+            "url": "https://www.gradually.ai/en/chatgpt-versions/",
+            "reason": "GPT-6.3 Astra replaced it. One model for each size is enough."
+          }
+        ]
+      }
+    }
   }
 ]
