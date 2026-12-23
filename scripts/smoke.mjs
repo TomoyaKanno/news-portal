@@ -155,7 +155,7 @@ for (const {name, scheme, ...device} of [
     return page.locator("#note").getAttribute("data-level");
   };
   if (await open(at, written.official_warnings) !== written.level) problems.push("weather note: loses its level on the day it was written");
-  if (await open(at, [...written.official_warnings, "Tornado Warning"]) !== "none") problems.push("weather note: keeps its color when a newer warning is out");
+  if (await open(at, [...written.official_warnings, "Made-up Warning"]) !== "none") problems.push("weather note: keeps its color when a newer warning is out");
   if (screenshots) await page.screenshot({path: path.join(screenshots, "note-overtaken.png")});
   if (await open(at + 40 * 3_600_000, []) !== "none" || await page.locator("#text").count() !== 0) problems.push("weather note: yesterday's advice is still shown");
   for (const scheme of ["light", "dark"]) {
@@ -277,7 +277,7 @@ if (await tabs("") !== 0) problems.push("home: the Science tab keeps its dot aft
   const wanted = written.level === "green" ? "hidden" : written.level;
   if (await level(at, written.official_warnings) !== wanted) problems.push("home: the weather note is not shown on the day it was written");
   if (screenshots) await page.screenshot({path: path.join(screenshots, "home-heads-up.png")});
-  if (wanted !== "hidden" && await level(at, ["Tornado Warning"]) !== "none") problems.push("home: the weather note is shown over a newer warning");
+  if (wanted !== "hidden" && await level(at, ["Made-up Warning"]) !== "none") problems.push("home: the weather note is shown over a newer warning");
   if (await level(at + 40 * 3_600_000, []) !== "hidden") problems.push("home: yesterday's weather note is still shown");
   await level(at, written.official_warnings);
   await page.goto(`${origin}weather/`, {waitUntil: "networkidle"});

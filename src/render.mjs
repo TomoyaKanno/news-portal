@@ -188,8 +188,8 @@ ${weekList(item)}
 
 const closedWeek = (item) => `      <details class="block past" id="${weekId(item)}" data-marks="${marks(item)}">
         <summary>
-          <span class="when">Week of ${short(item.week)}<span class="fresh" hidden>New</span></span>
-          <h3><span class="teaser">${esc(item.picks[0].line)}</span> <span class="tally">${weekTally(item)}</span></h3>
+          <h3>Week of ${short(item.week)}<span class="fresh" hidden>New</span></h3>
+          <span class="tally">${weekTally(item).replace(/^(Top .+) papers$/, "$1")}</span>
         </summary>
         <div class="inside">
 ${weekList(item)}
@@ -225,7 +225,7 @@ export function sciencePage(site) {
 ${journals.map(({journal, parts: [open, closed]}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
       <h2><img class="banner" src="../${art[journal]}" width="1600" height="210" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
 ${open.map(openWeek).join("\n")}
-${closed.length === 0 ? "" : `${renderBlocks(closed.map(closedWeek), 2)}\n`}      <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
+${closed.length === 0 ? "" : `${renderBlocks(closed.map(closedWeek), 2)}\n`}      <p class="issue"><a href="${issueOf(journal)}">Current issue and cover</a></p>
     </section>`).join("\n")}
     </div>`,
   });
@@ -298,9 +298,7 @@ export function logPage(site) {
           <ul>${brief.leaves_it_alone.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>
         </details>`);
   const WEATHER = {written: "Note written", failed: "Could not be written"};
-  const checks = log.slice(-30).reverse().map((entry) => `        <li>
-          <h3><time datetime="${esc(entry.checked_at)}">${checkTime.format(new Date(entry.checked_at))}</time></h3>
-${Object.entries(entry.topics ?? {}).map(([id, result]) => `          <div class="verdict">
+  const verdicts = (entry) => `${Object.entries(entry.topics ?? {}).map(([id, result]) => `          <div class="verdict">
             <p>${esc(names[id] ?? id)} <strong class="${result.outcome}">${OUTCOME[result.outcome]}</strong></p>
             <p>${esc(result.note)}</p>
 ${(result.set_aside ?? []).length === 0 ? "" : `            <details><summary>${result.set_aside.length} set aside</summary><ul>
@@ -309,7 +307,16 @@ ${result.set_aside.map((item) => `              <li><a href="${esc(item.url)}">$
 ${entry.weather ? `          <div class="verdict">
             <p>Weather <strong class="${entry.weather.outcome}">${WEATHER[entry.weather.outcome]}</strong></p>
             <p>${esc(entry.weather.note)}</p>
-          </div>\n` : ""}        </li>`);
+          </div>\n` : ""}`;
+  // One line per check: what it added to, and what it could not check.
+  const outcome = ({topics: results = {}, weather}) => {
+    const which = (wanted) => Object.entries(results).filter(([, result]) => result.outcome === wanted).map(([id]) => names[id] ?? id);
+    const failed = [...which("failed"), ...(weather?.outcome === "failed" ? ["the weather"] : [])];
+    return [which("added").length > 0 ? `<strong class="added">Added to ${esc(which("added").join(", "))}</strong>` : "", failed.length > 0 ? `<strong class="failed">Could not check ${esc(failed.join(", "))}</strong>` : ""].filter(Boolean).join(". ") || "Nothing added";
+  };
+  const checks = log.slice(-30).reverse().map((entry, i) => `        <li><details class="check"${i === 0 ? " open" : ""}>
+          <summary><time datetime="${esc(entry.checked_at)}">${checkTime.format(new Date(entry.checked_at))}</time> <span>${outcome(entry)}</span></summary>
+${verdicts(entry)}        </details></li>`);
   return layout({
     site, title: `Editor’s log | ${SITE}`, description: "What each morning check looked at, and why it did or did not add a story.", root: "../", page: "log", footer: newsFooter("../", checkedAt),
     body: `    <div class="desk">

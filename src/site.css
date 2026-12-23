@@ -90,7 +90,7 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .inside { padding-bottom: 1.6rem; max-width: 38rem; }
 .inside p + p { margin-top: 1rem; }
 .tally { display: inline-block; width: 100%; margin-top: .35rem; font-size: .9375rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; color: var(--soft); }
-.issue { font: 400 .9375rem/1.45 var(--head); color: var(--soft); border-top: 1px solid var(--rule); padding-block: .85rem .7rem; }
+.issue { font: 400 .9375rem/1.45 var(--head); color: var(--soft); border-top: 1px solid var(--rule); padding-block: .75rem .6rem; }
 .banner { display: block; width: 100%; height: auto; border-radius: calc(.5rem - 1px) calc(.5rem - 1px) 0 0; }
 @media (prefers-color-scheme: dark) { .banner { filter: brightness(.88); } }
 .week { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 1rem; padding-top: .9rem; }
@@ -98,11 +98,12 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .week > .tally { width: auto; margin: 0; font-family: var(--head); }
 .week > :is(.papers, .others) { grid-column: 1 / -1; }
 .week > .papers { margin-top: .75rem; }
-.block.past h3 { font: 620 1.125rem/1.28 var(--head); font-stretch: 94%; }
-.past[open] .teaser { display: none; }
-.past[open] .tally { margin-top: 0; }
+/* An older week is one quiet line until it is opened. */
+.block.past > summary { grid-template-columns: minmax(0, 1fr) auto 1.25rem; align-items: baseline; padding-block: .8rem; }
+.block.past > summary::after { grid-column: 3; grid-row: 1; }
+.block.past h3 { font: 500 .9375rem/1.4 var(--head); font-stretch: 100%; letter-spacing: 0; color: var(--soft); }
+.past .tally { width: auto; margin: 0; font-family: var(--head); }
 .past .inside { padding-bottom: .4rem; }
-.past .papers > li:first-child > .pick > summary { padding-top: 0; }
 .past > summary::after { width: .5rem; height: .5rem; }
 .papers > li { border-top: 1px solid var(--rule); }
 .inside > .papers > li:first-child { border-top: 0; }
@@ -146,12 +147,17 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .desk section > details { border-top: 1px solid var(--rule); padding-block: .7rem; }
 .desk section > details > ul { list-style: disc; padding-left: 1.2rem; }
 .desk summary { font: 600 1rem/1.5 var(--head); padding-block: .2rem; }
-.checks > li { border-top: 1px solid var(--rule); padding-block: .4rem 1.1rem; }
+.checks > li { border-top: 1px solid var(--rule); padding-block: .35rem; }
+.check > summary { padding-block: .35rem; }
+.check > summary span { display: block; font-weight: 500; font-size: .9375rem; color: var(--soft); }
+.check[open] > summary span { display: none; }
+.check .verdict:last-child { margin-bottom: .8rem; }
 .verdict + .verdict { margin-top: 1rem; }
 .verdict > p:first-child { font: 500 1rem/1.5 var(--head); }
 .verdict strong { font-weight: 500; color: var(--soft); margin-left: .4rem; }
-.verdict strong.added { color: var(--new); }
-.verdict strong.failed { color: var(--alert); }
+.check > summary strong { font-weight: 500; }
+:is(.verdict, .check) strong.added { color: var(--new); }
+:is(.verdict, .check) strong.failed { color: var(--alert); }
 .verdict summary { font-weight: 500; font-size: .9375rem; color: var(--soft); }
 .verdict li { padding-block: .4rem; font-size: 1rem; line-height: 1.5; }
 
