@@ -15,6 +15,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - The colored note on the weather page is the morning run's own judgement, in `weather/note.json`. Do not turn it back into rules. The page takes it down after 30 hours and greys it out when a warning appears that the note did not know about. Keep both: old or overtaken advice must never look current.
 - Green, yellow and red belong to that note only, and always come with words.
 - Blue (`--new`) means new. Do not use it for anything else.
+- Each section sits in a thin border (`--edge`), a little darker than the lines between its blocks (`--rule`). Keep the two apart, so a section reads as one box.
 - Design for a phone first. The page must be useful with every block closed.
 - Pull requests build and test but never publish. Only `main` publishes, and only after every page opens cleanly in a browser. Do not weaken that check to get something out.
 - The repository is public. Keep anything personal out of it. News comes from public web sources, never from the owner's email.
