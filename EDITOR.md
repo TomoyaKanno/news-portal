@@ -102,7 +102,7 @@ Log it under `topics` as `science`: `added` with how many papers were new and ho
 
 If you cannot read a forecast issued in the last 18 hours, do not write a note. Leave the old one alone, log the weather as `failed`, and carry on. The page takes an old note down by itself. Never write one from memory, from another weather site, or from yesterday's note.
 
-- `text` is one to three short sentences, 45 words at most. Lead with what to do or expect, then why. Name days, not "tomorrow", because the note may be read late. Say so plainly when nothing stands out: "Nothing to plan around this week" is a good note. Do not hunt for something to say.
+- `text` is one to three short sentences, 45 words at most. Lead with what to do or expect, then why. On a yellow or red day the first sentence also stands alone above the news, so it must make sense by itself. Name days, not "tomorrow", because the note may be read late. Say so plainly when nothing stands out: "Nothing to plan around this week" is a good note. Do not hunt for something to say.
 - `level` is your call on how much it matters:
   - `green`: nothing in the coming days should change anyone's plans.
   - `yellow`: worth planning around. A sensible person would move a trip, leave earlier or dress differently.
