@@ -46,7 +46,13 @@ jobs:
           cache: npm
 
       - name: Install
-        run: npm ci && npx playwright-core install --with-deps ${{ matrix.browser }}
+        # The download sometimes hangs for good, so each try gets three minutes.
+        run: |
+          npm ci
+          for try in 1 2 3; do
+            timeout --kill-after=10 180 npx playwright-core install --with-deps ${{ matrix.browser }} && exit 0
+          done
+          exit 1
 
       - name: Build
         run: npm run build
