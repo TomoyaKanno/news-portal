@@ -2,14 +2,14 @@
   "id": "ai",
   "name": "Frontier AI",
   "format": "models",
-  "about": "The best model that each of eight AI labs offers the public, how many days ago it came out, and the last credible word on the next one.",
+  "about": "The two strongest models that Anthropic, OpenAI and Google each offer the public, how many days ago they came out, and the last credible word on what comes next.",
   "picture": {
     "alt": "A landscape made of points of light, with a glowing path that runs down into its lowest valley",
     "drawn_here": true
   },
   "test": "Would someone who asks “when is the next one coming?” trust this answer? A rumor needs a name behind it: the lab, one of its leaders, or a news organization with its own sources.",
   "adds_a_block": [
-    "A lab makes a model available to everyone that is more capable than its last one",
+    "One of the three labs releases a model to everyone that joins or replaces its two strongest",
     "A lab or one of its leaders says on the record what comes next, or when",
     "A news organization reports from its own sources when the next model is expected, or that it is delayed"
   ],
@@ -19,17 +19,15 @@
     "Forecasts from betting markets, or from the usual gap between releases",
     "Anonymous accounts, names found in code, and what “the community expects”",
     "Benchmarks, prices and new features",
-    "Labs other than OpenAI, Anthropic, Google, xAI, Meta, DeepSeek, Alibaba and Moonshot"
+    "Labs other than Anthropic, OpenAI and Google"
   ],
   "searches": [
     "new flagship AI model released this week",
-    "OpenAI next model release",
-    "Anthropic next Claude model release",
+    "Anthropic next Claude Opus Fable model release",
+    "Anthropic Amodei next frontier model timing",
+    "OpenAI next GPT model release",
+    "OpenAI Altman next model timing report",
     "Google next Gemini model release",
-    "Grok next model Musk release",
-    "Meta next Muse model release",
-    "DeepSeek next model release",
-    "Alibaba Qwen next flagship release",
-    "Moonshot Kimi next model release"
+    "Google Pichai Kavukcuoglu Gemini 5 timing"
   ]
 }

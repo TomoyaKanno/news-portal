@@ -41,25 +41,28 @@ const renderLaunch = (launch) => `      <div class="launch" id="${launch.id}">
       </div>`;
 
 // One row for each lab. The script counts the days again where the reader is, so the
-// number is right between two mornings too. What is expected, and when, waits inside.
+// numbers are right between two mornings too. What was said about the next model, and
+// where the release dates come from, waits inside.
 const daysUntil = (today, date) => Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
-const from = ({publisher, title, url}) => `<a href="${esc(url)}" title="${esc(title)}">${esc(publisher)}</a>`;
-const renderModel = (row, today) => `        <details class="model" id="${row.id}" data-marks="${marksOf(row).join(" ")}">
+const from = ({publisher, title, url}, text = esc(publisher)) => `<a href="${esc(url)}" title="${esc(text === esc(publisher) ? title : `${publisher}: ${title}`)}">${text}</a>`;
+const renderLab = (row, today) => `        <details class="model" id="${row.id}" data-marks="${marksOf(row).join(" ")}">
           <summary>
-            <span class="lab">${esc(row.lab)}</span>
-            <h3>${esc(row.model)}<span class="fresh dot" hidden><span class="sr"> (something new since your last visit)</span></span></h3>
-            <span class="days"><span data-since="${row.released_on}">${daysUntil(today, row.released_on)}</span><span class="sr"> days since release</span></span>
+            <h3 class="lab">${esc(row.lab)}<span class="fresh dot" hidden><span class="sr"> (something new since your last visit)</span></span></h3>
+            <div class="top">
+${row.models.map(({name, released_on: date}) => `              <p><strong>${esc(name)}</strong> <span class="days"><span data-since="${date}">${daysUntil(today, date)}</span><span class="sr"> days since release</span></span></p>`).join("\n")}
+              <p class="expected">Next: ${esc(row.expected)}</p>
+            </div>
           </summary>
           <div class="inside">
 ${row.next.length === 0 ? '            <p class="nothing">Nothing credible about the next one yet.</p>' : `            <ul class="rumors">
 ${row.next.map(({when, what, said_on: said, source}) => `              <li><strong>${esc(when)}</strong> <div><p>${esc(what)}</p> <p class="from">${from(source)}, ${day(said)}</p></div></li>`).join("\n")}
             </ul>`}
-            <p class="from released">Released ${day(row.released_on)}. ${from(row.source)}</p>
+            <p class="from released">Released: ${row.models.map(({name, released_on: date, source}) => `<span>${esc(name)} on ${from(source, day(date))}</span>`).join(", ")}</p>
           </div>
         </details>`;
-const modelTable = (rows, today) => `      <p class="columns" aria-hidden="true"><span>Top public model</span> <span>Days since release</span></p>
+const labTable = (rows, today) => `      <p class="columns" aria-hidden="true"><span>Top public models</span> <span>Days since release</span></p>
       <div class="blocks">
-${rows.map((row) => renderModel(row, today)).join("\n")}
+${rows.map((row) => renderLab(row, today)).join("\n")}
       </div>`;
 
 // The next known date stands where the future belongs, above the newest story. The
@@ -85,7 +88,7 @@ export const newsPage = (site) => frame(site, "", {
 ${headsUp(site.note)}    <div class="topics">
 ${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic" id="${id}">
       ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2 class="plain">${esc(brief.name)}</h2>`}
-${isModels({brief}) ? modelTable(blocks, today()) : isList({brief})
+${isModels({brief}) ? labTable(blocks, today()) : isList({brief})
     ? blockList(blocks.map(renderLaunch), NEWEST_LISTED)
     : comingUp(now) + blockList(blocks.map((block) => renderBlock(block, blocks)), NEWEST, storySoFar(now))}
     </section>`).join("\n")}
@@ -94,12 +97,12 @@ ${isModels({brief}) ? modelTable(blocks, today()) : isList({brief})
 
 // One entry per block. A quiet morning adds nothing.
 export function feed({topics}, siteUrl) {
-  const headline = (block) => block.headline ?? (block.lab ? `${block.lab} releases ${block.model}` : null) ?? `${launchName(block)} (${KIND[block.kind].toLowerCase()})`;
-  const entries = topics.flatMap(({brief, blocks}) => blocks.map((block) => ({brief, block})))
+  const headline = (block) => block.headline ?? (block.lab ? `${block.lab} releases ${block.name}` : null) ?? `${launchName(block)} (${KIND[block.kind].toLowerCase()})`;
+  const entries = topics.flatMap(({brief, blocks}) => blocks.flatMap((block) => block.models?.map((model) => ({...model, lab: block.lab, added_on: model.released_on, row: block.id})) ?? [block]).map((block) => ({brief, block})))
     .sort((a, b) => b.block.added_on.localeCompare(a.block.added_on) || b.block.id.localeCompare(a.block.id)).slice(0, 40)
     .map(({brief, block}) => `  <item>
     <title>${esc(`${brief.name}: ${headline(block)}`)}</title>
-    <link>${siteUrl}#${block.id}</link>
+    <link>${siteUrl}#${block.row ?? block.id}</link>
     <guid isPermaLink="false">${brief.id}/${block.id}</guid>
     <pubDate>${new Date(`${block.added_on}T11:00:00Z`).toUTCString()}</pubDate>
     <description>${esc(block.body?.[0].text ?? headline(block))}</description>

@@ -60,20 +60,21 @@ A list, such as new cars, has no headlines, no text, no "Coming up" and no story
 
 ## The models
 
-Frontier AI is a table: eight labs, the best model each offers the public, how many days ago it came out, and what is known about the next one. It has no blocks and no `now.json`. All of it stands in `topics/ai/models.json`, which you bring up to date in place. The page counts the days by itself and puts the newest model first. For every lab, each morning:
+Frontier AI is a table of three labs: Anthropic, OpenAI and Google. Each row shows the lab's two strongest public models, how many days ago each came out, and when the next one is expected. What was said about the next one opens with a tap. The topic has no blocks and no `now.json`. All of it stands in `topics/ai/models.json`, which you bring up to date in place. The page counts the days by itself. For each lab, every morning:
 
-1. **Has a better model come out?** `model` is the most capable one that anyone can use, free or paid. `released_on` is the first day everyone could. Leave out previews, models for invited customers, smaller and cheaper ones, and models for one job such as voice or images. When the best one changes, replace the model, its date and its source, and drop the rumors it settled.
-2. **Is there credible word on the next one?** `next` holds the last three things said about it, newest first, or nothing. Credible means there is a name behind it: the lab, one of its leaders on the record, or a news organization with its own sources. A page that only passes that on is fine as the link, but then say whose word it is: "Reuters reports". Betting markets, guesses from the gap between releases, anonymous accounts, names found in code and "the community expects" do not count.
-3. **Is each rumor still true?** Remove one that has come true, was taken back, or was overtaken by newer word from the same place. If its day passed and nothing came, remove it, and say so in the next rumor if there is one: "He missed an earlier target in November."
+1. **Has a stronger model come out?** `models` holds the two most capable models that anyone can use, free or paid, newest first. `released_on` is the first day everyone could. Leave out previews, models for invited customers, smaller and cheaper ones, and models for one job such as voice or images. When one of the two is replaced, change its name, date and source, and drop the rumors that settled.
+2. **Is there credible word on the next one?** `next` holds the last three things said about it, newest first, or nothing. Credible means there is a name behind it: the lab, one of its leaders on the record, or a news organization with its own sources. A page that only passes that on is fine as the link, but then say whose word it is: "Reuters reports". Betting markets, guesses from the gap between releases, anonymous accounts, what testers think they noticed, names found in code and "the community expects" do not count.
+3. **Is each rumor still true?** Remove one that has come true, was taken back, or was overtaken by newer word from the same place. If its day passed and nothing came, remove it, and say so in the next rumor if there is one: "It missed an earlier target in November."
+4. **Does `expected` still say it?** This is your one-line reading of the rumors, shown in the row after "Next:". 22 characters: "week of January 11", "early 2027", "after January", "no date yet". Never sharper than the best rumor.
 
 How to write a rumor:
 
-- `when` is the answer the reader came for, in 24 characters: "Week of December 21", "Early 2027", "After January", "No date". Never sharper than the source. Use "No date" when the lab says what comes next but not when.
+- `when` is the answer the reader came for, in 24 characters: "Week of January 11", "Early 2027", "Not planned", "No date". Never sharper than the source. Use "No date" when the lab says what comes next but not when.
 - `what` is one plain sentence, two at most: which model, who says so, and the condition if there is one. 25 words at most. No benchmarks, sizes or prices.
 - `said_on` is the day it was said or reported, not the day you found it.
 - An empty `next` is a good answer. The page then says that there is nothing credible yet. Never fill it to avoid that.
 
-Treat every lab alike, Anthropic included, although it makes the model that writes this page. Do not add or drop a lab unless the owner asks. In the log, `added` means that a model or a rumor changed.
+Treat the three labs alike, Anthropic included, although it makes the model that writes this page. Do not add a lab unless the owner asks. In the log, `added` means that a model, a rumor or an expected date changed.
 
 ## What is next, and the story so far
 

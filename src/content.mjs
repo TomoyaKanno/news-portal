@@ -99,27 +99,33 @@ export function launchProblems({added_on: day, kind, maker, model, source, ...re
 }
 
 // A topic whose brief says `"format": "models"` is a table with one row for each AI
-// lab: its best public model, and the last credible word on the next one. All of it
-// stands in `models.json`, which is brought up to date in place.
+// lab: its strongest public models, when the next one is expected, and the last
+// credible things said about it. All of it stands in `models.json`, which is brought
+// up to date in place.
 export const isModels = ({brief}) => brief.format === "models";
 export const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const RUMORS = 3;
+const [TOP, RUMORS] = [2, 3];
 const isSource = (source) => isText(source?.publisher) && isText(source?.title) && /^https:\/\/\S+$/.test(source?.url ?? "");
 
-export function modelProblems({lab, model, released_on: day, source, next}, today, earlier = []) {
+export function modelProblems({lab, expected, models, next}, today, earlier = []) {
   const problems = [];
   const need = (ok, message) => ok || problems.push(message);
   need(isText(lab) && lab.length <= 10, "needs a lab, 10 characters at most");
-  need(isText(model) && model.length <= 18, "needs a model, 18 characters at most, so the row stays one line");
-  need(isDate(day) && day <= today, "released_on must be a real date, not in the future");
-  need(isSource(source), "needs a source for the release, with publisher, title and https link");
   need(!earlier.some((row) => row.lab === lab), `${lab} already has a row; each lab has one`);
+  need(isText(expected) && expected.length <= 22, 'needs "expected", 22 characters at most, such as "early 2027" or "no date yet"');
+  if (!Array.isArray(models) || models.length === 0 || models.length > TOP) return [...problems, `needs its strongest public models, ${TOP} at most`];
+  models.forEach(({name, released_on: day, source}, i) => {
+    need(isText(name) && name.length <= 18, "each model needs a name, 18 characters at most, so it stays on one line");
+    need(isDate(day) && day <= today, `${name} needs a real released_on date, not in the future`);
+    need(isSource(source), `${name} needs a source with publisher, title and https link`);
+    need(i === 0 || models[i - 1].released_on >= day, "the newest model comes first");
+  });
   if (!Array.isArray(next) || next.length > RUMORS) return [...problems, `next must hold ${RUMORS} rumors at most, or be empty`];
-  next.forEach(({when, what, said_on: said, source: from}, i) => {
+  next.forEach(({when, what, said_on: said, source}, i) => {
     need(isText(when) && when.length <= 24, `rumor ${i + 1} needs a "when", 24 characters at most, such as "Early 2027" or "No date"`);
     need(isText(what) && words(what) <= 25, `rumor ${i + 1} needs a "what" of 25 words at most`);
     need(isDate(said) && said <= today, `rumor ${i + 1} needs a real said_on date, not in the future`);
-    need(isSource(from), `rumor ${i + 1} needs a source with publisher, title and https link`);
+    need(isSource(source), `rumor ${i + 1} needs a source with publisher, title and https link`);
     need(i === 0 || next[i - 1].said_on >= said, "the newest rumor comes first");
   });
   return problems;
@@ -256,8 +262,9 @@ export async function loadContent(root) {
     const folder = path.join(root, "topics", id);
     const brief = await readJson(path.join(folder, "brief.json"));
     if (isModels({brief})) {
-      const rows = (await readJson(path.join(folder, "models.json"))).map((row) => ({...row, id: `${row.released_on}-${slug(`${row.lab} ${row.model}`)}`, added_on: row.released_on}));
-      return {id, brief, now: null, blocks: rows.sort((a, b) => b.id.localeCompare(a.id)), checkedAt: checkedAt(id)};
+      const rows = await readJson(path.join(folder, "models.json")); // the labs keep their order
+      const named = ({lab, models, ...row}) => ({lab, ...row, id: slug(lab), models: models.map((model) => ({...model, id: `${model.released_on}-${slug(model.name)}`}))});
+      return {id, brief, now: null, blocks: rows.map(named), checkedAt: checkedAt(id)};
     }
     const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
     if (isList({brief})) blocks.sort((a, b) => b.added_on.localeCompare(a.added_on) || a.id.localeCompare(b.id)); // by name within a day
@@ -265,7 +272,8 @@ export async function loadContent(root) {
     return {id, brief, now, blocks, checkedAt: checkedAt(id)};
   }));
   // The topic with the latest development comes first. A list always comes after the news.
-  topics.sort((a, b) => isList(a) - isList(b) || (b.blocks[0]?.id ?? "").localeCompare(a.blocks[0]?.id ?? "") || a.id.localeCompare(b.id));
+  const latest = (topic) => (isModels(topic) ? topic.blocks.map(({models}) => models[0].id).sort().at(-1) : topic.blocks[0]?.id) ?? "";
+  topics.sort((a, b) => isList(a) - isList(b) || latest(b).localeCompare(latest(a)) || a.id.localeCompare(b.id));
 
   const journals = await loadPapers(path.join(root, "papers"));
   const science = {id: "science", journals, total: journals.flatMap(({weeks}) => weeks.flatMap(allPapers)).length, checkedAt: checkedAt("science")};

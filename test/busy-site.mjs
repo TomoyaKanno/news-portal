@@ -50,8 +50,12 @@ const launches = Array.from({length: 24}, (_, i) => {
 });
 
 const rumor = (days, when) => ({when, what: sentence(24), said_on: daysAgo(days), source: {publisher: "The Example Gazette", title: "A report", url: `https://example.com/rumor/${days}`}});
-const labs = [[0, "Example AI", "Model 7.7 Colossus", [rumor(1, "Week of September 21"), rumor(9, "Early 2027"), rumor(9, "No date")]], [1, "Anthropic", "Claude Fable 5.2", []], [48, "Moonshot", "Kimi K3.1 Pro", [rumor(30, "Around mid-2027")]], [1234, "DeepSeek", "V4 Pro", []]]
-  .map(([days, lab, model, next]) => ({id: `${daysAgo(days)}-${lab.toLowerCase().replace(" ", "-")}`, added_on: daysAgo(days), lab, model, released_on: daysAgo(days), source: {publisher: "Example Post", title: "A release", url: "https://example.com/release"}, next}));
+const model = (days, name) => ({id: `${daysAgo(days)}-${name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, name, released_on: daysAgo(days), source: {publisher: "Example Post", title: "A release", url: "https://example.com/release"}});
+const labs = [
+  {lab: "Example AI", expected: "week of September 21", models: [model(0, "Model 7.7 Colossus"), model(1234, "Model 7.5 Titanic")], next: [rumor(1, "Week of September 21"), rumor(9, "Early 2027"), rumor(9, "No date")]},
+  {lab: "Anthropic", expected: "no date yet", models: [model(1, "Claude Fable 5.2")], next: []},
+  {lab: "OpenAI", expected: "around mid-2027", models: [model(48, "GPT-6.3 Astra"), model(48, "GPT-6.3 Sol")], next: [rumor(30, "Around mid-2027")]},
+].map((row) => ({...row, id: row.lab.toLowerCase().replace(" ", "-")}));
 
 const paper = (doi, date, more = {}) => ({doi, title: "Trapping CO_2_ with ^13^C-labelled frameworks in unusually long and hyphenated-everything conditions", author: "Maximiliane Schwarzenegger-Leutheusser", lab: "Aikaterini Papadopoulou-Konstantinidis", date, ...more});
 const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), org: "The University of Texas MD Anderson Cancer Center", lab_org: "Max Planck Institute for Evolutionary Anthropology", summary: sentence(30)});

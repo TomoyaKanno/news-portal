@@ -344,5 +344,31 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T15:46:07-05:00",
+    "topics": {
+      "ai": {
+        "outcome": "added",
+        "note": "Down to three labs, now with the two strongest public models of each, so Claude Opus 5.6 has its place. Two more statements about what comes next.",
+        "set_aside": [
+          {
+            "title": "Testers say Fable 5.2 sometimes answers as a newer model",
+            "url": "https://claudefolio.com/blog/is-fable-next-coming",
+            "reason": "Guesses from users. Anthropic has said nothing."
+          },
+          {
+            "title": "GPT-7 is expected in the second half of 2027",
+            "url": "https://overchat.ai/ai-hub/gpt-7-release-date",
+            "reason": "Worked out from the gap between earlier releases, not reported by anyone."
+          },
+          {
+            "title": "Betting markets put Claude 6 in the first half of 2027",
+            "url": "https://felloai.com/claude-6/",
+            "reason": "Betting odds are not a source."
+          }
+        ]
+      }
+    }
   }
 ]

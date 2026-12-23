@@ -82,21 +82,26 @@ test("a launch is one line: new or refresh, a maker and a model, and never twice
   assert.equal(current(busySite()).topics.find(({id}) => id === "launches").blocks.length, 23, "every line of the last 90 days");
 });
 
-test("a lab has one row: its best model, and at most three rumors with a name behind them", () => {
+test("a lab has one row: its two best models, and at most three rumors with a name behind them", () => {
   const from = source("https://example.com/report", "2027-01-10");
   const rumor = (changes = {}) => ({when: "Early 2027", what: "The next model is in testing, says its maker.", said_on: "2027-01-10", source: from, ...changes});
-  const row = (changes = {}) => ({lab: "OpenAI", model: "GPT-6.3 Astra", released_on: "2026-12-11", source: from, next: [rumor()], ...changes});
+  const model = (changes = {}) => ({name: "GPT-6.3 Astra", released_on: "2026-12-11", source: from, ...changes});
+  const row = (changes = {}) => ({lab: "OpenAI", expected: "early 2027", models: [model(), model({name: "GPT-6.2 Sol", released_on: "2026-11-17"})], next: [rumor()], ...changes});
   const problems = (changes, earlier) => modelProblems(row(changes), "2027-01-15", earlier).join();
   assert.equal(problems(), "");
   assert.equal(problems({next: []}), "");
-  assert.match(problems({released_on: "2027-01-16"}), /not in the future/);
-  assert.match(problems({model: "A name that would need two lines"}), /18 characters/);
+  assert.match(problems({expected: ""}), /needs "expected"/);
+  assert.match(problems({models: []}), /strongest public models/);
+  assert.match(problems({models: [1, 2, 3].map(() => model())}), /2 at most/);
+  assert.match(problems({models: [model({released_on: "2027-01-16"})]}), /not in the future/);
+  assert.match(problems({models: [model({name: "A name that would need two lines"})]}), /18 characters/);
+  assert.match(problems({models: [model({released_on: "2026-11-01"}), model()]}), /newest model comes first/);
   assert.match(problems({next: [1, 2, 3, 4].map(() => rumor())}), /3 rumors at most/);
   assert.match(problems({next: [rumor({source: undefined})]}), /needs a source/);
   assert.match(problems({next: [rumor({when: ""})]}), /needs a "when"/);
   assert.match(problems({next: [rumor({said_on: "2027-01-02"}), rumor()]}), /newest rumor comes first/);
   assert.match(problems({}, [row()]), /already has a row/);
-  assert.equal(current(busySite()).topics.find(({id}) => id === "models").blocks.length, 4, "a lab stays, however old its model is");
+  assert.equal(current(busySite()).topics.find(({id}) => id === "models").blocks.length, 3, "a lab stays, however old its models are");
 });
 
 test("a list stands last, however new its lines are", async () => {

@@ -63,9 +63,9 @@ export function splitWeeks(weeks) {
   return [weeks.slice(0, count), weeks.slice(count)];
 }
 
-// What makes a block new to a reader. A lab's row is new with its model, and again
-// with each thing that is said about the next one.
-export const marksOf = ({id, lab, next = []}) => [id, ...next.map(({when, said_on: said}) => slug(`${lab} ${said} ${when}`))];
+// What makes a block new to a reader. A lab's row is new with each model, and with
+// each thing that is said about the next one.
+export const marksOf = ({id, lab, models = [{id}], next = []}) => [...models.map((model) => model.id), ...next.map(({when, said_on: said}) => slug(`${lab} ${said} ${when}`))];
 
 // What a page holds now, for the dot on its tab. The older weeks of papers are
 // left out, because a new pick there is rare and small.
