@@ -8,8 +8,11 @@ const ENTITIES = {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&
 export const esc = (text) => String(text).replace(/[&<>"']/g, (char) => ENTITIES[char]);
 
 const longDate = new Intl.DateTimeFormat("en-US", {dateStyle: "long", timeZone: "UTC"});
+const dayMonth = new Intl.DateTimeFormat("en-US", {month: "long", day: "numeric", timeZone: "UTC"});
+const thisYear = new Intl.DateTimeFormat("en-US", {year: "numeric", timeZone: "America/New_York"}).format(new Date());
 const checkTime = new Intl.DateTimeFormat("en-US", {month: "long", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZone: "America/New_York"});
-const time = (date) => `<time datetime="${date}">${longDate.format(new Date(`${date}T00:00:00Z`))}</time>`;
+// The site is built every morning, so "this year" is never more than a day behind.
+const time = (date) => `<time datetime="${date}">${(date.startsWith(thisYear) ? dayMonth : longDate).format(new Date(`${date}T00:00:00Z`))}</time>`;
 
 // Each link is named after its publisher, so a reader can judge a claim at a glance.
 function cites(item, sources) {
@@ -73,7 +76,8 @@ function renderBlock(block, blocks) {
   return `      <details class="block" id="${block.id}">
         <summary>
           <span class="when">${time(block.happened_on)}<span class="fresh" hidden>New</span></span>
-          <h3>${esc(block.headline)}</h3>
+          <h3>${esc(block.headline)}</h3>${edit ? `
+          <span class="glance">${esc(edit.subject)}: <del><span class="sr">was </span>${esc(edit.was)}</del> <ins><span class="sr">now </span>${esc(edit.now)}</ins></span>` : ""}
         </summary>
         <div class="inside">
 ${correction ? `          <p class="correction">Corrected ${time(correction.date)}: ${esc(correction.text)} ${cites(correction, sources)}</p>\n` : ""}${after ? `          <p class="thread">Since then: ${link(after)}</p>\n` : ""}${edit ? `          <dl class="edit">
@@ -108,21 +112,21 @@ export function homePage({topics, checkedAt, art}) {
   return layout({
     title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt) + pictureCredits(topics),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
+    <div class="topics">
 ${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
       ${brief.picture ? `<div class="titled">
         <img class="banner" src="${art[id]}" width="1600" height="210" alt="${esc(brief.picture.alt)}">
         <h2>${esc(brief.name)}</h2>
       </div>` : `<h2>${esc(brief.name)}</h2>`}
-      <p class="about">${esc(brief.about)}</p>
 ${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}
-    </section>`).join("\n")}`,
+    </section>`).join("\n")}
+    </div>`,
   });
 }
 
 // PubMed writes H_2_O and ^13^C for lowered and raised characters.
 const scientific = (text) => esc(text).replace(/_([^_\s]+)_/g, "<sub>$1</sub>").replace(/\^([^^\s]+)\^/g, "<sup>$1</sup>");
 const WEEKS = 12; // for each journal; older ones stay in the repository
-const dayMonth = new Intl.DateTimeFormat("en-US", {month: "long", day: "numeric", timeZone: "UTC"});
 const short = (date) => `<time datetime="${date}">${dayMonth.format(new Date(`${date}T00:00:00Z`))}</time>`;
 
 const paperLink = ({doi, title}) => `<a href="https://doi.org/${esc(doi)}">${scientific(title)}</a>`;
@@ -181,7 +185,7 @@ export function splitWeeks(weeks) {
 // `art` holds the address of our own header picture for each journal. The name is
 // drawn in the picture, so the picture's alt text is the heading.
 export function sciencePage({science, art}) {
-  const about = "The five papers most worth knowing about each week in Nature, Science and Cell. Tap one for the details.";
+  const about = "The five papers most worth knowing about each week in Nature, Science and Cell.";
   const journals = science.journals.map(({journal, weeks}) => ({journal, parts: splitWeeks(weeks.slice(0, WEEKS))})).filter(({parts}) => parts[0].length > 0);
   return layout({
     title: `Science | ${SITE}`, description: about, root: "../", page: "science",
@@ -190,15 +194,16 @@ export function sciencePage({science, art}) {
     <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>
-    <p class="lead">${about}</p>
     <div class="views" role="group" aria-label="Layout" hidden>
       <button type="button" data-view="lines" aria-pressed="true">Five lines</button><button type="button" data-view="lead" aria-pressed="false">Lead story</button>
     </div>
+    <div class="topics">
 ${journals.map(({journal, parts: [open, closed]}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
       <h2><img class="banner" src="../${art[journal]}" width="1600" height="210" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
 ${open.map(openWeek).join("\n")}
 ${closed.length === 0 ? "" : `${renderBlocks(closed.map(closedWeek), 2)}\n`}      <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
-    </section>`).join("\n")}`,
+    </section>`).join("\n")}
+    </div>`,
   });
 }
 
@@ -214,6 +219,7 @@ export function weatherPage({note}) {
     body: `    <div class="weather" id="weather" data-state="loading">
       <h1>Philadelphia</h1>
       <div id="warnings"></div>
+      <div class="page">
       <section class="note" id="note" data-level="${note.level}" data-written="${esc(note.written_at)}" data-knew="${esc(note.official_warnings.join("|"))}">
         <h2 id="level">${LEVELS[note.level]}</h2>
         <p id="text">${esc(note.text)}</p>
@@ -237,6 +243,7 @@ export function weatherPage({note}) {
           <p class="key">Percentages are the chance of rain or snow.</p>
         </section>
       </div>
+      </div>
     </div>`,
     footer: `<p id="updated"></p>
     <p>Temperatures are in Celsius. Today’s forecast and any warnings come straight from the National Weather Service each time you open this page. The note is written each morning by Claude, an AI, after reading the forecast. It can be wrong or overtaken by a newer forecast, so trust an official warning over it.</p>
@@ -250,6 +257,7 @@ export function logPage({topics, log, checkedAt}) {
   const names = {science: "Science papers", ...Object.fromEntries(topics.map((topic) => [topic.id, topic.brief.name]))};
   const rules = topics.map(({brief}) => `        <details>
           <summary>${esc(brief.name)}</summary>
+          <p>${esc(brief.about)}</p>
           <h3>Adds a story</h3>
           <ul>${brief.adds_a_block.map((line) => `<li>${esc(line)}</li>`).join("")}</ul>
           <h3>Leaves it alone</h3>

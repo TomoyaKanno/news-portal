@@ -17,7 +17,9 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - Green, yellow and red belong to that note only, and always come with words.
 - Blue (`--new`) means new. Do not use it for anything else.
 - Each section sits in a thin border (`--edge`), a little darker than the lines between its blocks (`--rule`). Keep the two apart, so a section reads as one box.
-- Design for a phone first. The page must be useful with every block closed.
+- Design for a phone first. The page must be useful with every block closed. The first screen belongs to stories: explain the site in the footer or the log, not above the first headline.
+- When a block has an `edit`, the closed block already shows it: the old fact struck out, the new one written in. That is the site's own way of saying what changed, so keep it short enough for one or two lines.
+- On a wide screen the sections stand side by side. They are laid out by their own width (`@container section`), so a narrow column on a computer looks like a phone.
 - Pull requests build and test but never publish. Only `main` publishes, and only after every page opens cleanly in a browser. Do not weaken that check to get something out.
 - The repository is public. Keep anything personal out of it. News comes from public web sources, never from the owner's email.
 

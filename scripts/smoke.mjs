@@ -51,6 +51,7 @@ const serveWeather = (page, answers) => page.route("https://api.weather.gov/**",
 for (const {name, scheme, ...device} of [
   {name: "phone", scheme: "light", viewport: {width: 375, height: 812}, deviceScaleFactor: 2, isMobile: true, hasTouch: true},
   {name: "phone", scheme: "dark", viewport: {width: 375, height: 812}, deviceScaleFactor: 2, isMobile: true, hasTouch: true},
+  {name: "tablet", scheme: "light", viewport: {width: 834, height: 1112}},
   {name: "desktop", scheme: "light", viewport: {width: 1280, height: 900}},
 ]) {
   const context = await browser.newContext({...device, colorScheme: scheme});
@@ -97,6 +98,8 @@ for (const {name, scheme, ...device} of [
     await shot(file.replace(/\W+/g, "") || "home");
     if (file !== "" && file !== "science/") continue;
     const label = file === "" ? "home" : "science";
+    const tops = await page.locator(".topic").evaluateAll((topics) => topics.map((topic) => Math.round(topic.getBoundingClientRect().top)));
+    if (name === "desktop" && new Set(tops).size > 1) problems.push(`${where}: the sections are not side by side (${tops.join(", ")})`);
     if (await page.locator(".block[open]").count() > 0) problems.push(`${where}: a block is open before anyone opened it`);
     for (const topic of await page.locator(".topic").all()) {
       const total = await topic.locator(".block").count();
@@ -248,4 +251,4 @@ if (problems.length > 0) {
   console.error(`Browser check failed:\n  ${problems.join("\n  ")}`);
   process.exit(1);
 }
-console.log(`Browser check passed: ${pages.length} pages at three settings.`);
+console.log(`Browser check passed: ${pages.length} pages at four settings.`);

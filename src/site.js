@@ -17,6 +17,18 @@ for (const line of document.querySelectorAll("[data-checked]")) {
   else if (days === 1) line.textContent = `Last checked yesterday at ${clock}.`;
 }
 
+// How long ago, for as long as that is worth knowing.
+for (const date of document.querySelectorAll(".block:not(.past) .when time")) {
+  const [year, month, number] = date.dateTime.split("-").map(Number);
+  const now = new Date();
+  const days = Math.round((new Date(now.getFullYear(), now.getMonth(), now.getDate()) - new Date(year, month - 1, number)) / day);
+  if (days < 0 || days >= 14) continue;
+  const ago = document.createElement("span");
+  ago.className = "ago";
+  ago.textContent = days === 0 ? "today" : days === 1 ? "yesterday" : `${days} days ago`;
+  date.after(ago);
+}
+
 // Mark what was added since this browser first came here, until it is read. A
 // topic seen for the first time is not marked: all of it would be. A week of
 // papers is known by its picks, so a new pick makes it new again.
