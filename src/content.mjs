@@ -28,6 +28,7 @@ export function blockProblems(block, id, earlier = []) {
   const problems = [];
   const need = (ok, message) => ok || problems.push(message);
 
+  need(BLOCK.test(id), "a block is named after its date and subject, such as 2027-01-15-first-order.json");
   need(isDate(block.happened_on) && id.startsWith(`${block.happened_on}-`), "happened_on must be a real date that matches the file name");
   need(isDate(block.added_on) && block.added_on >= block.happened_on, "added_on must be a real date, not before it happened");
   need(isText(block.headline) && block.headline.length <= LONGEST_HEADLINE, `headline is missing or longer than ${LONGEST_HEADLINE} characters`);
@@ -156,60 +157,59 @@ export function logProblems(entries, now = Date.now()) {
   return problems;
 }
 
-// Blocks are linked by name on one page, so two topics cannot share one.
-export function sharedNameProblems(topics) {
-  const names = topics.flatMap((topic) => topic.blocks.map((block) => block.id));
-  return [...new Set(names.filter((name, i) => names.indexOf(name) !== i))].map((name) => `${name}: used by two topics; give one a more specific name`);
+const timeZone = "America/New_York"; // where a day begins and ends for this site
+
+// Everything wrong with a whole site, as one list.
+export function siteProblems({topics, science, log, note}, time = Date.now()) {
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone}).format(time);
+  const problems = [];
+  const add = (where, found) => problems.push(...found.map((problem) => `${where}: ${problem}`));
+
+  const names = new Map(); // blocks are linked by name on one page, so two topics cannot share one
+  for (const {id, brief, now, blocks} of topics) {
+    add(`${id}/brief`, briefProblems(brief, id));
+    if (blocks.length === 0) add(id, ["no blocks yet"]);
+    const oldestFirst = blocks.toReversed();
+    oldestFirst.forEach((block, i) => {
+      add(`${id}/${block.id}`, blockProblems(block, block.id, oldestFirst.slice(0, i)));
+      if (names.has(block.id)) add(`${id}/${block.id}`, [`${names.get(block.id)} has a block of this name too; give one a more specific name`]);
+      names.set(block.id, id);
+    });
+    add(`${id}/now`, nowProblems(now, blocks, today));
+  }
+  const weeks = science.journals.flatMap((journal) => journal.weeks);
+  for (const week of weeks) add(`papers/${week.journal.toLowerCase()}/${week.week}`, paperProblems(week, today));
+  add("papers", repeatedPapers(weeks));
+  add("log", logProblems(log, time));
+  add("weather note", noteProblems(note, time));
+  for (const {id, checkedAt} of [...topics, science]) if (!checkedAt) add(id, ["never checked, so it cannot be published"]);
+  return problems;
 }
 
-const jsonFiles = async (folder) => (await readdir(folder)).filter((file) => file.endsWith(".json")).sort();
+const jsonIn = async (folder) => {
+  const files = (await readdir(folder)).filter((file) => file.endsWith(".json")).sort();
+  return Promise.all(files.map(async (file) => [file.replace(/\.json$/, ""), await readJson(path.join(folder, file))]));
+};
 
+// Reads the whole site from its folders. Refuses it if anything is wrong.
 export async function loadContent(root) {
-  const problems = [];
-  const topics = [];
-  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
-  const folders = (await readdir(path.join(root, "topics"), {withFileTypes: true})).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
+  const log = (await jsonIn(path.join(root, "log"))).flatMap(([, entries]) => entries);
+  // A failed check does not count: the page must not claim a topic was looked at.
+  const checkedAt = (id) => log.findLast(({topics}) => topics?.[id] && topics[id].outcome !== "failed")?.checked_at;
 
-  for (const id of folders) {
+  const folders = (await readdir(path.join(root, "topics"), {withFileTypes: true})).filter((entry) => entry.isDirectory());
+  const topics = await Promise.all(folders.map(async ({name: id}) => {
     const folder = path.join(root, "topics", id);
-    const brief = await readJson(path.join(folder, "brief.json"));
-    problems.push(...briefProblems(brief, id).map((problem) => `${id}/brief: ${problem}`));
-    const blocks = [];
-    for (const file of await jsonFiles(path.join(folder, "blocks"))) {
-      const blockId = file.replace(/\.json$/, "");
-      const block = {...await readJson(path.join(folder, "blocks", file)), id: blockId};
-      if (!BLOCK.test(blockId)) problems.push(`${id}/${blockId}: a block is named after its date and subject, such as 2027-01-15-first-order.json`);
-      problems.push(...blockProblems(block, blockId, blocks).map((problem) => `${id}/${blockId}: ${problem}`));
-      blocks.push(block);
-    }
-    if (blocks.length === 0) problems.push(`${id}: no blocks yet`);
-    const now = await readJson(path.join(folder, "now.json"));
-    problems.push(...nowProblems(now, blocks, today).map((problem) => `${id}/now: ${problem}`));
-    topics.push({id, brief, now, blocks: blocks.reverse()}); // newest first, as readers see them
-  }
-
-  problems.push(...sharedNameProblems(topics));
+    const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
+    return {id, brief: await readJson(path.join(folder, "brief.json")), now: await readJson(path.join(folder, "now.json")), blocks, checkedAt: checkedAt(id)};
+  }));
   // The topic with the latest development comes first.
-  topics.sort((a, b) => (b.blocks[0]?.id ?? "").localeCompare(a.blocks[0]?.id ?? ""));
-
-  const log = [];
-  for (const file of await jsonFiles(path.join(root, "log"))) log.push(...await readJson(path.join(root, "log", file)));
-  problems.push(...logProblems(log).map((problem) => `log: ${problem}`));
-
-  const note = await readJson(path.join(root, "weather/note.json"));
-  problems.push(...noteProblems(note).map((problem) => `weather note: ${problem}`));
+  topics.sort((a, b) => (b.blocks[0]?.id ?? "").localeCompare(a.blocks[0]?.id ?? "") || a.id.localeCompare(b.id));
 
   const journals = await loadPapers(path.join(root, "papers"));
-  const weeks = journals.flatMap((journal) => journal.weeks);
-  const science = {id: "science", journals, total: weeks.flatMap(allPapers).length};
-  for (const item of weeks) problems.push(...paperProblems(item, today).map((problem) => `papers/${item.journal.toLowerCase()}/${item.week}: ${problem}`));
-  problems.push(...repeatedPapers(weeks));
-
-  // A failed check does not count: the page must not claim a topic was looked at.
-  for (const topic of [...topics, science]) {
-    topic.checkedAt = log.findLast((entry) => topic.id in (entry.topics ?? {}) && entry.topics[topic.id].outcome !== "failed")?.checked_at;
-    if (!topic.checkedAt) problems.push(`${topic.id}: never checked, so it cannot be published`);
-  }
+  const science = {id: "science", journals, total: journals.flatMap(({weeks}) => weeks.flatMap(allPapers)).length, checkedAt: checkedAt("science")};
+  const site = {topics, science, log, note: await readJson(path.join(root, "weather/note.json"))};
+  const problems = siteProblems(site);
   if (problems.length > 0) throw new Error(`Content problems:\n  ${problems.join("\n  ")}`);
-  return {topics, science, log, note};
+  return site;
 }

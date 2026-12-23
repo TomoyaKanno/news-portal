@@ -26,7 +26,8 @@ On a wide screen the topics stand side by side. A dot on a tab means something n
 | `papers/<journal>/<Monday>.json` | The week's five picks from *Nature*, *Science* or *Cell*, and the titles of the rest, shown on `/science/` |
 | `log/` | What each morning looked at and decided |
 | `weather/note.json` | This morning's weather note and its color |
-| `src/`, `scripts/` | Content rules, page templates, build and checks |
+| `src/` | The content rules, the templates in `src/pages/`, and in `src/site/` the styles, scripts and pictures the browser gets |
+| `scripts/`, `test/` | The commands below, the browser checks, and a made-up site they run on beside the real one |
 
 The blocks live on `main` next to the code, because every one is meant to be kept and read. The built site is never committed.
 

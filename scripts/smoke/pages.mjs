@@ -1,0 +1,112 @@
+// Opens every page on a phone, a tablet and a computer, in light and dark, closed
+// and with everything open. Nothing may be missing, spill sideways or be unreadable.
+import {readdir, readFile} from "node:fs/promises";
+import path from "node:path";
+import {PHONE, reader} from "./browser.mjs";
+
+const SETTINGS = {
+  "phone-light": {...PHONE, colorScheme: "light"},
+  "phone-dark": {...PHONE, colorScheme: "dark"},
+  "tablet-light": {viewport: {width: 834, height: 1112}, colorScheme: "light"},
+  "desktop-light": {viewport: {width: 1280, height: 900}, colorScheme: "light"},
+};
+const MUST_HAVE = {
+  "": [".topic h2", ".topic .banner", ".block summary time", ".block summary h3", ".block .inside .cites a", ".story p"],
+  "science/": [".topic .banner", ".week .pick h4", ".papers .title a", ".papers .who", ".others li a", ".issue a"],
+  "weather/": ["h1", "#title", "#retry", ".note[data-level] h2", "#text"],
+  "log/": [".checks > li", ".verdict"],
+};
+const PICKS = 5;
+
+// These run in the page.
+const sideways = () => document.documentElement.scrollWidth - window.innerWidth;
+const offScreen = () => [...document.querySelectorAll(".masthead *, main *")].filter((element) => element.checkVisibility() && !element.closest(".sr") && element.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map((element) => element.className || element.tagName);
+const spilling = () => [...document.querySelectorAll("main :is(h1, h2, h3, h4, p, summary, li, td, a)")].filter((element) => element.checkVisibility() && !element.closest(".sr") && element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1).slice(0, 3).map((element) => `"${element.textContent.trim().slice(0, 40)}"`);
+function titleOnPicture(element) {
+  const image = element.querySelector("img");
+  const words = document.createRange();
+  words.selectNodeContents(element.querySelector("h1, h2"));
+  const frame = image.getBoundingClientRect();
+  const box = words.getBoundingClientRect();
+  const scale = image.naturalWidth / frame.width;
+  const canvas = Object.assign(document.createElement("canvas"), {width: Math.ceil(box.width * scale), height: Math.ceil(box.height * scale)});
+  const context = canvas.getContext("2d");
+  context.drawImage(image, (frame.left - box.left) * scale, (frame.top - box.top) * scale);
+  const {data} = context.getImageData(0, 0, canvas.width, canvas.height);
+  const linear = (value) => (value / 255 <= .04045 ? value / 255 / 12.92 : ((value / 255 + .055) / 1.055) ** 2.4);
+  let brightest = 0;
+  for (let i = 0; i < data.length; i += 4) brightest = Math.max(brightest, .2126 * linear(data[i]) + .7152 * linear(data[i + 1]) + .0722 * linear(data[i + 2]));
+  return {title: words.toString(), contrast: 1.05 / (brightest + .05), fits: box.right <= frame.right && box.height <= frame.height};
+}
+
+export async function checkFiles({folder, expect}) {
+  const files = (await readdir(folder, {recursive: true})).filter((file) => /\.(html|js)$/.test(file));
+  expect(files.filter((file) => file.endsWith(".html")).length === Object.keys(MUST_HAVE).length, `built ${files.length} pages and scripts, not the ones the checks know`);
+  for (const file of files) {
+    const loose = (await readFile(path.join(folder, file), "utf8")).match(/[\w./-]+\.(?:css|js)"/g);
+    expect(!loose, `${file}: loads ${loose?.join(", ")} without a version, so browsers may mix old and new`);
+  }
+}
+
+async function checkPage(session, file, name, {expect, shot}) {
+  const where = `${name} /${file}`;
+  const {page} = session;
+  for (const selector of MUST_HAVE[file]) expect(await page.locator(selector).count() > 0, `${where}: nothing matches ${selector}`);
+  expect(await page.evaluate(sideways) <= 0, `${where}: wider than the screen`);
+  const spilled = await page.evaluate(spilling);
+  expect(spilled.length === 0, `${where}: ${spilled.join(", ")} is wider than its place`);
+  expect(await session.count(".checked.late") === 0, `${where}: warns that the check is late when it is not`);
+  for (const banner of await page.locator(".banner").all()) {
+    await banner.scrollIntoViewIfNeeded(); // some load only when they are near
+    expect(await banner.evaluate((image) => image.decode().then(() => image.naturalWidth > 0, () => false)), `${where}: the picture "${await banner.getAttribute("alt")}" does not load`);
+  }
+  // White letters on a picture need a dark part of it behind them, all the way along.
+  for (const header of await page.locator(".titled").all()) {
+    const {title, contrast, fits} = await header.evaluate(titleOnPicture);
+    expect(fits, `${where}: the title "${title}" does not fit on its picture`);
+    expect(contrast >= 4.5, `${where}: "${title}" is hard to read on its picture (contrast ${contrast.toFixed(1)})`);
+  }
+  await page.evaluate(() => scrollTo(0, 0));
+  await shot(page, `${name}-${file.replace("/", "") || "news"}`);
+  // Some readers set their text half as large again.
+  await page.evaluate(() => { document.documentElement.style.fontSize = "150%"; });
+  const large = await page.evaluate(offScreen);
+  expect(large.length === 0, `${where}: with large text, ${large.join(", ")} runs off the screen`);
+  await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
+}
+
+async function checkSections(session, file, name, {expect, shot}) {
+  const where = `${name} /${file}`;
+  const {page} = session;
+  expect(await page.locator(".block[open]").count() === 0, `${where}: a block is open before anyone opened it`);
+  const tops = await page.locator(".topic").evaluateAll((topics) => topics.map((topic) => Math.round(topic.getBoundingClientRect().top)));
+  if (name.startsWith("desktop") && tops.length > 1) expect(tops[0] === tops[1], `${where}: the sections are not side by side (${tops.join(", ")})`);
+  for (const topic of await page.locator(".topic").all()) {
+    const id = await topic.getAttribute("id");
+    const total = await topic.locator(".block").count();
+    const visible = () => topic.locator(".block:visible").count();
+    const shown = Math.min(total, file === "" ? 3 : 2);
+    expect(await visible() === shown, `${where}: ${id} shows ${await visible()} of ${total} blocks before "Show more", not ${shown}`);
+    if (file === "science/") expect(await topic.locator(".week h4:visible").count() >= PICKS, `${where}: ${id} shows fewer than five picks without a tap`);
+    if (total === shown) continue;
+    await topic.locator(".more > summary").click();
+    expect(await visible() === total, `${where}: "Show more" does not show every block of ${id}`);
+  }
+  await page.evaluate(() => document.querySelectorAll("details").forEach((details) => { details.open = true; }));
+  expect(await page.evaluate(sideways) <= 0, `${where}: wider than the screen with everything open`);
+  await shot(page, `${name}-${file.replace("/", "") || "news"}-open`);
+  const crowded = await page.locator(".papers").evaluateAll((lists) => Math.max(0, ...lists.map((list) => list.children.length)));
+  expect(crowded <= PICKS, `${where}: a week shows ${crowded} picks`);
+}
+
+export const pageChecks = (site) => Object.entries(SETTINGS).map(([name, settings]) => async () => {
+  const session = await reader(site, `${site.name} ${name}`, {...settings, reducedMotion: "reduce"});
+  await session.at(site.now);
+  session.calm(site.now);
+  for (const file of Object.keys(MUST_HAVE)) {
+    await session.open(file);
+    await checkPage(session, file, name, site);
+    if (file === "" || file === "science/") await checkSections(session, file, name, site);
+  }
+  await session.close();
+});

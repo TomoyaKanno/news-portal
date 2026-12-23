@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, briefProblems, logProblems, nowProblems, sharedNameProblems} from "../src/content.mjs";
+import {blockProblems, briefProblems, logProblems, nowProblems, siteProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
-import {esc, splitWeeks} from "../src/render.mjs";
+import {esc, splitWeeks} from "../src/pages/parts.mjs";
+import {busySite, NOW} from "./busy-site.mjs";
 
 const ID = "2027-01-04-first-order";
 const source = (url, date = "2027-01-04") => ({publisher: "Example News", title: "A report", url, date});
@@ -48,10 +49,20 @@ test("a correction needs its own source and may be later than the block", () => 
   fails(make({correction: {...correction, sources: []}}), /correction has no source/);
 });
 
-test("two topics cannot share a block name", () => {
-  const topic = (...ids) => ({blocks: ids.map((id) => ({id}))});
-  assert.deepEqual(sharedNameProblems([topic("2027-01-04-job-cuts"), topic("2027-01-05-job-cuts")]), []);
-  assert.match(sharedNameProblems([topic("2027-01-04-job-cuts"), topic("2027-01-04-job-cuts")]).join(), /used by two topics/);
+test("the made-up site for the browser checks obeys the rules for real content", () => {
+  assert.deepEqual(siteProblems(busySite(), NOW), []);
+});
+
+test("two topics cannot share the name of a block", () => {
+  const site = busySite();
+  site.topics.push({...site.topics.at(-1), id: "copy", brief: {...site.topics.at(-1).brief, id: "copy"}});
+  assert.match(siteProblems(site, NOW).join("\n"), /copy\/.*: four-stories has a block of this name too/);
+});
+
+test("a topic nobody could check is not published", () => {
+  const site = busySite();
+  site.topics[0].checkedAt = undefined;
+  assert.deepEqual(siteProblems(site, NOW), ["boeing: never checked, so it cannot be published"]);
 });
 
 test("long quotes are refused", () => {

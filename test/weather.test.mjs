@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {noteProblems} from "../src/content.mjs";
-import {current, hours, warnings} from "../src/weather.js";
+import {current, hours, warnings} from "../src/site/weather.js";
 import {QUIET, SNOWY} from "./weather-fixture.mjs";
 
 const MORNING = Date.parse("2027-01-12T11:20:00-05:00"); // a Tuesday

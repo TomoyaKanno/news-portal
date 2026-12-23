@@ -1,0 +1,67 @@
+name: Safari and Firefox
+
+# The page checks again in the engines behind Safari and Firefox. Only a change to
+# the code can break them, so a morning's news neither runs this nor waits for it.
+on:
+  push:
+    branches:
+      - main
+    paths: &code
+      - "src/**"
+      - "scripts/**"
+      - "test/**"
+      - "package*.json"
+      - ".github/workflows/browsers.yml"
+  pull_request:
+    paths: *code
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browsers-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [webkit, firefox]
+
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install
+        run: npm ci && npx playwright-core install --with-deps ${{ matrix.browser }}
+
+      - name: Build
+        run: npm run build
+
+      - name: Open every page
+        env:
+          SMOKE_BROWSER: ${{ matrix.browser }}
+          SMOKE_SCREENSHOTS: ${{ runner.temp }}/screenshots
+        run: npm run smoke
+
+      - name: Keep page screenshots
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: screenshots-${{ matrix.browser }}
+          path: ${{ runner.temp }}/screenshots
+          retention-days: 14
+          if-no-files-found: ignore

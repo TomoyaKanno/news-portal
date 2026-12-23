@@ -55,7 +55,9 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 /* A title that lies on its picture grows with it, so it always covers the same dark part. */
 .titled { position: relative; container-type: inline-size; margin: -1.3rem calc(-1 * var(--pad)) 0; }
 .titled :is(h1, h2) { position: absolute; inset: 0 var(--pad); display: flex; align-items: center; color: #fff; font-size: 6.6cqi; font-weight: 780; font-stretch: 84%; letter-spacing: -.02em; line-height: 1; white-space: nowrap; text-shadow: 0 0 .35em rgb(10 14 26 / .75); }
-.topic > h2 { font-size: clamp(1.75rem, 1.05rem + 3.8vw, 3.25rem); font-weight: 780; font-stretch: 88%; letter-spacing: -.025em; line-height: 1; }
+/* A topic without a picture yet. */
+.topic > h2:not(:has(.banner)) { padding-bottom: .9rem; font-size: clamp(1.625rem, 7cqi, 2.25rem); font-weight: 780; font-stretch: 84%; letter-spacing: -.02em; line-height: 1.05; }
+.topic > h2:not(:has(.banner)) + .ahead { padding-top: 0; }
 .views { display: inline-flex; margin-top: .5rem; border: 1px solid var(--edge); border-radius: .5rem; padding: 2px; }
 .views button { margin: 0; padding: .5rem .85rem; font-size: .9375rem; font-weight: 550; color: var(--soft); background: none; border-radius: calc(.5rem - 3px); }
 .views button[aria-pressed="true"] { color: var(--paper); background: var(--ink); }
