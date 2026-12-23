@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, briefProblems, launchProblems, logProblems, nowProblems, siteProblems} from "../src/content.mjs";
+import {blockProblems, briefProblems, isList, launchProblems, loadContent, logProblems, nowProblems, siteProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
 import {current, currentBlocks} from "../src/current.mjs";
@@ -80,6 +80,12 @@ test("a launch is one line: new or refresh, a maker and a model, and never twice
   assert.match(problems({}, [launch({added_on: "2026-06-01"})]), /already listed/);
   assert.equal(problems({}, [launch({added_on: "2023-06-01"})]), "");
   assert.equal(current(busySite()).topics.find(({id}) => id === "launches").blocks.length, 23, "every line of the last 90 days");
+});
+
+test("a list stands last, however new its lines are", async () => {
+  const {topics} = await loadContent(process.cwd());
+  const lists = topics.map(isList);
+  assert.deepEqual(lists, lists.toSorted((a, b) => a - b));
 });
 
 test("papers stay for four weeks", () => {

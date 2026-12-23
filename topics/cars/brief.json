@@ -4,8 +4,16 @@
   "format": "launches",
   "about": "Every new generation and big refresh headed for US dealers, once its maker has shown it.",
   "picture": {
-    "alt": "A sleek car in a dark studio, picked out by the light along its roof, its headlight and its tail light",
-    "drawn_here": true
+    "alt": "A blue Subaru Forester on a show stand, seen from the side and front",
+    "credits": [
+      {
+        "what": "Subaru Forester",
+        "by": "TTTNIS",
+        "url": "https://commons.wikimedia.org/wiki/File:Subaru_Forester_Wilderness_Prototype.jpg",
+        "license": "CC0",
+        "license_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+    ]
   },
   "test": "Has the maker shown the finished car, is it headed for US dealers, and is it either a new generation or clearly restyled? If any answer is no, leave it out.",
   "adds_a_block": [
