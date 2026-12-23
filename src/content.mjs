@@ -110,6 +110,32 @@ export function briefProblems(brief, id) {
   return problems;
 }
 
+const LONGEST_STORY = 95; // words: half a minute
+const LONGEST_AHEAD = 80; // characters, two lines on a phone
+
+// `now.json` holds the two things that are rewritten as a topic moves: the story
+// so far, and the dates that are known. `blocks` holds the topic's blocks.
+export function nowProblems({story, coming_up: ahead}, blocks, today) {
+  const problems = [];
+  if (!isText(story?.text) || story.text.includes("\n")) problems.push("the story must be one paragraph");
+  else if (words(story.text) > LONGEST_STORY) problems.push(`the story is longer than ${LONGEST_STORY} words`);
+  if (!isDate(story?.written_on) || story.written_on > today) problems.push("the story needs a real written_on date, not in the future");
+  else if (blocks.some((block) => block.added_on > story.written_on)) problems.push("a block was added after the story was written; bring the story up to date, or confirm it by changing written_on");
+  if (!Array.isArray(story?.rests_on) || story.rests_on.length === 0) problems.push("the story must name the blocks it rests on");
+  else for (const id of story.rests_on) if (!blocks.some((block) => block.id === id)) problems.push(`the story rests on "${id}", which is not a block of this topic`);
+  if (!Array.isArray(ahead) || ahead.length > 3) problems.push("coming_up must list at most three dates, or be empty");
+  else ahead.forEach((item, i) => {
+    const where = `coming_up ${i + 1}`;
+    if (!isText(item.when) || item.when.length > 24) problems.push(`${where} needs a short when, such as "January 27" or "Late January"`);
+    if (!isDate(item.until)) problems.push(`${where} needs until, the last day it can still be ahead`);
+    else if (i > 0 && item.until < ahead[i - 1].until) problems.push(`${where} is out of order; put the soonest first`);
+    if (!isText(item.what) || item.what.length > LONGEST_AHEAD || item.what.endsWith(".")) problems.push(`${where} needs what, at most ${LONGEST_AHEAD} characters and no period`);
+    const {publisher, title, url, date} = item.source ?? {};
+    if (!isText(publisher) || !isText(title) || !/^https:\/\/\S+$/.test(url ?? "") || !isDate(date) || date > today) problems.push(`${where} needs a source with publisher, title, https link and date`);
+  });
+  return problems;
+}
+
 export function logProblems(entries, now = Date.now()) {
   const problems = [];
   entries.forEach((entry, i) => {
@@ -141,6 +167,7 @@ const jsonFiles = async (folder) => (await readdir(folder)).filter((file) => fil
 export async function loadContent(root) {
   const problems = [];
   const topics = [];
+  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
   const folders = (await readdir(path.join(root, "topics"), {withFileTypes: true})).filter((entry) => entry.isDirectory()).map((entry) => entry.name).sort();
 
   for (const id of folders) {
@@ -156,7 +183,9 @@ export async function loadContent(root) {
       blocks.push(block);
     }
     if (blocks.length === 0) problems.push(`${id}: no blocks yet`);
-    topics.push({id, brief, blocks: blocks.reverse()}); // newest first, as readers see them
+    const now = await readJson(path.join(folder, "now.json"));
+    problems.push(...nowProblems(now, blocks, today).map((problem) => `${id}/now: ${problem}`));
+    topics.push({id, brief, now, blocks: blocks.reverse()}); // newest first, as readers see them
   }
 
   problems.push(...sharedNameProblems(topics));
@@ -173,7 +202,6 @@ export async function loadContent(root) {
   const journals = await loadPapers(path.join(root, "papers"));
   const weeks = journals.flatMap((journal) => journal.weeks);
   const science = {id: "science", journals, total: weeks.flatMap(allPapers).length};
-  const today = new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
   for (const item of weeks) problems.push(...paperProblems(item, today).map((problem) => `papers/${item.journal.toLowerCase()}/${item.week}: ${problem}`));
   problems.push(...repeatedPapers(weeks));
 

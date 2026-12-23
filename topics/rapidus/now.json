@@ -1,0 +1,40 @@
+{
+  "story": {
+    "written_on": "2026-12-22",
+    "text": "Rapidus aims to make 2nm chips in Hokkaido from late 2027 or early 2028. The government has paid for most of it, with about $15 billion in research support plus shares, and 32 companies have put in ¥167.6 billion. Parts of the plan have slipped: Bloomberg reports a missed memory milestone, and chips for AI data centers will now come later than simpler ones. Two big pieces are missing. No bank loan had been agreed as of November, and no customer for mass production had been announced as of early December.",
+    "rests_on": [
+      "2026-12-19-draft-budget",
+      "2026-12-03-ai-chips-delayed",
+      "2026-11-10-memory-milestone-missed",
+      "2026-04-11-government-adds-631-billion",
+      "2026-03-04-canon-test-chips",
+      "2026-02-27-first-big-private-money"
+    ]
+  },
+  "coming_up": [
+    {
+      "when": "Late December",
+      "until": "2026-12-31",
+      "what": "Japan’s cabinet is due to approve the budget that includes Rapidus",
+      "source": {
+        "publisher": "Only One Management",
+        "title": "令和9年度予算編成の基本方針を読む",
+        "url": "https://onlyone-mgt.jp/2026/12/17303/",
+        "date": "2026-12-20",
+        "language": "Japanese"
+      }
+    },
+    {
+      "when": "By the end of March",
+      "until": "2027-03-31",
+      "what": "Japan’s parliament is expected to pass the budget",
+      "source": {
+        "publisher": "Hojokin Portal",
+        "title": "国土交通省の概算要求は8兆7,694億円",
+        "url": "https://hojyokin-portal.jp/columns/kokkosho-gaisanyokyu",
+        "date": "2026-08-31",
+        "language": "Japanese"
+      }
+    }
+  ]
+}

@@ -31,6 +31,14 @@ for (const date of document.querySelectorAll(".block:not(.past) .when time")) {
   date.after(ago);
 }
 
+// The next date that has not passed. None is better than an old one.
+const localDay = new Date().toLocaleDateString("en-CA");
+for (const topic of document.querySelectorAll(".topic")) {
+  const dates = [...topic.querySelectorAll(".ahead")];
+  const next = dates.find(({dataset}) => dataset.until >= localDay);
+  for (const date of dates) date.hidden = date !== next;
+}
+
 // Mark what was added since this browser first came here, until it is read or
 // until the day after its headline was on screen. A topic seen for the first time
 // is not marked: all of it would be. A week of papers is known by its picks, so a

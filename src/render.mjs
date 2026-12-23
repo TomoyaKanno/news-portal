@@ -101,12 +101,23 @@ ${before ? `          <p class="thread">Before this: ${link(before)}</p>\n` : ""
       </details>`;
 }
 
+// The next known date stands where the future belongs, above the newest story. The
+// later ones wait their turn: the script moves on when a date has passed, so the
+// page never calls something old "coming up".
+const comingUp = ({coming_up: ahead}) => ahead.map(({when, until, what, source}, i) => `      <p class="ahead" data-until="${until}"${i === 0 ? "" : " hidden"}><span class="when">Coming up: ${esc(when)}</span> <a href="${esc(source.url)}" title="${esc(`${source.publisher}: ${source.title}`)}">${esc(what)}</a></p>\n`).join("");
+
+const storySoFar = ({story}) => `      <details class="story">
+        <summary><span>The story so far</span></summary>
+        <p>${esc(story.text)}</p>
+        <p class="added">Written ${time(story.written_on)}</p>
+      </details>\n`;
+
 // `blocks` are already markup. The newest are on show; the rest wait behind "Show more".
-function renderBlocks(blocks, shown = 3) {
+function renderBlocks(blocks, shown = 3, between = "") {
   const older = blocks.slice(shown);
   return `      <div class="blocks">
 ${blocks.slice(0, shown).join("\n")}
-${older.length === 0 ? "" : `      <details class="more">
+${between}${older.length === 0 ? "" : `      <details class="more">
         <summary><span class="closed">Show ${older.length} more</span><span class="opened">Show fewer</span><span class="fresh" hidden>New</span></summary>
 ${older.join("\n")}
       </details>\n`}      </div>`;
@@ -136,12 +147,12 @@ export function homePage(site) {
     title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt) + pictureCredits(topics.map(({brief}) => brief.picture)),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
 ${headsUp(note)}    <div class="topics">
-${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
+${topics.map(({id, brief, now, blocks}) => `    <section class="topic" id="${id}">
       ${brief.picture ? `<div class="titled">
         <img class="banner" src="${art[id]}" width="1600" height="210" alt="${esc(brief.picture.alt)}">
         <h2>${esc(brief.name)}</h2>
       </div>` : `<h2>${esc(brief.name)}</h2>`}
-${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}
+${comingUp(now)}${renderBlocks(blocks.map((block) => renderBlock(block, blocks)), 3, storySoFar(now))}
     </section>`).join("\n")}
     </div>`,
   });

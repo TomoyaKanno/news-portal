@@ -293,6 +293,23 @@ if (await tabs("") !== 0) problems.push("home: the Science tab keeps its dot aft
   await page.close();
 }
 
+// "Coming up" shows the next date only, moves on when it has passed, and then goes.
+{
+  const topics = (await readdir(new URL("../topics", import.meta.url), {withFileTypes: true})).filter((entry) => entry.isDirectory()).map((entry) => entry.name);
+  const page = await browser.newPage();
+  for (const id of topics) {
+    const {coming_up: ahead} = JSON.parse(await readFile(new URL(`../topics/${id}/now.json`, import.meta.url), "utf8"));
+    for (const day of [...ahead.map(({until}) => until), "2099-01-01"]) {
+      await page.clock.setFixedTime(new Date(`${day}T12:00:00-05:00`));
+      await page.goto(origin);
+      const shown = await page.locator(`#${id} .ahead:visible`).evaluateAll((lines) => lines.map((line) => line.dataset.until));
+      const wanted = ahead.map(({until}) => until).filter((until) => until >= day).slice(0, 1);
+      if (shown.join() !== wanted.join()) problems.push(`home: on ${day}, ${id} shows "${shown.join()}" as coming up, not "${wanted.join()}"`);
+    }
+  }
+  await page.close();
+}
+
 // The two layouts. The lead story opens the first pick of each week, and the
 // choice is still there on the next visit.
 for (const scheme of ["light", "dark"]) {

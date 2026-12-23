@@ -10,7 +10,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - `src/papers.mjs` holds the rules for papers. Drafts come from `npm run papers`, so titles and links are never typed by hand.
 - One topic is one segment. Do not split a topic into several stories.
 - `src/content.mjs` is the one place that decides whether content is valid. Put new content rules there, with a test.
-- Published blocks are permanent. The only edit they can receive is a `correction`.
+- Published blocks are permanent. The only edit they can receive is a `correction`. `now.json` is the one part of a topic that is rewritten. "Coming up" shows the next known date only, and never one that has passed. "The story so far" rests on the blocks alone, so it can never say more than they do.
 - News pages are plain HTML and must read fully without scripts: marks, dots and the line from the weather note are extras. Keep runtime dependencies at zero; fonts ship with the build.
 - The weather page is the one exception: it reads the National Weather Service in the visitor's browser, so it is never stale. `src/weather.js` turns that data into what the page shows, and is pure and tested. Warnings are shown exactly as issued.
 - The weather is one card: the city, any official warnings, the note, then the day. In the hours, the temperatures stand higher or lower as they rise and fall, and bars show the chance of rain or snow. On a dry day a sentence replaces the bars.

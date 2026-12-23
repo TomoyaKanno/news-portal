@@ -1,0 +1,50 @@
+{
+  "story": {
+    "written_on": "2026-12-22",
+    "text": "Both companies are struggling to build jets as fast as they planned. Boeing has had good news: the 737 MAX 10 is approved, China is buying again, and it won the Navy’s next fighter. But building more 737s has slipped into 2027, and an engine problem has pushed the giant 777X out of its main customers’ 2027 plans. Airbus is short of engines for the A320, its best seller. As of December 21 it still needed about 90 deliveries to reach its 2026 goal. Its joint fighter with Dassault has collapsed.",
+    "rests_on": [
+      "2026-12-20-777x-dropped-from-2027-plans",
+      "2026-11-24-china-orders-50-jets",
+      "2026-10-27-737-ramp-slips",
+      "2026-10-20-737-max-10-approved",
+      "2026-09-29-navy-fighter",
+      "2026-06-08-airbus-joint-fighter-ends",
+      "2026-02-19-airbus-a320-plan-slips"
+    ]
+  },
+  "coming_up": [
+    {
+      "when": "Early January",
+      "until": "2027-01-15",
+      "what": "Airbus should say whether it reached about 870 deliveries in 2026",
+      "source": {
+        "publisher": "Aktiencheck",
+        "title": "Airbus Share at 207 Euros: 161 Jets Still Missing",
+        "url": "https://aktiencheck.de/en/artikel/airbus-aktie-bei-207-euro-161-jets-fehlen-noch-schafft-airbus-den-rekordsprung",
+        "date": "2026-12-22"
+      }
+    },
+    {
+      "when": "Late January",
+      "until": "2027-01-31",
+      "what": "Boeing is expected to report its 2026 results",
+      "source": {
+        "publisher": "Capital Markets Elite Group",
+        "title": "Boeing Earnings Date: Q4 2026 Time, Results and Expected Move",
+        "url": "https://www.cmelitegroup.com/knowledge-hub/boeing-earnings-date/",
+        "date": "2026-11-26"
+      }
+    },
+    {
+      "when": "February 18",
+      "until": "2027-02-18",
+      "what": "Airbus reports its 2026 results",
+      "source": {
+        "publisher": "Airbus",
+        "title": "Investors: events calendar",
+        "url": "https://www.airbus.com/en/investors/upcoming-events-presentations",
+        "date": "2026-12-22"
+      }
+    }
+  ]
+}

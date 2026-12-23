@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, briefProblems, logProblems, sharedNameProblems} from "../src/content.mjs";
+import {blockProblems, briefProblems, logProblems, nowProblems, sharedNameProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/render.mjs";
 
@@ -136,4 +136,27 @@ test("a topic's picture says whose photos it is made from", () => {
   assert.match(problems({credits: [credit]}), /alt text/);
   assert.match(problems({alt: "A plane"}), /needs its credits/);
   assert.match(problems({alt: "A plane", credits: [{...credit, license_url: undefined}]}), /each picture credit/);
+});
+
+test("the story so far rests on the blocks, and is never older than the newest", () => {
+  const blocks = [{id: "2027-01-04-first-order", added_on: "2027-01-05"}];
+  const now = (story = {}, coming_up = []) => ({story: {text: "Things stand here.", written_on: "2027-01-05", rests_on: ["2027-01-04-first-order"], ...story}, coming_up});
+  const problems = (...changes) => nowProblems(now(...changes), blocks, "2027-01-06").join();
+  assert.equal(problems(), "");
+  assert.match(problems({written_on: "2027-01-04"}), /a block was added after the story was written/);
+  assert.match(problems({written_on: "2027-01-07"}), /not in the future/);
+  assert.match(problems({rests_on: ["2027-01-01-missing"]}), /not a block of this topic/);
+  assert.match(problems({text: "word ".repeat(96).trim()}), /longer than 95 words/);
+});
+
+test("a date that is coming up is short, sourced and in order", () => {
+  const blocks = [{id: "2027-01-04-first-order", added_on: "2027-01-05"}];
+  const date = (changes = {}) => ({when: "January 27", until: "2027-01-27", what: "Boeing reports its results", source: source("https://example.com/calendar"), ...changes});
+  const problems = (...dates) => nowProblems({story: {text: "Here.", written_on: "2027-01-05", rests_on: ["2027-01-04-first-order"]}, coming_up: dates}, blocks, "2027-01-06").join();
+  assert.equal(problems(date(), date({until: "2027-02-18"})), "");
+  assert.equal(problems(date({until: "2027-01-01"})), ""); // one that has passed is skipped, so a late run still publishes
+  assert.match(problems(date({until: "2027-02-18"}), date()), /out of order/);
+  assert.match(problems(date({what: "Boeing reports its results."})), /no period/);
+  assert.match(problems(date({source: undefined})), /needs a source/);
+  assert.match(problems(date(), date(), date(), date()), /at most three/);
 });
