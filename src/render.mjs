@@ -161,7 +161,7 @@ export function sciencePage({science, art}) {
     body: `    <h1 class="sr">Science</h1>
     <p class="lead">${about}</p>
 ${journals.map(({journal, days}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
-      <h2><img class="banner" src="../${art[journal]}" width="1600" height="600" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
+      <h2><img class="banner" src="../${art[journal]}" width="1600" height="420" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
       <p class="issue"><a href="${issueOf(journal)}">See the current issue and its cover</a></p>
 ${renderBlocks(days.map(renderDay))}
     </section>`).join("\n")}`,

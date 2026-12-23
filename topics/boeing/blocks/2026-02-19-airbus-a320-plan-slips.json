@@ -1,0 +1,69 @@
+{
+  "happened_on": "2026-02-19",
+  "added_on": "2026-12-22",
+  "headline": "Airbus can’t get enough engines, so its plan to build more A320s slips",
+  "edit": {
+    "subject": "A320-family jets built each month by the end of 2027",
+    "was": "75",
+    "now": "70 to 75",
+    "sources": [
+      "quilter",
+      "release"
+    ]
+  },
+  "body": [
+    {
+      "text": "The A320 family is Airbus’s best seller. The company blamed Pratt & Whitney, which makes engines for it, for not committing to the number Airbus had ordered. Chief executive Guillaume Faury said he was “very frustrated” that more engines were going to jets already in service.",
+      "sources": [
+        "release",
+        "runwaygirl"
+      ]
+    },
+    {
+      "text": "Airbus still aimed to deliver around 870 aircraft of all kinds in 2026, which would be its most in a year. It had handed over 709 by the end of November. As of December 21 it still needed about 90 more, as many as it delivered in all of November.",
+      "sources": [
+        "airjournal",
+        "november",
+        "quartz"
+      ]
+    }
+  ],
+  "sources": {
+    "release": {
+      "publisher": "Airbus results, via Air Cargo Week",
+      "title": "Airbus lifts 2026 targets",
+      "url": "https://aircargoweek.com/airbus-lifts-2026-targets/",
+      "date": "2026-02-19"
+    },
+    "quilter": {
+      "publisher": "Quilter Cheviot",
+      "title": "Airbus posts solid Q4 results, but aircraft delivery target disappoints",
+      "url": "https://media.quilter.com/search/2026/airbus-posts-solid-q4-results-but-aircraft-delivery-target-disappoints/",
+      "date": "2026-02-19"
+    },
+    "runwaygirl": {
+      "publisher": "Runway Girl Network",
+      "title": "Airbus vents frustration at GTF engine",
+      "url": "https://runwaygirlnetwork.com/2026/02/airbus-vents-frustration-at-gtf-engine/",
+      "date": "2026-02-27"
+    },
+    "airjournal": {
+      "publisher": "Air Journal",
+      "title": "Airbus: record results in 2025 and a target of 870 aircraft in 2026",
+      "url": "https://www.air-journal.fr/en/2026-02-19-airbus-record-results-in-2025-and-a-target-of-870-aircraft-in-2026-under-pressure-from-the-gtf-engines-5284215.html",
+      "date": "2026-02-19"
+    },
+    "november": {
+      "publisher": "Aerospace Global News",
+      "title": "Airbus needs a record December to hit its 2026 delivery target",
+      "url": "https://aerospaceglobalnews.com/news/airbus-november-2026-orders-deliveries/",
+      "date": "2026-12-07"
+    },
+    "quartz": {
+      "publisher": "Quartz, citing Bloomberg",
+      "title": "Airbus needs about 90 planes in 10 days to meet 2026 delivery goal",
+      "url": "https://qz.com/airbus-90-planes-10-days-2026-delivery-target-122226",
+      "date": "2026-12-22"
+    }
+  }
+}

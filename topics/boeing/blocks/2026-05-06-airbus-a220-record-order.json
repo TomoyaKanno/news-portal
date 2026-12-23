@@ -1,0 +1,34 @@
+{
+  "happened_on": "2026-05-06",
+  "added_on": "2026-12-22",
+  "headline": "AirAsia orders 150 of Airbus’s smallest jet, the model’s biggest order yet",
+  "body": [
+    {
+      "text": "The Malaysian budget airline agreed to buy 150 of the A220-300 at a list price of about $19 billion. It had never flown the A220, and will be the first to fit 160 seats in it.",
+      "sources": [
+        "ap",
+        "geeks"
+      ]
+    },
+    {
+      "text": "The deal took total orders for the A220 past 1,000.",
+      "sources": [
+        "geeks"
+      ]
+    }
+  ],
+  "sources": {
+    "ap": {
+      "publisher": "Associated Press, via WRAL",
+      "title": "AirAsia bets big on efficiency with order for 150 Airbus A220 jets listed for $19 billion",
+      "url": "https://www.wral.com/news/ap/8b025-airasia-bets-big-on-efficiency-with-order-for-150-airbus-a220-jets-listed-for-19-billion/",
+      "date": "2026-05-07"
+    },
+    "geeks": {
+      "publisher": "AirlineGeeks",
+      "title": "AirAsia Places Largest-Ever Order for A220",
+      "url": "https://airlinegeeks.com/2026/05/07/airasia-places-largest-ever-order-for-a220/",
+      "date": "2026-05-07"
+    }
+  }
+}

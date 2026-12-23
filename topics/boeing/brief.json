@@ -1,21 +1,33 @@
 {
   "id": "boeing",
-  "name": "Boeing",
-  "about": "America’s biggest planemaker, trying to build more jets after years of safety and production trouble.",
+  "name": "Boeing and Airbus",
+  "about": "The two rivals that build most of the world’s airliners, and a good share of its military aircraft.",
   "adds_a_block": [
-    "A delayed aircraft is approved by regulators, or its approval or first delivery date moves, above all the 777X",
-    "The pace of 737 or 787 production is raised, held back or capped, or a yearly delivery target is dropped",
-    "A fatal accident, a grounding or an official finding points to how Boeing designs or builds aircraft",
-    "A major defense contract is won, lost or cancelled",
+    "A delayed aircraft is approved by regulators, or its approval or first delivery date moves, such as Boeing’s 777X or Airbus’s A350 freighter",
+    "A new airliner, or a new version of one, is formally launched or cancelled",
+    "The pace of 737, 787, A320 or A350 production is raised, held back or capped, or a yearly delivery target is met, missed or changed",
+    "A fatal accident, a grounding, an official finding or a court ruling points to how either company designs or builds aircraft",
+    "A major defense or space contract is won, lost or cancelled, or a joint project or merger is signed or falls apart",
     "An order stands out by its size, or reopens a market that was closed",
     "Large job cuts, a strike, a change of chief executive, a major loss or a government settlement"
   ],
   "leaves_it_alone": [
     "Ordinary airline orders and options, however many are announced at an air show",
-    "Monthly delivery counts that fit what a block already says",
-    "Incidents on Boeing aircraft with no sign that design or manufacturing was to blame",
+    "Monthly delivery counts that fit what a block already says, and monthly comparisons of the two companies",
+    "Plans to decide something later, such as whether to launch a new version",
+    "Incidents on either company’s aircraft with no sign that design or manufacturing was to blame",
     "Share price moves, analyst ratings and law firms advertising class actions",
     "Extra detail or reaction on something a block already tells"
   ],
-  "searches": ["Boeing news", "Boeing 737 production FAA", "Boeing 777X certification", "Boeing defense contract", "Boeing NTSB investigation"]
+  "searches": [
+    "Boeing news",
+    "Boeing 737 production FAA",
+    "Boeing 777X certification",
+    "Boeing defense contract",
+    "Airbus news",
+    "Airbus A320 production engines deliveries",
+    "Airbus A220 A350 new version launch",
+    "Airbus defence space contract merger",
+    "Boeing Airbus accident investigation"
+  ]
 }

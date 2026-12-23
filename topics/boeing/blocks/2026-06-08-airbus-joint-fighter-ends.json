@@ -1,0 +1,47 @@
+{
+  "happened_on": "2026-06-08",
+  "added_on": "2026-12-22",
+  "headline": "Europe’s joint fighter jet collapses after Airbus and Dassault fail to agree",
+  "body": [
+    {
+      "text": "Germany and France gave up on building a shared fighter, the main part of a defense program called FCAS. Airbus and France’s Dassault could not settle who would lead or how to divide the work. The rest of the program, which links aircraft, drones and data, was meant to carry on.",
+      "sources": [
+        "industry",
+        "flight"
+      ]
+    },
+    {
+      "text": "Three days later Airbus launched a group of German and Spanish companies, called Team Gen 6, to design a fighter without France. As of mid-October no government had given it a contract.",
+      "sources": [
+        "janes",
+        "lima"
+      ]
+    }
+  ],
+  "sources": {
+    "industry": {
+      "publisher": "Defence Industry Europe",
+      "title": "Germany and France move to end joint FCAS fighter project while keeping wider European system-of-systems work",
+      "url": "https://defence-industry.eu/germany-and-france-move-to-end-joint-fcas-fighter-project-while-keeping-wider-european-system-of-systems-work/",
+      "date": "2026-06-08"
+    },
+    "flight": {
+      "publisher": "FlightGlobal",
+      "title": "FCAS industrial spat causes termination of Europe’s New Generation Fighter project",
+      "url": "https://www.flightglobal.com/defence/2026/06/fcas-industrial-spat-causes-termination-of-europes-new-generation-fighter-project/",
+      "date": "2026-06-09"
+    },
+    "janes": {
+      "publisher": "Janes",
+      "title": "ILA 2026: Airbus launches Team Gen 6 following NGF collapse",
+      "url": "https://www.janes.com/defence-intelligence-insights/defence-news/air/ila-2026-airbus-launches-team-gen-6-following-ngf-collapse",
+      "date": "2026-06-11"
+    },
+    "lima": {
+      "publisher": "Groupe Lima",
+      "title": "FCAS: the joint fighter abandoned, three paths open",
+      "url": "https://www.limagroupe.com/en/blog/fcas-european-fighter-breakup/",
+      "date": "2026-10-19"
+    }
+  }
+}

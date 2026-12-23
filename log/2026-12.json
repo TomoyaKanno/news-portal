@@ -165,5 +165,31 @@
       "outcome": "written",
       "note": "Yellow. The storm will disrupt Christmas Eve travel and may flood low roads, but forecasters expect mostly minor flooding in the city and Wednesday is still open for travel."
     }
+  },
+  {
+    "checked_at": "2026-12-22T20:32:36-05:00",
+    "topics": {
+      "boeing": {
+        "outcome": "added",
+        "note": "Airbus joined this topic, so its five biggest developments of 2026 were added at once.",
+        "set_aside": [
+          {
+            "title": "Airbus has about 90 jets to deliver in the last ten days of 2026",
+            "url": "https://qz.com/airbus-90-planes-10-days-2026-delivery-target-122226",
+            "reason": "The year is not over. Whether it met its target of around 870 will deserve a block."
+          },
+          {
+            "title": "Airbus plans to launch longer versions of the A220 and A350 within about a year",
+            "url": "https://www.aviationshop.com/blogs/news/airbus-says-it-plans-to-launch-stretched-a220-and-a350-models-within-about-12-months",
+            "reason": "A plan to decide. A formal launch would be a block."
+          },
+          {
+            "title": "France urges quick EU approval of the Airbus, Thales and Leonardo satellite merger",
+            "url": "https://www.usnews.com/news/top-news/articles/2026-12-15/france-urges-swift-eu-approval-of-bromo-satellite-project",
+            "reason": "Reports disagree on whether the final deal is signed, and the EU has not approved it."
+          }
+        ]
+      }
+    }
   }
 ]

@@ -1,0 +1,40 @@
+{
+  "happened_on": "2026-04-29",
+  "added_on": "2026-12-22",
+  "headline": "Chinese airlines order 137 more Airbus jets while Boeing waits for a deal",
+  "body": [
+    {
+      "text": "China Southern and its subsidiary Xiamen Airlines agreed to buy 137 of the A320neo family at a list price of about $21.4 billion, though airlines usually pay less than that. The jets would arrive from 2028 to 2032.",
+      "sources": [
+        "aerotime"
+      ]
+    },
+    {
+      "text": "Four other Chinese airlines had ordered 216 Airbus jets since late December, so this made more than 350 in four months. Boeing was still hoping for a big Chinese order of its own.",
+      "sources": [
+        "xinhua",
+        "scmp"
+      ]
+    }
+  ],
+  "sources": {
+    "aerotime": {
+      "publisher": "AeroTime",
+      "title": "China Southern, Xiamen to buy 137 Airbus A320neo jets in $21.4B deal",
+      "url": "https://www.aerotime.aero/articles/china-southern-xiamen-airbus-a320neo-order",
+      "date": "2026-04-29"
+    },
+    "xinhua": {
+      "publisher": "Xinhua, via the Hunan government",
+      "title": "Airbus lands fresh China order",
+      "url": "https://enghunan.gov.cn/hneng/News/Text_News/202605/t20260504_33969283.html",
+      "date": "2026-05-04"
+    },
+    "scmp": {
+      "publisher": "South China Morning Post",
+      "title": "China Southern Airlines orders Airbus jets worth US$21b as Boeing deal remains rumour",
+      "url": "https://www.scmp.com/economy/china-economy/article/3351900/china-southern-airlines-orders-airbus-jets-worth-us21b-boeing-deal-remains-rumour",
+      "date": "2026-04-29"
+    }
+  }
+}

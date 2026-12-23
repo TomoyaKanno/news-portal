@@ -1,0 +1,46 @@
+{
+  "happened_on": "2026-05-21",
+  "added_on": "2026-12-22",
+  "headline": "Airbus and Air France are found guilty over the 2009 crash that killed 228",
+  "body": [
+    {
+      "text": "A Paris appeals court convicted both companies of manslaughter over Air France Flight 447, an Airbus A330 that fell into the Atlantic on its way from Rio de Janeiro to Paris. A lower court had cleared them in 2023.",
+      "sources": [
+        "aljazeera"
+      ]
+    },
+    {
+      "text": "The judges said Airbus had underestimated how serious the problems with the jet’s sensors were, and had not properly informed the crews who flew it.",
+      "sources": [
+        "dawn"
+      ]
+    },
+    {
+      "text": "Each company was fined €225,000, the most the law allows. Airbus said it would appeal to France’s highest court.",
+      "sources": [
+        "dawn",
+        "airbus"
+      ]
+    }
+  ],
+  "sources": {
+    "aljazeera": {
+      "publisher": "Al Jazeera",
+      "title": "French court finds Airbus, Air France guilty of manslaughter in 2009 crash",
+      "url": "https://www.aljazeera.com/news/2026/5/21/french-court-finds-airbus-air-france-guilty-of-manslaughter-in-2009-crash",
+      "date": "2026-05-21"
+    },
+    "dawn": {
+      "publisher": "AFP, via Dawn",
+      "title": "Air France, Airbus convicted of manslaughter in 2009 crash",
+      "url": "https://www.dawn.com/news/2002155",
+      "date": "2026-05-22"
+    },
+    "airbus": {
+      "publisher": "Airbus",
+      "title": "AF447 Flight: Airbus to lodge appeal with the Court of Cassation",
+      "url": "https://www.airbus.com/en/newsroom/press-releases/2026-05-af447-flight-airbus-to-lodge-appeal-with-the-court-of-cassation-following-paris-court-of-appeal",
+      "date": "2026-05-21"
+    }
+  }
+}
