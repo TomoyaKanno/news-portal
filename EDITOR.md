@@ -79,7 +79,7 @@ The Science page has a section for each of three journals, the main *Nature*, *S
 5. **Fill in each pick.**
    - `line` is what the reader sees without tapping, 70 characters at most and no period. Say what was found, in plain words, as a headline would. It must make sense on its own, and it must not claim more than the paper does.
    - `summary` is one sentence of at most 30 words, written from the abstract, never from the title alone. It appears under the line, so add to it instead of repeating it. Use words a curious person outside the field would use, and name the method when it is the reason you chose the paper. Say so when it was only seen in mice, in a model or under extreme conditions. No hype and no "groundbreaking".
-   - `author` is the first author. `lab` is the last author, who usually runs the lab. Remove `lab` when the first author leads the work or the two are at different institutions. `org` is the first author's institution, by its everyday name.
+   - `author` is the first author. `lab` is the last author, who usually runs the lab. If they work at a different institution from the first author, add it as `lab_org`. Remove `lab` when the first author leads the work. `org` is the first author's institution, by its everyday name.
 
 A paper is never removed once listed. If a line or summary was wrong, correct it in place and say so in the log.
 

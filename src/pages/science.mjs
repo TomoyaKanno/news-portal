@@ -6,7 +6,9 @@ const WEEKS = 12; // for each journal; older ones stay in the repository
 // PubMed writes H_2_O and ^13^C for lowered and raised characters.
 const scientific = (text) => esc(text).replace(/_([^_\s]+)_/g, "<sub>$1</sub>").replace(/\^([^^\s]+)\^/g, "<sup>$1</sup>");
 const paperLink = ({doi, title}) => `<a href="https://doi.org/${esc(doi)}">${scientific(title)}</a>`;
-const byline = ({author, lab, org}) => esc([author, lab && `${lab} lab`, org].filter(Boolean).join(", "));
+const byline = ({author, lab, lab_org: labOrg, org}) => esc(labOrg
+  ? `${author}, ${org}; ${lab} lab, ${labOrg}`
+  : [author, lab && `${lab} lab`, org].filter(Boolean).join(", "));
 
 // One line says what was found. The paper itself is a tap away.
 const pickItem = (paper) => `          <li><details class="pick" data-mark="${esc(paper.doi)}">
@@ -65,7 +67,7 @@ export function sciencePage(site) {
     title: "Science",
     description: "The five papers most worth knowing about each week in Nature, Science and Cell.",
     footer: `${checkedLine(site.science.checkedAt)}
-    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author, the last author’s lab when both work at the same place, and the first author’s institution. News, comments, reviews and sister journals are left out.</p>
+    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author and the lab of the last author, with both institutions when they differ. News, comments, reviews and sister journals are left out.</p>
     <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>

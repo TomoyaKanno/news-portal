@@ -102,6 +102,13 @@ test("a draft paper cannot be published, and a finished one can", () => {
   assert.match(paperProblems(week(paper()), "2027-01-05").join(), /in the future/);
 });
 
+test("a lab at another institution names it, and one at the same does not", () => {
+  const problems = (changes) => paperProblems(week(paper(changes)), "2027-01-07").join();
+  assert.equal(problems({lab_org: "B University"}), "");
+  assert.match(problems({lab_org: "A University"}), /same as org/);
+  assert.match(problems({lab: undefined, lab_org: "B University"}), /without a lab/);
+});
+
 test("weeks run Monday to Sunday, and a paper sits in its own", () => {
   assert.equal(weekOf("2027-01-04"), "2027-01-04");
   assert.equal(weekOf("2027-01-10"), "2027-01-04");

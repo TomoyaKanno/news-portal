@@ -43,10 +43,11 @@ export function paperProblems({journal, week, picks, others}, today) {
     need(isText(title), `${doi} needs a title`);
     need(isDate(date) && weekOf(date) === week && date <= today, `${doi} needs the day it came out, in the week of ${week} and not in the future`);
   }
-  for (const {doi, line, author, lab, org, summary} of picks ?? []) {
+  for (const {doi, line, author, lab, lab_org: labOrg, org, summary} of picks ?? []) {
     need(isText(line) && line.length <= LONGEST_LINE && !/[.]$/.test(line), `${doi} needs a line of at most ${LONGEST_LINE} characters, with no period`);
     need(isText(author) && isText(org), `${doi} needs an author and an organization`);
     need(lab === undefined || (isText(lab) && lab !== author), `${doi} has a lab that is empty or the same as the author; leave it out`);
+    need(labOrg === undefined || (lab && isText(labOrg) && labOrg !== org), `${doi} has a lab_org without a lab, or the same as org; leave it out`);
     need(isText(summary) && summary.split(/\s+/).length <= LONGEST_SUMMARY && /[.?]$/.test(summary), `${doi} needs a one-sentence summary of at most ${LONGEST_SUMMARY} words`);
   }
   return problems;

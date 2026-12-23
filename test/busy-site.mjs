@@ -43,7 +43,7 @@ const crowded = [
 const tongueTwister = [block(3, "long-words", {headline: "Donaudampfschifffahrtsgesellschaft und Rindfleischetikettierungsgesetz"})];
 
 const paper = (doi, date, more = {}) => ({doi, title: "Trapping CO_2_ with ^13^C-labelled frameworks in unusually long and hyphenated-everything conditions", author: "Maximiliane Schwarzenegger-Leutheusser", lab: "Aikaterini Papadopoulou-Konstantinidis", date, ...more});
-const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), org: "The University of Texas MD Anderson Cancer Center", summary: sentence(30)});
+const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), org: "The University of Texas MD Anderson Cancer Center", lab_org: "Max Planck Institute for Evolutionary Anthropology", summary: sentence(30)});
 const week = (journal, doi, monday, picks, others) => ({
   journal, week: monday,
   picks: Array.from({length: picks}, (_, i) => pick(doi(monday, i), monday)),
