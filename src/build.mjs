@@ -12,13 +12,13 @@ import {JOURNAL_NAMES} from "./papers.mjs";
 
 const SITE_URL = process.env.SITE_URL ?? "https://tomoyakanno.github.io/news-portal/";
 const own = (file) => fileURLToPath(new URL(file, import.meta.url));
-const font = (file) => own(`../node_modules/@fontsource-variable/${file}`);
+const font = (file) => own(`../node_modules/${file}`);
 
 const PAGES = {"index.html": newsPage, "science/index.html": sciencePage, "weather/index.html": weatherPage, "log/index.html": logPage};
 const ASSETS = ["site.css", "nav.js", "site.js", "weather.js", "weather-page.js"];
 const FILES = {
   "icon.svg": own("site/icon.svg"), "icon-180.png": own("site/icon-180.png"), "icon-512.png": own("site/icon-512.png"),
-  "fonts/archivo.woff2": font("archivo/files/archivo-latin-wdth-normal.woff2"), "fonts/literata.woff2": font("literata/files/literata-latin-wght-normal.woff2"),
+  "fonts/archivo.woff2": font("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"), "fonts/literata.woff2": font("@fontsource/literata/files/literata-latin-400-normal.woff2"),
 };
 // Added to a phone's home screen, the site opens like an app.
 const APP = {
@@ -35,7 +35,7 @@ export async function buildSite({topics, science, log, note}, out) {
   const files = {...FILES};
   const art = {};
   for (const name of pictures) {
-    const file = `art/${name.toLowerCase()}.webp`;
+    const file = `art/${name.toLowerCase()}.avif`;
     files[file] = own(`site/${file}`);
     art[name] = `${file}?v=${stamp(await readFile(files[file]))}`;
   }

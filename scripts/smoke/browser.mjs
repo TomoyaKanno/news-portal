@@ -5,7 +5,7 @@ import {createServer} from "node:http";
 import path from "node:path";
 import {QUIET} from "../../test/weather-fixture.mjs";
 
-const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json", ".xml": "application/xml"};
+const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".avif": "image/avif", ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json", ".xml": "application/xml"};
 const PREFIX = "/news-portal/"; // a subfolder, as on GitHub Pages, so root-relative links fail here too
 
 export async function serve(folder) {

@@ -74,9 +74,11 @@ async function load() {
   $("weather").dataset.state = "loading";
   try {
     const now = Date.now();
-    const {properties: place} = await get(`${API}/points/${PLACE}`);
+    const place = get(`${API}/points/${PLACE}`);
     const [forecast, hourly, alerts] = await Promise.all([
-      get(`${place.forecast}?units=si`), get(`${place.forecastHourly}?units=si`), get(`${API}/alerts/active?point=${PLACE}`),
+      place.then(({properties}) => get(`${properties.forecast}?units=si`)),
+      place.then(({properties}) => get(`${properties.forecastHourly}?units=si`)),
+      get(`${API}/alerts/active?point=${PLACE}`),
     ]);
     const official = warnings(alerts, now);
     showWarnings(official);

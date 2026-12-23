@@ -81,7 +81,7 @@ function tab(site, page, root, [href, label]) {
 const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; manifest-src 'self'; connect-src https://api.weather.gov; base-uri 'none'; form-action 'none'";
 
 // `page` is the page's own folder, such as "science/", or "" for the front page.
-export function frame(site, page, {title, description, body, footer, scripts = ["site.js"]}) {
+export function frame(site, page, {title, description, body, footer, scripts = ["site.js"], ahead = ""}) {
   const root = page === "" ? "" : "../";
   const others = TABS.some(([href]) => href === page) ? TABS.filter(([href]) => href !== page) : [];
   return `<!doctype html>
@@ -104,9 +104,9 @@ export function frame(site, page, {title, description, body, footer, scripts = [
   <link rel="manifest" href="${root}app.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="${SITE}" href="${root}feed.xml">
   <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
   <link rel="stylesheet" href="${root}site.css">
-${["nav.js", ...scripts].map((file) => `  <script type="module" src="${root}${file}"></script>`).join("\n")}
+${ahead}${["nav.js", ...scripts].map((file) => `  <script type="module" src="${root}${file}"></script>`).join("\n")}
 </head>
 <body>
   <header class="masthead">

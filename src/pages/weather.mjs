@@ -17,6 +17,7 @@ export const weatherPage = (site) => frame(site, "weather/", {
   title: "Weather",
   description: "Today in Philadelphia, and anything worth knowing about in the coming days.",
   scripts: ["weather-page.js"],
+  ahead: `  <link rel="modulepreload" href="../weather.js">\n  <link rel="preconnect" href="https://api.weather.gov" crossorigin>\n`,
   body: `    <div class="weather" id="weather" data-state="loading">
       ${titled(1, "Philadelphia", SKYLINE, `../${site.art.Philadelphia}`)}
       <div id="warnings"></div>

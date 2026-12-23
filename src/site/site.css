@@ -2,7 +2,7 @@
    It is never used for anything else. The dots under the name are the
    proofreader's sign for "let it stand". */
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
-@font-face { font-family: Literata; src: url(fonts/literata.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: Literata; src: url(fonts/literata.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 
 :root {
   color-scheme: light dark;
@@ -177,6 +177,7 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .weather { --pad: 1rem; margin-top: .5rem; border: 1px solid var(--edge); border-radius: .5rem; }
 .weather .titled { margin: 0; }
 .weather[data-state="loading"] :is(.ready, .failed), .weather[data-state="failed"] :is(.ready, .loading), .weather[data-state="ready"] :is(.loading, .failed) { display: none; }
+.weather[data-state="loading"] .today { min-height: 31rem; } /* about what is coming, so nothing below it jumps */
 .weather h2 { font-size: 1.25rem; font-weight: 700; }
 .weather .today { padding: 1.1rem var(--pad) 1.3rem; }
 .weather .note { padding: .85rem var(--pad) .95rem; background: var(--level-paper); color: var(--level); }
