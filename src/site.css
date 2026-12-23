@@ -32,6 +32,7 @@ summary { cursor: pointer; }
   :root { interpolate-size: allow-keywords; }
   details::details-content { height: 0; overflow: clip; transition: height .22s ease, content-visibility .22s allow-discrete; }
   details[open]::details-content { height: auto; }
+  .instant details::details-content { transition: none; }
 }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 

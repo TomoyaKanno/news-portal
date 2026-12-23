@@ -81,9 +81,12 @@ const openTarget = () => {
   const target = document.getElementById(location.hash.slice(1));
   if (!target?.matches(".block")) return;
   const more = target.closest(".more");
+  // No unrolling here: the page must have its full height before it scrolls.
+  document.documentElement.classList.add("instant");
   if (more) more.open = true;
   target.open = true;
   target.scrollIntoView({block: "start"});
+  requestAnimationFrame(() => document.documentElement.classList.remove("instant"));
 };
 addEventListener("hashchange", openTarget);
 for (const link of document.querySelectorAll(".thread a")) link.addEventListener("click", () => setTimeout(openTarget));

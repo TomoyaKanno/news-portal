@@ -205,6 +205,8 @@ if (oldest) {
   await late.goto("about:blank");
   await late.goto(`${origin}#${oldest}`);
   if (await late.locator(`[id="${oldest}"][open]:visible`).count() !== 1) problems.push('home: a link to an older block does not open it behind "Show more"');
+  const at = await late.locator(`[id="${oldest}"]`).evaluate((block) => ({top: block.getBoundingClientRect().top, end: scrollY + innerHeight >= document.documentElement.scrollHeight - 2}));
+  if (Math.abs(at.top) > 20 && !at.end) problems.push(`home: a link to an older block lands ${Math.round(at.top)}px away from it`);
 }
 
 // A pick added since the last visit is marked for one visit, in the week that is
