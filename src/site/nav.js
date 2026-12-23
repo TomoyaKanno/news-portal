@@ -36,6 +36,8 @@ let looked = Date.now();
 document.addEventListener("visibilitychange", async () => {
   if (document.hidden || Date.now() - looked < 600_000) return;
   looked = Date.now();
-  const answer = await fetch(location.pathname, {method: "HEAD", cache: "no-cache"}).catch(() => null);
-  if (Date.parse(answer?.headers.get("last-modified")) > Date.parse(document.lastModified)) location.reload();
+  try {
+    const answer = await fetch(location.pathname, {cache: "no-cache"});
+    if (answer.ok && !(await answer.text()).includes(`data-edition="${document.documentElement.dataset.edition}"`)) location.reload();
+  } catch { /* offline: the old page is better than none */ }
 });

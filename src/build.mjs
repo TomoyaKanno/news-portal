@@ -47,8 +47,10 @@ export async function buildSite({topics, science, log, note}, out) {
   const version = stamp(...assets);
   const versioned = (text) => ASSETS.reduce((result, file) => result.replaceAll(`${file}"`, `${file}?v=${version}"`), text);
 
+  // Each page carries a stamp of its contents, so an open one can tell when it is old.
+  const edition = (text) => text.replace("<html ", `<html data-edition="${stamp(text)}" `);
   const texts = {
-    ...Object.fromEntries(Object.entries(PAGES).map(([file, page]) => [file, versioned(page(site))])),
+    ...Object.fromEntries(Object.entries(PAGES).map(([file, page]) => [file, edition(versioned(page(site)))])),
     ...Object.fromEntries(ASSETS.map((file, i) => [file, versioned(assets[i])])),
     "feed.xml": feed(site, SITE_URL),
     "app.webmanifest": JSON.stringify(APP),
