@@ -3,6 +3,7 @@ import {test} from "node:test";
 import {blockProblems, briefProblems, logProblems, nowProblems, siteProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
+import {current, currentBlocks} from "../src/current.mjs";
 import {busySite, NOW} from "./busy-site.mjs";
 
 const ID = "2027-01-04-first-order";
@@ -56,7 +57,19 @@ test("the made-up site for the browser checks obeys the rules for real content",
 test("two topics cannot share the name of a block", () => {
   const site = busySite();
   site.topics.push({...site.topics.at(-1), id: "copy", brief: {...site.topics.at(-1).brief, id: "copy"}});
-  assert.match(siteProblems(site, NOW).join("\n"), /copy\/.*: four-stories has a block of this name too/);
+  assert.match(siteProblems(site, NOW).join("\n"), /copy\/.*: quiet has a block of this name too/);
+});
+
+test("stories leave after 90 days, but a quiet topic keeps its newest three", () => {
+  const left = Object.fromEntries(current(busySite()).topics.map(({id, blocks}) => [id, blocks.map((block) => block.id.slice(11))]));
+  assert.deepEqual(left.aviation, ["today", "yesterday", "story-9", "story-20", "story-41", "story-60", "story-75", "where-it-began"]);
+  assert.deepEqual(left.quiet, ["tidal-100", "tidal-130", "tidal-200"]);
+  const everyDay = Array.from({length: 40}, (_, i) => ({happened_on: new Date(Date.parse("2027-03-10") - i * 86_400_000).toISOString().slice(0, 10)}));
+  assert.equal(currentBlocks({blocks: everyDay, checkedAt: "2027-03-10T06:00:00-05:00"}).length, 10);
+});
+
+test("papers stay for four weeks", () => {
+  assert.deepEqual(current(busySite()).science.journals.map(({weeks}) => weeks.length), [4, 1, 0]);
 });
 
 test("a topic nobody could check is not published", () => {

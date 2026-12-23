@@ -217,6 +217,7 @@ summary { cursor: pointer; }
 .desk { padding-block: 1.5rem 1rem; max-width: 40rem; display: grid; gap: 2.25rem; }
 .desk h1 { font-size: 2.25rem; font-weight: 750; font-stretch: 88%; margin-bottom: .6rem; }
 .desk h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .85rem; }
+.desk section > p { margin-bottom: .85rem; }
 .desk h3 { font-size: 1rem; font-weight: 650; margin-block: 1rem .35rem; }
 .desk summary { font: 600 1rem/1.5 var(--head); padding-block: .2rem; }
 .desk section > details { border-top: 1px solid var(--rule); padding-block: .7rem; }

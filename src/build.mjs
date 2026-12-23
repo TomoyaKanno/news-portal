@@ -4,6 +4,7 @@ import {createHash} from "node:crypto";
 import {copyFile, mkdir, readFile, rm, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
+import {current} from "./current.mjs";
 import {logPage} from "./pages/log.mjs";
 import {feed, newsPage} from "./pages/news.mjs";
 import {sciencePage} from "./pages/science.mjs";
@@ -30,7 +31,8 @@ const APP = {
 // means a page never runs with a mix of old and new ones.
 const stamp = (...contents) => contents.reduce((hash, content) => hash.update(content), createHash("sha256")).digest("hex").slice(0, 10);
 
-export async function buildSite({topics, science, log, note}, out) {
+export async function buildSite(content, out) {
+  const {topics, science, log, note} = current(content);
   const pictures = [...JOURNAL_NAMES, "Philadelphia", ...topics.filter(({brief}) => brief.picture).map(({id}) => id)];
   const files = {...FILES};
   const art = {};

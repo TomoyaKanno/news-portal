@@ -5,6 +5,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 ## What must stay true
 
 - The blocks are the product. The morning run, the log and the code exist to serve them. Never add a feature that reports activity: "nothing changed" must not reach the reader as a message.
+- It is a dashboard, not an archive. `src/current.mjs` decides what is still on the page: stories for 90 days, ten at most and the newest three always, and papers for four weeks. What has left stays in the repository. Do not add an archive page.
 - One topic is one segment. Do not split it into several stories.
 - Published blocks are permanent. The only edit they can receive is a `correction`. `now.json` is the one part of a topic that is rewritten: "Coming up" shows the next known date and never one that has passed, and "The story so far" rests on the blocks alone, so it can never say more than they do.
 - The repository is public. Keep anything personal out of it, including what the reader works on: that is only in the scheduled task's own instructions. News comes from public web sources, never from the owner's email.

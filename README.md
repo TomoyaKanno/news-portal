@@ -2,7 +2,7 @@
 
 [Open the site](https://tomoyakanno.github.io/news-portal/)
 
-A news page for people who follow a few things closely and don't want a daily report about them. Each topic is one running list of major developments, collapsed to their headlines. The three newest are on show and older ones sit behind "Show more". A new one appears only when something meaningful happens.
+A news page for people who follow a few things closely and don't want a daily report about them. Each topic is one running list of major developments, collapsed to their headlines. The three newest are on show and the rest sit behind "Show more". A new one appears only when something meaningful happens, and it leaves again after 90 days.
 
 On a wide screen the topics stand side by side. A dot on a tab means something new is waiting there, and a "New" mark goes away once you have opened the story or the day after you saw its headline.
 
@@ -29,7 +29,7 @@ On a wide screen the topics stand side by side. A dot on a tab means something n
 | `src/` | The content rules, the templates in `src/pages/`, and in `src/site/` the styles, scripts and pictures the browser gets |
 | `scripts/`, `test/` | The commands below, the browser checks, and a made-up site they run on beside the real one |
 
-The blocks live on `main` next to the code, because every one is meant to be kept and read. The built site is never committed.
+The blocks live on `main` next to the code. All of them are kept there, also after they have left the page. The built site is never committed.
 
 ## Weather
 
@@ -48,6 +48,8 @@ If no fresh forecast could be read, there is no note that day. "The weather note
 **Too many blocks, or too few.** Edit `adds_a_block` and `leaves_it_alone` in the topic's brief.
 
 **Stop following something.** Delete its folder.
+
+**Keep stories longer, or let them go sooner.** Change the numbers at the top of `src/current.mjs`.
 
 ## Run it locally
 

@@ -6,4 +6,4 @@ import {loadContent} from "../src/content.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const {topics, science, checkedAt} = await buildSite(await loadContent(root), path.join(root, "dist"));
-console.log(`Built ${topics.map(({brief, blocks}) => `${brief.name} (${blocks.length} blocks)`).join(", ")}, ${science.total} papers, last checked ${checkedAt}`);
+console.log(`Built ${topics.map(({brief, blocks}) => `${brief.name} (${blocks.length} stories on the page)`).join(", ")}, ${science.total} papers in all, last checked ${checkedAt}`);

@@ -42,7 +42,7 @@ export const titled = (level, title, picture, address) => `<div class="titled">
       </div>`;
 
 // `blocks` are already markup. The newest are on show; the rest wait behind "Show more".
-export function blockList(blocks, shown, between = "") {
+export function blockList(blocks, shown = blocks.length, between = "") {
   const older = blocks.slice(shown);
   return `      <div class="blocks">
 ${blocks.slice(0, shown).join("\n")}

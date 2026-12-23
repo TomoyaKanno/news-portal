@@ -22,8 +22,7 @@ const started = Date.now();
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
 const temporary = await mkdtemp(path.join(tmpdir(), "stet-"));
-const content = busySite();
-await buildSite(content, temporary);
+const content = await buildSite(busySite(), temporary); // as readers get it, without what has aged out
 const checkedAt = Date.parse(/data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1]);
 
 const browser = await (engine === "chrome" ? playwright.chromium.launch({channel: "chrome"}) : playwright[engine].launch());

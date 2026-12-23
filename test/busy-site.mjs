@@ -25,7 +25,7 @@ const topic = (id, name, blocks, more = {}) => ({
   brief: {id, name, about: "A made-up topic.", adds_a_block: ["Something large"], leaves_it_alone: ["Something small"], searches: ["example"], ...(more.picture && {picture: more.picture})},
 });
 
-const first = block(200, "where-it-began");
+const first = block(90, "where-it-began"); // its last day on the page
 const crowded = [
   block(0, "today", {
     headline: cut("Regulators postpone the certification again after an inspection ", 90), follows: first.id,
@@ -37,8 +37,9 @@ const crowded = [
     added_on: TODAY, correction: {date: TODAY, text: "An earlier version gave the wrong number.", sources: ["b"]},
     sources: {a: source(daysAgo(1)), b: source(TODAY)},
   }),
-  ...[9, 20, 41, 60, 90, 120, 160].map((days) => block(days, `story-${days}`)),
+  ...[9, 20, 41, 60, 75].map((days) => block(days, `story-${days}`)),
   first,
+  ...[91, 160].map((days) => block(days, `gone-${days}`)),
 ];
 const tongueTwister = [block(3, "long-words", {headline: "Donaudampfschifffahrtsgesellschaft und Rindfleischetikettierungsgesetz"})];
 
@@ -62,6 +63,7 @@ export const busySite = () => ({
     topic("one-story", "Semiconductor export controls in Asia", tongueTwister),
     topic("two-stories", "Rail", [block(15, "second"), block(40, "earlier")], {now: now([block(15, "second")], [ahead(1, "A decision")])}),
     topic("four-stories", "Fusion", [4, 30, 31, 32].map((days) => block(days, `fusion-${days}`))),
+    topic("quiet", "Tidal power", [100, 130, 200, 300].map((days) => block(days, `tidal-${days}`))),
   ],
   science: {
     id: "science", checkedAt: written(6), total: 0,

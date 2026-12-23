@@ -1,8 +1,6 @@
 import {issueOf} from "../papers.mjs";
 import {blockList, checkedLine, esc, frame, shortDay, splitWeeks} from "./parts.mjs";
 
-const WEEKS = 12; // for each journal; older ones stay in the repository
-
 // PubMed writes H_2_O and ^13^C for lowered and raised characters.
 const scientific = (text) => esc(text).replace(/_([^_\s]+)_/g, "<sub>$1</sub>").replace(/\^([^^\s]+)\^/g, "<sup>$1</sup>");
 const paperLink = ({doi, title}) => `<a href="https://doi.org/${esc(doi)}">${scientific(title)}</a>`;
@@ -55,12 +53,12 @@ ${weekList(item)}
 const journalSection = (art) => ({journal, open, closed}, index) => `    <section class="topic" id="${journal.toLowerCase()}">
       <h2><img class="banner" src="../${art[journal]}" width="1600" height="210" alt="${journal}"${index ? ' loading="lazy"' : ""}></h2>
 ${open.map(openWeek).join("\n")}
-${closed.length === 0 ? "" : `${blockList(closed.map(closedWeek), 2)}\n`}      <p class="issue"><a href="${issueOf(journal)}">Current issue and cover</a></p>
+${closed.length === 0 ? "" : `${blockList(closed.map(closedWeek))}\n`}      <p class="issue"><a href="${issueOf(journal)}">Current issue and cover</a></p>
     </section>`;
 
 export function sciencePage(site) {
   const journals = site.science.journals.map(({journal, weeks}) => {
-    const [open, closed] = splitWeeks(weeks.slice(0, WEEKS));
+    const [open, closed] = splitWeeks(weeks);
     return {journal, open, closed};
   }).filter(({open}) => open.length > 0);
   return frame(site, "science/", {

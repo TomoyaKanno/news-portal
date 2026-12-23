@@ -1,3 +1,4 @@
+import {NEWEST} from "../current.mjs";
 import {blockList, day, esc, frame, newsFooter, pictureCredits, SITE, TAGLINE, titled} from "./parts.mjs";
 import {noteEnds} from "./weather.mjs";
 
@@ -53,7 +54,7 @@ export const newsPage = (site) => frame(site, "", {
 ${headsUp(site.note)}    <div class="topics">
 ${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic" id="${id}">
       ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2 class="plain">${esc(brief.name)}</h2>`}
-${comingUp(now)}${blockList(blocks.map((block) => renderBlock(block, blocks)), 3, storySoFar(now))}
+${comingUp(now)}${blockList(blocks.map((block) => renderBlock(block, blocks)), NEWEST, storySoFar(now))}
     </section>`).join("\n")}
     </div>`,
 });
