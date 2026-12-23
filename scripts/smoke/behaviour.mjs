@@ -88,11 +88,12 @@ export const behaviourChecks = (site) => {
       const session = await visit("model sign", PHONE);
       await session.open("");
       const lab = session.page.locator("#models .model").first();
-      const shows = (text) => session.page.waitForFunction((names) => document.querySelector(".slot canvas").dataset.shows === names, text, {timeout: 12_000}).catch(() => expect(false, `news: the sign never shows "${text}"`));
+      const shows = (text) => session.page.waitForFunction((names) => document.querySelector(".slot canvas").dataset.shows === names, text, {timeout: 15_000}).catch(() => expect(false, `news: the sign never shows "${text}"`));
       const [, ...others] = content.topics.find(({id}) => id === "models").blocks[0].models.map(({name}) => name);
       expect(await lab.locator("canvas").getAttribute("data-shows") === "", "news: the sign is lit before anyone sees it");
       await lab.scrollIntoViewIfNeeded();
-      for (const name of [others[0], others[1]]) await shows(name);
+      for (const name of [...others, others[0]]) await shows(name); // once around, and back to the first
+      await session.page.waitForTimeout(500); // for it to come to rest
       const lit = await lab.locator("canvas").evaluate((canvas) => {
         const {data} = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
         let [amber, green] = [0, 0];

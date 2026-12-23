@@ -17,10 +17,9 @@ const lettersOf = (text) => [...text].flatMap((character) => {
 const COLORS = {amber: "#ffb52e", green: "#74ff80"};
 const [UNLIT, PANEL] = ["#2d272b", "#110e12"];
 const [LEFT, RIGHT, EDGE, LINE] = [5, 6, 5, 13]; // dark lamps at the sides, above and below, and from one line to the next
-const GAP = 14; // between two models that pass through
-const SPEED = 95; // columns a second
-const EVERY = 1900; // one sign moves at a time, so there is only ever one thing to follow
-const REST = 4500; // how long a model stands still at least
+const NEAR = 7; // between a name and its number while they travel
+const GAP = 24; // between two models that travel
+const PAUSE = 1100; // after one sign has come to rest, before the next one starts
 
 const lineOf = (model) => {
   const [name, days] = [model.querySelector("strong"), model.querySelector("[data-since]")].map(({textContent: text}) => ({text, letters: lettersOf(text)}));
@@ -49,12 +48,11 @@ function makeSign(slot, lines, needs, still) {
   slot.append(canvas);
   const pen = canvas.getContext("2d");
   let all = still || lines.length < 2; // every model in sight, or one at a time
-  let at = still || lines.length < 2 ? 0 : -1; // dark until the reader arrives
-  let moved = 0;
-  let frame = 0;
+  let dark = !all; // until the reader arrives
+  let halt = () => {};
   let [size, columns, lamps, boards] = [1, 0, {}, {}];
 
-  // `places` says which line stands in which row, and how far to the right of its place.
+  // `places` says where the name and the number of a line stand: row and columns.
   const draw = (places) => {
     const rows = EDGE + 7 + EDGE + (all ? lines.length - 1 : 0) * LINE;
     const [width, height] = [columns * size, rows * size];
@@ -73,28 +71,34 @@ function makeSign(slot, lines, needs, still) {
       if (start + i < 0 || start + i >= columns) return;
       for (let bit = 0; bit < 8; bit++) if (lit >> bit & 1) pen.drawImage(lamps[color], (start + i - 1) * size, (EDGE + row * LINE + bit - 1) * size);
     });
-    for (const {line: {name, days}, row, shift} of places) {
-      write(name, LEFT + shift, row, "amber");
-      write(days, columns - RIGHT - days.length + shift, row, "green");
+    for (const {line, row, name, days} of places) {
+      write(line.name, name, row, "amber");
+      write(line.days, days, row, "green");
     }
+    canvas.dataset.shows = places.filter(({line, name}) => name >= 0 && name + line.name.length <= columns).map(({line}) => line.text).join(", ");
   };
-  const rest = () => {
-    const shown = all ? lines : lines.slice(at, at + 1);
-    draw(at < 0 ? [] : shown.map((line, row) => ({line, row, shift: 0})));
-    canvas.dataset.shows = at < 0 ? "" : shown.map(({text}) => text).join(", ");
-  };
-  const play = (length, placesAfter, speed = SPEED) => {
-    cancelAnimationFrame(frame);
+  const home = (line) => columns - RIGHT - line.days.length; // where its number rests
+  const rest = () => draw(dark ? [] : (all ? lines : lines.slice(0, 1)).map((line, row) => ({line, row, name: LEFT, days: home(line)})));
+  // A line that comes in from the right: its number stops first, and its name goes on to
+  // the left end.
+  const coming = (line, row, name) => ({line, row, name: Math.max(LEFT, name), days: Math.max(home(line), name + line.name.length + NEAR)});
+  // Moves by whole columns, the same number in every frame of a 60 or 120 Hz screen:
+  // lamps cannot do halves, and an uneven step is what makes a sign stutter.
+  const play = (length, step, placesAfter) => new Promise((done) => {
+    halt();
+    dark = false;
     const start = performance.now();
-    moved = start;
-    const step = (now) => {
-      const gone = Math.floor((Math.max(now, start) - start) / 1000 * speed);
-      if (gone >= length) return rest();
-      draw(placesAfter(gone));
-      frame = requestAnimationFrame(step);
+    let steps = 0;
+    let frame = 0;
+    halt = () => { cancelAnimationFrame(frame); done(); };
+    const next = (now) => {
+      steps += Math.max(0, Math.floor((now - start) * .06 - steps + .25));
+      if (steps * step >= length) { rest(); return done(); }
+      draw(placesAfter(steps * step));
+      frame = requestAnimationFrame(next);
     };
-    step(start);
-  };
+    next(start);
+  });
   let fitted = 0;
   const fit = () => {
     const width = slot.clientWidth * devicePixelRatio;
@@ -105,7 +109,7 @@ function makeSign(slot, lines, needs, still) {
     boards = {};
     lamps = {unlit: lamp(size, UNLIT, [[.4, 1]])};
     for (const [name, color] of Object.entries(COLORS)) lamps[name] = lamp(size, color, [[1.35, .1], [.85, .24], [.56, 1]]);
-    cancelAnimationFrame(frame);
+    halt();
     rest();
   };
   fit();
@@ -113,57 +117,81 @@ function makeSign(slot, lines, needs, still) {
 
   return {
     slot,
-    rested: () => performance.now() - moved > REST,
-    // The next model crawls in from the right and pushes the last one out.
-    next() {
-      if (all) return;
-      const last = lines[at];
-      at = (at + 1) % lines.length;
-      if (!last) return play(columns, (gone) => [{line: lines[at], row: 0, shift: columns - gone}]);
-      play(columns + GAP, (gone) => [{line: last, row: 0, shift: -gone}, {line: lines[at], row: 0, shift: columns + GAP - gone}]);
+    arrive: () => play(columns - LEFT, 2, (gone) => [coming(lines[0], 0, columns - gone)]),
+    // Once around. The number of the resting model closes up to its name, then all the
+    // models go by in one line, and the first of them comes to rest again.
+    loop() {
+      const [first, ...others] = lines;
+      const starts = [home(first) + first.days.length + GAP];
+      for (const {name, days} of others) starts.push(starts.at(-1) + name.length + NEAR + days.length + GAP);
+      const again = starts.pop();
+      return play(again - LEFT, 1, (gone) => {
+        const days = home(first) - gone;
+        return [
+          {line: first, row: 0, name: Math.min(LEFT, days - NEAR - first.name.length), days},
+          ...others.map((line, i) => ({line, row: 0, name: starts[i] - gone, days: starts[i] - gone + line.name.length + NEAR})),
+          coming(first, 0, again - gone),
+        ];
+      });
     },
     // An open lab has a line for every model.
     open(isOpen) {
       if (still || lines.length < 2 || isOpen === all) return;
-      [all, at] = [isOpen, 0];
-      if (all) return play(columns + lines.length * 30, (gone) => lines.map((line, row) => ({line, row, shift: Math.max(0, columns + row * 30 - gone)})), SPEED * 4);
-      cancelAnimationFrame(frame);
-      moved = performance.now();
+      all = isOpen;
+      if (all) return play(columns + lines.length * 30, 6, (gone) => lines.map((line, row) => coming(line, row, columns + row * 30 - gone)));
+      halt();
       rest();
     },
   };
 }
 
-// A sign waits while the pointer or the keyboard is on its lab. A reader who asked for
-// less motion sees every model at once, standing still. One who set very large text keeps
-// the plain list, because lamps cannot grow with it.
+// One sign moves at a time, so there is only ever one thing to follow. It does not start
+// while the pointer or the keyboard is on its lab. A reader who asked for less motion sees
+// every model at once, standing still. One who set very large text keeps the plain list,
+// because lamps cannot grow with it.
 export function lightSigns(slots) {
   if (slots.length === 0 || parseFloat(getComputedStyle(document.documentElement).fontSize) > 22) return;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const held = `:has(:focus-visible)${matchMedia("(hover: hover)").matches ? ", :hover" : ""}`;
+  const held = `[open], :has(:focus-visible)${matchMedia("(hover: hover)").matches ? ", :hover" : ""}`;
   const lines = slots.map((slot) => [...slot.querySelectorAll("p")].map(lineOf));
   const needs = Math.max(...lines.flat().map((line) => line.needs)); // one size of lamp for all
   const signs = slots.map((slot, i) => {
     slot.classList.add("lit");
     slot.firstElementChild.classList.add("sr");
-    const sign = makeSign(slot, lines[i], needs, still);
     const lab = slot.closest("details");
+    const sign = {...makeSign(slot, lines[i], needs, still), lab, loops: lines[i].length > 1};
     lab.addEventListener("toggle", () => sign.open(lab.open));
     return sign;
   });
   if (still) return;
   const inSight = new Set();
+  let moving = false;
+  let last = -1;
+  let after = Infinity;
   const watcher = new IntersectionObserver((entries) => {
-    for (const {target, isIntersecting} of entries) inSight[isIntersecting ? "add" : "delete"](target);
-    for (const [i, sign] of signs.entries()) if (inSight.has(sign.slot) && !sign.begun) sign.begun = setTimeout(sign.next, i * 160);
+    for (const {target, isIntersecting} of entries) {
+      inSight[isIntersecting ? "add" : "delete"](target);
+      const i = slots.indexOf(target);
+      if (!isIntersecting || signs[i].seen || !signs[i].loops) continue;
+      signs[i].seen = true;
+      if (!signs[i].lab.open) setTimeout(signs[i].arrive, i * 160);
+      after = performance.now() + 3 * PAUSE;
+    }
   }, {threshold: .6});
   for (const slot of slots) watcher.observe(slot);
-  let turn = 0;
   setInterval(() => {
-    if (document.hidden) return;
-    for (let i = 0; i < signs.length; i++) {
-      const sign = signs[turn++ % signs.length];
-      if (sign.begun && inSight.has(sign.slot) && sign.rested() && !sign.slot.closest("details").matches(held)) return sign.next();
+    if (moving || document.hidden || performance.now() < after) return;
+    for (let i = 1; i <= signs.length; i++) {
+      const next = (last + i) % signs.length;
+      const sign = signs[next];
+      if (!sign.seen || !inSight.has(sign.slot) || sign.lab.matches(held)) continue;
+      last = next;
+      moving = true;
+      sign.loop().then(() => {
+        moving = false;
+        after = performance.now() + PAUSE;
+      });
+      return;
     }
-  }, EVERY);
+  }, 200);
 }
