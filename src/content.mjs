@@ -77,6 +77,27 @@ export function blockProblems(block, id, earlier = []) {
   return problems;
 }
 
+// A topic whose brief says `"format": "launches"` is a list of products, one line
+// each: a new generation or a refresh, the maker and the model. It has no stories.
+export const isList = ({brief}) => brief.format === "launches";
+const KINDS = ["new", "refresh"];
+const LONGEST_NAME = 40; // characters, one line on a phone
+
+// `earlier` holds the older launches, so that a car is not announced twice.
+export function launchProblems({happened_on: day, added_on: added, kind, maker, model, source, ...rest}, id, earlier = []) {
+  const problems = [];
+  const need = (ok, message) => ok || problems.push(message);
+  need(BLOCK.test(id) && isDate(day) && id.startsWith(`${day}-`), "a launch is named after its date and product, such as 2027-01-15-honda-civic.json");
+  need(isDate(added) && added >= day, "added_on must be a real date, not before it happened");
+  need(KINDS.includes(kind), `kind must be ${KINDS.join(" or ")}`);
+  need(isText(maker) && isText(model) && `${maker} ${model}`.length <= LONGEST_NAME, `needs a maker and a model, ${LONGEST_NAME} characters at most together`);
+  need(isText(source?.publisher) && isText(source?.title) && /^https:\/\/\S+$/.test(source?.url ?? "") && isDate(source?.date) && source.date <= added, "needs a source with publisher, title, https link and date");
+  need(Object.keys(rest).every((field) => field === "id"), `a launch is one line, so it has no ${Object.keys(rest).filter((field) => field !== "id").join(", ")}`);
+  const before = earlier.find((item) => item.maker === maker && item.model === model && Date.parse(day) - Date.parse(item.happened_on) < 365 * 86_400_000);
+  need(!before, `${maker} ${model} was already listed on ${before?.happened_on}`);
+  return problems;
+}
+
 const LONGEST_NOTE = 45; // words: one glance
 
 export function noteProblems(note, now = Date.now()) {
@@ -101,6 +122,7 @@ export function briefProblems(brief, id) {
   for (const field of ["adds_a_block", "leaves_it_alone", "searches"]) {
     if (!Array.isArray(brief[field]) || brief[field].length === 0 || !brief[field].every(isText)) problems.push(`${field} needs at least one line`);
   }
+  if (brief.format !== undefined && brief.format !== "launches") problems.push('format must be "launches", or left out');
   if (brief.test !== undefined && !isText(brief.test)) problems.push("test must be one paragraph, or left out");
   // A picture made from other people's photos must say whose they are. One that was
   // drawn for this site says so instead.
@@ -169,16 +191,18 @@ export function siteProblems({topics, science, log, note}, time = Date.now()) {
   const add = (where, found) => problems.push(...found.map((problem) => `${where}: ${problem}`));
 
   const names = new Map(); // blocks are linked by name on one page, so two topics cannot share one
-  for (const {id, brief, now, blocks} of topics) {
+  for (const topic of topics) {
+    const {id, brief, now, blocks} = topic;
+    const problemsOf = isList(topic) ? launchProblems : blockProblems;
     add(`${id}/brief`, briefProblems(brief, id));
     if (blocks.length === 0) add(id, ["no blocks yet"]);
     const oldestFirst = blocks.toReversed();
     oldestFirst.forEach((block, i) => {
-      add(`${id}/${block.id}`, blockProblems(block, block.id, oldestFirst.slice(0, i)));
+      add(`${id}/${block.id}`, problemsOf(block, block.id, oldestFirst.slice(0, i)));
       if (names.has(block.id)) add(`${id}/${block.id}`, [`${names.get(block.id)} has a block of this name too; give one a more specific name`]);
       names.set(block.id, id);
     });
-    add(`${id}/now`, nowProblems(now, blocks, today));
+    if (!isList(topic)) add(`${id}/now`, nowProblems(now, blocks, today));
   }
   const weeks = science.journals.flatMap((journal) => journal.weeks);
   for (const week of weeks) add(`papers/${week.journal.toLowerCase()}/${week.week}`, paperProblems(week, today));
@@ -204,7 +228,9 @@ export async function loadContent(root) {
   const topics = await Promise.all(folders.map(async ({name: id}) => {
     const folder = path.join(root, "topics", id);
     const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
-    return {id, brief: await readJson(path.join(folder, "brief.json")), now: await readJson(path.join(folder, "now.json")), blocks, checkedAt: checkedAt(id)};
+    const brief = await readJson(path.join(folder, "brief.json"));
+    const now = isList({brief}) ? null : await readJson(path.join(folder, "now.json"));
+    return {id, brief, now, blocks, checkedAt: checkedAt(id)};
   }));
   // The topic with the latest development comes first.
   topics.sort((a, b) => (b.blocks[0]?.id ?? "").localeCompare(a.blocks[0]?.id ?? "") || a.id.localeCompare(b.id));

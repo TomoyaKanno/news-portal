@@ -21,8 +21,8 @@ function block(days, name, changes = {}) {
 const ahead = (days, what) => ({when: `In ${days} days`, until: daysAgo(-days), what, source: source(daysAgo(30))});
 const now = (blocks, coming_up = [], words = 40) => ({story: {text: sentence(words), written_on: TODAY, rests_on: [blocks[0].id]}, coming_up});
 const topic = (id, name, blocks, more = {}) => ({
-  id, blocks, checkedAt: written(6), now: more.now ?? now(blocks),
-  brief: {id, name, about: "A made-up topic.", adds_a_block: ["Something large"], leaves_it_alone: ["Something small"], searches: ["example"], ...(more.picture && {picture: more.picture})},
+  id, blocks, checkedAt: written(6), now: more.format ? null : more.now ?? now(blocks),
+  brief: {id, name, about: "A made-up topic.", adds_a_block: ["Something large"], leaves_it_alone: ["Something small"], searches: ["example"], ...(more.picture && {picture: more.picture}), ...(more.format && {format: more.format})},
 });
 
 const first = block(90, "where-it-began"); // its last day on the page
@@ -42,6 +42,12 @@ const crowded = [
   ...[91, 160].map((days) => block(days, `gone-${days}`)),
 ];
 const tongueTwister = [block(3, "long-words", {headline: "Donaudampfschifffahrtsgesellschaft und Rindfleischetikettierungsgesetz"})];
+
+const launches = Array.from({length: 24}, (_, i) => {
+  const day = daysAgo(i * 4);
+  const [maker, model] = i === 1 ? ["Mercedes-Benz", "AMG GT 4-Door Electric Wagon".slice(0, 26)] : ["Example", `Roadster ${i}`];
+  return {id: `${day}-roadster-${i}`, happened_on: day, added_on: day, kind: i % 3 ? "refresh" : "new", maker, model, source: source(day)};
+});
 
 const paper = (doi, date, more = {}) => ({doi, title: "Trapping CO_2_ with ^13^C-labelled frameworks in unusually long and hyphenated-everything conditions", author: "Maximiliane Schwarzenegger-Leutheusser", lab: "Aikaterini Papadopoulou-Konstantinidis", date, ...more});
 const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), org: "The University of Texas MD Anderson Cancer Center", lab_org: "Max Planck Institute for Evolutionary Anthropology", summary: sentence(30)});
@@ -63,6 +69,7 @@ export const busySite = () => ({
     topic("one-story", "Semiconductor export controls in Asia", tongueTwister),
     topic("two-stories", "Rail", [block(15, "second"), block(40, "earlier")], {now: now([block(15, "second")], [ahead(1, "A decision")])}),
     topic("four-stories", "Fusion", [4, 30, 31, 32].map((days) => block(days, `fusion-${days}`))),
+    topic("launches", "New products", launches, {format: "launches"}),
     topic("quiet", "Tidal power", [100, 130, 200, 300].map((days) => block(days, `tidal-${days}`))),
   ],
   science: {

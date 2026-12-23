@@ -27,7 +27,7 @@ for (const line of $$("[data-checked]")) {
 }
 
 // How long ago a story happened, for as long as that is worth knowing.
-for (const date of $$(".block:not(.past) .when time")) {
+for (const date of $$(":is(.block:not(.past), .launch) .when time")) {
   const days = daysSince(date.dateTime);
   if (days < 0 || days >= 14) continue;
   const ago = document.createElement("span");
@@ -47,7 +47,8 @@ for (const topic of $$(".topic")) {
 // or until the day after its headline was on show. A topic seen for the first time
 // is not marked: all of it would be. A week of papers is known by its picks, so a
 // new pick makes it new again.
-const blocks = $$(".block, .week");
+const ROWS = ".block, .launch";
+const blocks = $$(`${ROWS}, .week`);
 if (blocks.length > 0) {
   const seen = new Set(store.get(SEEN, []));
   const shown = store.get(SHOWN, {});
@@ -61,13 +62,13 @@ if (blocks.length > 0) {
 
   for (const [id, date] of Object.entries(shown)) if (date < today) seen.add(id);
   for (const topic of $$(".topic")) {
-    const ids = $$(".block, .week", topic).flatMap(marksOf);
+    const ids = $$(`${ROWS}, .week`, topic).flatMap(marksOf);
     if (!ids.some((id) => seen.has(id))) ids.forEach((id) => seen.add(id));
   }
   const mark = (element, known) => { element.querySelector(".fresh").hidden = known; };
   for (const pick of $$(".pick")) mark(pick, seen.has(pick.dataset.mark));
-  for (const block of $$(".block")) mark(block, isSeen(block));
-  for (const more of $$(".more")) mark(more, $$(".block", more).every(isSeen));
+  for (const row of $$(ROWS)) mark(row, isSeen(row));
+  for (const more of $$(".more")) mark(more, $$(ROWS, more).every(isSeen));
 
   // This week's papers are always open, so their marks last for one visit. A story
   // behind "Show more" counts as shown too: the mark beside those words was.
@@ -91,11 +92,11 @@ if (blocks.length > 0) {
 // here: the page must have its full height before it scrolls.
 function openTarget() {
   const target = document.getElementById(location.hash.slice(1));
-  if (!target?.matches(".block")) return;
+  if (!target?.matches(".block, .launch")) return;
   const more = target.closest(".more");
   document.documentElement.classList.add("instant");
   if (more) more.open = true;
-  target.open = true;
+  if (target.matches("details")) target.open = true;
   target.scrollIntoView({block: "start"});
   requestAnimationFrame(() => document.documentElement.classList.remove("instant"));
 }

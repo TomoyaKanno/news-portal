@@ -1,0 +1,35 @@
+{
+  "id": "cars",
+  "name": "New Cars",
+  "format": "launches",
+  "about": "Every new generation and big refresh headed for US dealers, once its maker has shown it.",
+  "picture": {
+    "alt": "A sleek car in a dark studio, picked out by the light along its roof, its headlight and its tail light",
+    "drawn_here": true
+  },
+  "test": "Has the maker shown the finished car, is it headed for US dealers, and is it either a new generation or clearly restyled? If any answer is no, leave it out.",
+  "adds_a_block": [
+    "New: a new generation of a model, or a model that did not exist before",
+    "Refresh: a redesign in the middle of a generation that changes the front, the back or the cabin",
+    "A car shown abroad first counts on the day its maker confirms it for the US"
+  ],
+  "leaves_it_alone": [
+    "Teasers, names, plans and prices of a car that has not been shown",
+    "A new model year with other colors, trims, packages or features",
+    "A hybrid, electric or faster version of a car that is already out, when the car itself stays the same",
+    "Special editions, concept cars and one-offs",
+    "Supercars and others built in small numbers",
+    "Cars that will not be sold in the US",
+    "Spy photos, leaks and renderings"
+  ],
+  "searches": [
+    "new car revealed this week US",
+    "all-new next generation officially revealed US",
+    "refreshed facelift revealed new styling US",
+    "Toyota Lexus Honda Acura Nissan Mazda Subaru new model revealed",
+    "Hyundai Kia Genesis new model revealed US",
+    "Ford Chevrolet GMC Cadillac Jeep Ram Dodge new model revealed",
+    "BMW Mercedes Audi Volkswagen Porsche Volvo new model revealed US",
+    "Tesla Rivian Lucid Polestar new model revealed"
+  ]
+}

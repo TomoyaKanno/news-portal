@@ -8,7 +8,7 @@ import {readFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import {isDeepStrictEqual} from "node:util";
-import {loadContent} from "../src/content.mjs";
+import {isList, loadContent} from "../src/content.mjs";
 import {allPapers} from "../src/papers.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
@@ -31,8 +31,10 @@ try {
   }
   const touched = known ? git("diff", "--name-only", "--no-renames", "--diff-filter=MD", base, "--", "topics/*/blocks/*.json").split("\n").filter(Boolean) : [];
   const problems = [];
+  const lists = new Set(topics.filter(isList).map(({id}) => `topics/${id}`)); // one line each, put right where they stand
   for (const file of touched) {
     const topic = file.split("/").slice(0, 2).join("/");
+    if (lists.has(topic)) continue;
     if (!existsSync(path.join(root, topic))) continue; // the owner stopped following it
     if (!existsSync(path.join(root, file))) problems.push(`${file} was removed`);
     else if (!isDeepStrictEqual(withoutCorrection(JSON.parse(git("show", `${base}:${file}`))), withoutCorrection(JSON.parse(await readFile(path.join(root, file), "utf8"))))) problems.push(`${file} was rewritten`);

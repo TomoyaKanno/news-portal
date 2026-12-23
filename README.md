@@ -21,7 +21,7 @@ On a wide screen the topics stand side by side. A dot on a tab means something n
 | Location | Contents |
 | --- | --- |
 | `topics/<topic>/brief.json` | What the topic is, and what does and does not earn a block |
-| `topics/<topic>/blocks/` | One file per development |
+| `topics/<topic>/blocks/` | One file per development, or per product in a list such as new cars |
 | `topics/<topic>/now.json` | The next known dates, and the story so far in one paragraph |
 | `papers/<journal>/<Monday>.json` | The week's five picks from *Nature*, *Science* or *Cell*, and the titles of the rest, shown on `/science/` |
 | `log/` | What each morning looked at and decided |

@@ -1,4 +1,5 @@
-import {NEWEST} from "../current.mjs";
+import {isList} from "../content.mjs";
+import {NEWEST, NEWEST_LISTED} from "../current.mjs";
 import {blockList, day, esc, frame, newsFooter, pictureCredits, SITE, TAGLINE, titled} from "./parts.mjs";
 import {noteEnds} from "./weather.mjs";
 
@@ -31,6 +32,15 @@ ${[
       </details>`;
 }
 
+// One line for a launch. A blue dot says it is new here, because the word is taken.
+const KIND = {new: "New", refresh: "Refresh"};
+const launchName = ({maker, model}) => `${maker} ${model}`;
+const renderLaunch = (launch) => `      <div class="launch" id="${launch.id}">
+        <h3><a href="${esc(launch.source.url)}" title="${esc(`${launch.source.publisher}: ${launch.source.title}`)}">${esc(launchName(launch))}</a><span class="fresh dot" hidden><span class="sr"> (added since your last visit)</span></span></h3>
+        <span class="when">${day(launch.happened_on)}</span>
+        <span class="kind" data-kind="${launch.kind}">${KIND[launch.kind]}</span>
+      </div>`;
+
 // The next known date stands where the future belongs, above the newest story. The
 // later ones wait their turn: the script moves on when a date has passed, so the
 // page never calls something old "coming up".
@@ -54,21 +64,24 @@ export const newsPage = (site) => frame(site, "", {
 ${headsUp(site.note)}    <div class="topics">
 ${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic" id="${id}">
       ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2 class="plain">${esc(brief.name)}</h2>`}
-${comingUp(now)}${blockList(blocks.map((block) => renderBlock(block, blocks)), NEWEST, storySoFar(now))}
+${isList({brief})
+    ? blockList(blocks.map(renderLaunch), NEWEST_LISTED)
+    : comingUp(now) + blockList(blocks.map((block) => renderBlock(block, blocks)), NEWEST, storySoFar(now))}
     </section>`).join("\n")}
     </div>`,
 });
 
 // One entry per block. A quiet morning adds nothing.
 export function feed({topics}, siteUrl) {
+  const headline = (block) => block.headline ?? `${launchName(block)} (${KIND[block.kind].toLowerCase()})`;
   const entries = topics.flatMap(({brief, blocks}) => blocks.map((block) => ({brief, block})))
     .sort((a, b) => b.block.added_on.localeCompare(a.block.added_on) || b.block.id.localeCompare(a.block.id)).slice(0, 40)
     .map(({brief, block}) => `  <item>
-    <title>${esc(`${brief.name}: ${block.headline}`)}</title>
+    <title>${esc(`${brief.name}: ${headline(block)}`)}</title>
     <link>${siteUrl}#${block.id}</link>
     <guid isPermaLink="false">${brief.id}/${block.id}</guid>
     <pubDate>${new Date(`${block.added_on}T11:00:00Z`).toUTCString()}</pubDate>
-    <description>${esc(block.body[0].text)}</description>
+    <description>${esc(block.body?.[0].text ?? headline(block))}</description>
   </item>`);
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>

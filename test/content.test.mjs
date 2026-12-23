@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, briefProblems, logProblems, nowProblems, siteProblems} from "../src/content.mjs";
+import {blockProblems, briefProblems, launchProblems, logProblems, nowProblems, siteProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
 import {current, currentBlocks} from "../src/current.mjs";
@@ -65,7 +65,20 @@ test("stories leave after 90 days, but a quiet topic keeps its newest three", ()
   assert.deepEqual(left.aviation, ["today", "yesterday", "story-9", "story-20", "story-41", "story-60", "story-75", "where-it-began"]);
   assert.deepEqual(left.quiet, ["tidal-100", "tidal-130", "tidal-200"]);
   const everyDay = Array.from({length: 40}, (_, i) => ({happened_on: new Date(Date.parse("2027-03-10") - i * 86_400_000).toISOString().slice(0, 10)}));
-  assert.equal(currentBlocks({blocks: everyDay, checkedAt: "2027-03-10T06:00:00-05:00"}).length, 10);
+  assert.equal(currentBlocks({brief: {}, blocks: everyDay, checkedAt: "2027-03-10T06:00:00-05:00"}).length, 10);
+});
+
+test("a launch is one line: new or refresh, a maker and a model, and never twice", () => {
+  const launch = (changes = {}) => ({happened_on: "2027-01-15", added_on: "2027-01-16", kind: "new", maker: "Honda", model: "Civic", source: source("https://example.com/civic", "2027-01-15"), ...changes});
+  const problems = (changes, earlier) => launchProblems(launch(changes), "2027-01-15-honda-civic", earlier).join();
+  assert.equal(problems(), "");
+  assert.match(problems({kind: "facelift"}), /new or refresh/);
+  assert.match(problems({model: ""}), /maker and a model/);
+  assert.match(problems({headline: "The Civic is back"}), /no headline/);
+  assert.match(problems({source: undefined}), /needs a source/);
+  assert.match(problems({}, [launch({happened_on: "2026-06-01"})]), /already listed/);
+  assert.equal(problems({}, [launch({happened_on: "2023-06-01"})]), "");
+  assert.equal(current(busySite()).topics.find(({id}) => id === "launches").blocks.length, 20);
 });
 
 test("papers stay for four weeks", () => {

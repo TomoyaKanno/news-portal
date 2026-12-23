@@ -276,5 +276,31 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-23T11:19:22-05:00",
+    "topics": {
+      "cars": {
+        "outcome": "added",
+        "note": "New cars are a new list, so it starts with the nine launches found from the last 90 days.",
+        "set_aside": [
+          {
+            "title": "Honda says an all-hybrid CR-V arrives next year",
+            "url": "https://hondanews.com/en-US/honda-automobiles/releases/all-new-honda-cr-v-to-go-100-hybrid-next-year-americas-best-selling-suv-to-debut-new-platform-powertrain-and-design",
+            "reason": "A new generation, but not shown yet. It goes on the list when it is."
+          },
+          {
+            "title": "Infiniti brings back the Q50S in 2027",
+            "url": "https://www.autoevolution.com/news/2028-infiniti-q50s-returns-with-a-twin-turbo-v6-rear-wheel-drive-and-a-stick-shift-279885.html",
+            "reason": "Only teased. The car itself is due to be shown in the middle of 2027."
+          },
+          {
+            "title": "Acura calls the 2027 MDX refreshed",
+            "url": "https://tflcar.com/2026/12/2027-acura-mdx-changes-news/",
+            "reason": "A new trim and wider options. The outside is mostly the same as before."
+          }
+        ]
+      }
+    }
   }
 ]
