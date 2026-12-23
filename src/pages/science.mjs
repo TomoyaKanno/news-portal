@@ -65,7 +65,7 @@ export function sciencePage(site) {
     title: "Science",
     description: "The five papers most worth knowing about each week in Nature, Science and Cell.",
     footer: `${checkedLine(site.science.checkedAt)}
-    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author, then the lab of the last author. News, comments, reviews and sister journals are left out.</p>
+    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author, the last author’s lab when both work at the same place, and the first author’s institution. News, comments, reviews and sister journals are left out.</p>
     <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>

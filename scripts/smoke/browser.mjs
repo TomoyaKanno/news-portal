@@ -9,21 +9,21 @@ const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "
 const PREFIX = "/news-portal/"; // a subfolder, as on GitHub Pages, so root-relative links fail here too
 
 export async function serve(folder) {
-  let newer = false;
+  let edition = 0;
   const server = createServer(async (request, response) => {
     const {pathname} = new URL(request.url, "http://localhost");
     try {
       if (!pathname.startsWith(PREFIX)) throw new Error("outside the site");
       const file = path.join(folder, pathname.slice(PREFIX.length).replace(/(^|\/)$/, "$1index.html"));
       let body = await readFile(file);
-      if (newer && file.endsWith(".html")) body = String(body).replace('data-edition="', 'data-edition="next-');
+      if (edition > 0 && file.endsWith(".html")) body = String(body).replace('data-edition="', `data-edition="${edition}-`);
       response.writeHead(200, {"content-type": TYPES[path.extname(file)] ?? "application/octet-stream"}).end(body);
     } catch {
       response.writeHead(404).end();
     }
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
-  return {origin: `http://127.0.0.1:${server.address().port}${PREFIX}`, close: () => server.close(), publish: () => { newer = true; }};
+  return {origin: `http://127.0.0.1:${server.address().port}${PREFIX}`, close: () => server.close(), publish: () => { edition += 1; }};
 }
 
 export const alert = (event, now) => ({properties: {event, status: "Actual", severity: "Severe", description: "Test.", expires: new Date(now + 7_200_000).toISOString()}});

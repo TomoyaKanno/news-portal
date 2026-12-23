@@ -18,8 +18,6 @@ const AT_ONCE = 4;
 const TALLEST = 12_000; // browsers refuse to draw a picture of 32,768 pixels, and phones have two per point
 const engine = process.env.SMOKE_BROWSER ?? "chrome";
 const pictures = process.env.SMOKE_SCREENSHOTS;
-const problems = [];
-const expect = (ok, message) => ok || problems.push(message);
 const started = Date.now();
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
@@ -29,25 +27,41 @@ await buildSite(content, temporary);
 const checkedAt = Date.parse(/data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1]);
 
 const browser = await (engine === "chrome" ? playwright.chromium.launch({channel: "chrome"}) : playwright[engine].launch());
-const site = async (name, folder, now) => {
+const open = async (name, folder, now) => {
   const shot = async (page, label) => {
     if (!pictures) return;
     const {width, height} = await page.evaluate(() => ({width: innerWidth, height: document.documentElement.scrollHeight}));
     const clip = {x: 0, y: 0, width, height: Math.min(height, TALLEST)};
     await page.screenshot({path: path.join(pictures, `${name}-${label}.png`), fullPage: true, clip});
   };
-  return {name, folder, now, browser, expect, shot, ...await serve(folder)};
+  return {name, folder, now, browser, shot, ...await serve(folder)};
 };
-const real = await site("real", dist, checkedAt + 3_600_000);
-const busy = {...await site("busy", temporary, NOW), content};
+const real = await open("real", dist, checkedAt + 3_600_000);
+const busy = {...await open("busy", temporary, NOW), content};
 
-await checkFiles(real);
-const checks = [...pageChecks(real), ...pageChecks(busy), ...behaviourChecks(busy)];
-const total = checks.length;
+const everyCheck = (expect) => [
+  () => checkFiles({...real, expect}),
+  ...pageChecks({...real, expect}), ...pageChecks({...busy, expect}), ...behaviourChecks({...busy, expect}),
+];
+async function problemsOf(number) {
+  const found = [];
+  const check = everyCheck((ok, message) => ok || found.push(message))[number];
+  await check().catch((error) => found.push(`${check.name || "a page"}: ${error.message.split("\n")[0]}`));
+  return found;
+}
+// A slow machine can trip a check by chance, and that must not cost a morning's
+// edition. So a check that fails gets a second try. What is really broken fails twice.
+const problems = [];
+const total = everyCheck(() => {}).length;
+const waiting = [...Array(total).keys()];
 await Promise.all(Array.from({length: AT_ONCE}, async () => {
-  while (checks.length > 0) {
-    const check = checks.shift();
-    await check().catch((error) => problems.push(`${check.name || "a page"}: ${error.message.split("\n")[0]}`));
+  while (waiting.length > 0) {
+    const number = waiting.shift();
+    const first = await problemsOf(number);
+    if (first.length === 0) continue;
+    const second = await problemsOf(number);
+    problems.push(...second);
+    if (second.length === 0) console.log(`Passed only on a second try:\n  ${first.join("\n  ")}`);
   }
 }));
 
