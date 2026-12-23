@@ -96,11 +96,20 @@ ${older.join("\n")}
       </details>\n`}      </div>`;
 }
 
-export function homePage({topics, checkedAt}) {
+const credit = ({what, by, url, license, license_url: terms}) => `<a href="${esc(url)}">${esc(what)}</a> by ${esc(by)} (<a href="${esc(terms)}">${esc(license)}</a>)`;
+
+function pictureCredits(topics) {
+  const credits = topics.flatMap(({brief}) => brief.picture?.credits ?? []);
+  return credits.length === 0 ? "" : `
+    <p class="credits">Photos, cut out and combined: ${credits.map(credit).join(", ")}.</p>`;
+}
+
+export function homePage({topics, checkedAt, art}) {
   return layout({
-    title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt),
+    title: SITE, description: TAGLINE, root: "", page: "home", footer: newsFooter("", checkedAt) + pictureCredits(topics),
     body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
-${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">
+${topics.map(({id, brief, blocks}) => `    <section class="topic" id="${id}">${brief.picture ? `
+      <img class="banner" src="${art[id]}" width="1600" height="210" alt="${esc(brief.picture.alt)}">` : ""}
       <h2>${esc(brief.name)}</h2>
       <p class="about">${esc(brief.about)}</p>
 ${renderBlocks(blocks.map((block) => renderBlock(block, blocks)))}

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, logProblems, sharedNameProblems} from "../src/content.mjs";
+import {blockProblems, briefProblems, logProblems, sharedNameProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/render.mjs";
 
@@ -126,4 +126,14 @@ test("a paper is listed once", () => {
   assert.deepEqual(repeatedPapers([week(paper()), week(paper({doi: "10.1126/science.aeg3072"}))]), []);
   assert.match(repeatedPapers([week(paper()), week(paper())]).join(), /listed twice/);
   assert.match(repeatedPapers([{...week(paper()), others: [paper()]}]).join(), /listed twice/);
+});
+
+test("a topic's picture says whose photos it is made from", () => {
+  const credit = {what: "Boeing 777", by: "Boeing Dreamscape", url: "https://example.com/photo", license: "CC BY 2.0", license_url: "https://example.com/license"};
+  const problems = (picture) => briefProblems({id: "boeing", name: "Boeing", about: "Planes.", adds_a_block: ["x"], leaves_it_alone: ["x"], searches: ["x"], picture}, "boeing").join();
+  assert.equal(problems(undefined), "");
+  assert.equal(problems({alt: "A plane", credits: [credit]}), "");
+  assert.match(problems({credits: [credit]}), /alt text/);
+  assert.match(problems({alt: "A plane"}), /needs its credits/);
+  assert.match(problems({alt: "A plane", credits: [{...credit, license_url: undefined}]}), /each picture credit/);
 });

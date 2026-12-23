@@ -100,6 +100,13 @@ export function briefProblems(brief, id) {
   for (const field of ["adds_a_block", "leaves_it_alone", "searches"]) {
     if (!Array.isArray(brief[field]) || brief[field].length === 0 || !brief[field].every(isText)) problems.push(`${field} needs at least one line`);
   }
+  // A picture made from other people's photos must say whose they are.
+  if (brief.picture) {
+    const {alt, credits} = brief.picture;
+    if (!isText(alt)) problems.push("the picture needs alt text");
+    if (!Array.isArray(credits) || credits.length === 0) problems.push("the picture needs its credits");
+    else if (!credits.every((credit) => ["what", "by", "license"].every((field) => isText(credit[field])) && ["url", "license_url"].every((field) => /^https:\/\/\S+$/.test(credit[field] ?? "")))) problems.push("each picture credit needs what, by, url, license and license_url");
+  }
   return problems;
 }
 
