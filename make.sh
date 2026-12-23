@@ -1,10 +1,10 @@
 #!/bin/sh
-# Draws all six headers again and saves the small versions in ready/.
+# Draws all seven headers again and saves the small versions in ready/.
 set -e
 cd "$(dirname "$0")"
 npm install --silent
 (cd journals && python3 plants.py && node nature.mjs && node science.mjs && node cell.mjs)
-(cd news && python3 planes.py && python3 philadelphia.py && python3 wafer.py && node wafer.mjs)
+(cd news && python3 planes.py && python3 philadelphia.py && python3 wafer.py && node wafer.mjs && node dram.mjs && python3 dram.py)
 mkdir -p ready
 python3 - <<'PY'
 from pathlib import Path

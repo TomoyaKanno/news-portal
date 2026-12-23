@@ -1,0 +1,5 @@
+// Opens dram.html in Chrome and saves the drawing as dram2x.png.
+import http from "http"; import fs from "fs"; import path from "path"; import {chromium} from "playwright-core";
+const types={".js":"text/javascript",".html":"text/html"}; const srv=http.createServer((q,a)=>{const f=path.join(path.resolve(".."),q.url.split("?")[0]); fs.readFile(f,(e,d)=>{a.writeHead(e?404:200,{"content-type":types[path.extname(f)]||"application/octet-stream"}); a.end(d);});}).listen(0);
+const b=await chromium.launch({channel:"chrome",args:["--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--ignore-gpu-blocklist"]}); const p=await b.newPage({viewport:{width:1600,height:210},deviceScaleFactor:2}); p.on("console",m=>console.log(m.text())); p.on("pageerror",e=>console.log("ERR",e.message));
+await p.goto(`http://localhost:${srv.address().port}/news/dram.html?${process.argv[2]??""}`); await p.waitForFunction(()=>document.title==="done",null,{timeout:90000}); fs.writeFileSync(process.argv[3]??"dram2x.png",Buffer.from((await p.evaluate(()=>document.querySelector("canvas").toDataURL("image/png"))).split(",")[1],"base64")); await b.close(); srv.close();
