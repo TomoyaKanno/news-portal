@@ -46,7 +46,12 @@ export async function reader({browser, origin, expect}, name, settings = {}) {
     return route.fulfill({json: answers[kind], headers: {"access-control-allow-origin": "*"}});
   });
   page.on("pageerror", (error) => expect(false, `${place}: ${error.message}`));
-  page.on("console", (message) => /Content Security Policy|violates/i.test(message.text()) && expect(false, `${place}: ${message.text()}`));
+  page.on("console", (message) => {
+    const text = message.text();
+    // To take a picture in WebKit, Playwright itself adds an empty style to the page.
+    if (browser.browserType().name() === "webkit" && text.startsWith("Refused to apply a stylesheet")) return;
+    expect(!/Content Security Policy|violates/i.test(text), `${place}: ${text}`);
+  });
   page.on("response", (response) => response.status() >= 400 && !response.url().includes("api.weather.gov") && !response.url().endsWith("favicon.ico") && expect(false, `${place}: ${response.status()} for ${response.url()}`));
   const self = {
     page,

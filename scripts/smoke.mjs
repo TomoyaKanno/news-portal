@@ -33,7 +33,7 @@ const site = async (name, folder, now) => {
     if (!pictures) return;
     const {width, height} = await page.evaluate(() => ({width: innerWidth, height: document.documentElement.scrollHeight}));
     const clip = {x: 0, y: 0, width, height: Math.min(height, TALLEST)};
-    await page.screenshot({path: path.join(pictures, `${name}-${label}.png`), fullPage: true, clip, caret: "initial"}); // hiding the caret would break our own content policy in Safari
+    await page.screenshot({path: path.join(pictures, `${name}-${label}.png`), fullPage: true, clip});
   };
   return {name, folder, now, browser, expect, shot, ...await serve(folder)};
 };
