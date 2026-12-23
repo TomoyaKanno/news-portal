@@ -10,7 +10,7 @@ import {chromium} from "playwright-core";
 import {QUIET, SNOWY} from "../test/weather-fixture.mjs";
 
 const dist = fileURLToPath(new URL("../dist", import.meta.url));
-const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".xml": "application/xml"};
+const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".webp": "image/webp", ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json", ".xml": "application/xml"};
 const server = createServer(async (request, response) => {
   // Served from a subfolder, as GitHub Pages does, so root-relative links fail here too.
   const {pathname} = new URL(request.url, "http://localhost");
@@ -240,6 +240,12 @@ if (await tabs("weather/") !== 1) problems.push("weather: the News tab has no do
 await late.goto(origin);
 if (await late.locator(".fresh:visible").count() !== 1) problems.push("home: the new block is not marked on the first look");
 if (await tabs("science/") !== 0) problems.push("science: the News tab keeps its dot after the headline was seen");
+if (oldest) {
+  await browserForgets(oldest);
+  await late.goto(origin);
+  if (await late.locator(".more > summary .fresh:visible").count() !== 1) problems.push('home: "Show more" does not say that something behind it is new');
+  if (await tabs("science/") !== 0) problems.push('science: the News tab keeps its dot for a block behind "Show more"');
+}
 await late.clock.setFixedTime(new Date(Date.parse(checkedAt) + 5 * 86_400_000));
 await late.goto(origin);
 if (await late.locator(".fresh:visible").count() !== 0) problems.push("home: a headline seen yesterday is still marked as new");

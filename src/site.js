@@ -64,16 +64,10 @@ const read = (block) => {
   if (block.open && !isKnown(block) && !block.closest(".more:not([open])")) learn(block);
 };
 for (const block of document.querySelectorAll(".block")) block.addEventListener("toggle", () => read(block));
-const show = () => {
-  for (const block of document.querySelectorAll(".topics .block:not(.past)")) if (!isKnown(block) && !block.closest(".more:not([open])")) shown[block.id] ??= today;
-};
-for (const more of document.querySelectorAll(".more")) more.addEventListener("toggle", () => {
-  more.querySelectorAll(".block").forEach(read);
-  show();
-  remember();
-});
+for (const more of document.querySelectorAll(".more")) more.addEventListener("toggle", () => more.querySelectorAll(".block").forEach(read));
 document.querySelectorAll(".week").forEach(learn);
-show();
+// One behind "Show more" counts as shown too: the mark beside those words was.
+for (const block of document.querySelectorAll(".topics .block:not(.past)")) if (!isKnown(block)) shown[block.id] ??= today;
 if (blocks.length > 0) remember();
 
 // A link to a block opens it, and the "Show more" it may sit behind.

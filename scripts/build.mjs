@@ -43,7 +43,12 @@ await writeFile(path.join(out, "feed.xml"), feed(site, siteUrl));
 const fonts = path.join(root, "node_modules/@fontsource-variable");
 await copyFile(path.join(fonts, "archivo/files/archivo-latin-wdth-normal.woff2"), path.join(out, "fonts/archivo.woff2"));
 await copyFile(path.join(fonts, "literata/files/literata-latin-wght-normal.woff2"), path.join(out, "fonts/literata.woff2"));
-await copyFile(path.join(root, "src/icon.svg"), path.join(out, "icon.svg"));
+for (const file of ["icon.svg", "icon-180.png", "icon-512.png"]) await copyFile(path.join(root, "src", file), path.join(out, file));
+// Added to a phone's home screen, the site opens like an app.
+await writeFile(path.join(out, "app.webmanifest"), JSON.stringify({
+  name: "Stet", short_name: "Stet", start_url: "./", scope: "./", display: "standalone", background_color: "#18202f", theme_color: "#18202f",
+  icons: [{src: "icon-512.png", sizes: "512x512", type: "image/png", purpose: "any maskable"}, {src: "icon.svg", sizes: "any", type: "image/svg+xml"}],
+}));
 for (const name of pictures) await copyFile(path.join(root, "src/art", `${name.toLowerCase()}.webp`), path.join(out, "art", `${name.toLowerCase()}.webp`));
 for (const [file, text] of Object.entries(assets)) await writeFile(path.join(out, file), stamped(text));
 console.log(`Built ${topics.map((topic) => `${topic.brief.name} (${topic.blocks.length} blocks)`).join(", ")}, ${science.total} papers, last checked ${checkedAt}`);

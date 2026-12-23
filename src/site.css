@@ -117,6 +117,7 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .paper p + p { margin-top: .3rem; }
 [data-view="lead"] .papers > li:first-child h4 { font-size: 1.5rem; font-weight: 680; font-stretch: 90%; line-height: 1.18; }
 .papers .title { font: 500 1rem/1.38 var(--head); }
+.papers .title a { display: inline-block; padding-block: .2rem; }
 .papers .who { font: 400 .9375rem/1.45 var(--head); color: var(--soft); }
 .others { padding-block: .8rem; border-top: 1px solid var(--rule); font: 400 1rem/1.4 var(--head); }
 .others > summary { list-style: none; width: fit-content; padding-block: .25rem; font-weight: 600; text-decoration: underline 1px var(--soft); text-underline-offset: .22em; }

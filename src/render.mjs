@@ -54,6 +54,8 @@ function layout({title, description, root, page, body, footer, site, script = "s
   <meta name="theme-color" content="#161c29" media="(prefers-color-scheme: dark)">
   <meta name="apple-mobile-web-app-title" content="${SITE}">
   <link rel="icon" href="${root}icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="${root}icon-180.png">
+  <link rel="manifest" href="${root}app.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="${SITE}" href="${root}feed.xml">
   <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
