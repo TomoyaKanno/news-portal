@@ -27,6 +27,12 @@ a:hover { text-decoration-thickness: 2px; text-decoration-color: currentColor; }
 h1, h2, h3 { font-family: var(--head); line-height: 1.15; text-wrap: pretty; }
 ul, ol { padding: 0; list-style: none; }
 summary { cursor: pointer; }
+/* Opening a story unrolls it, so the eye keeps its place. */
+@media (prefers-reduced-motion: no-preference) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .22s ease, content-visibility .22s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 .masthead { display: flex; align-items: baseline; justify-content: space-between; padding-block: 1.1rem .9rem; }
@@ -57,6 +63,9 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .block h3 { font-size: 1.3125rem; font-weight: 660; font-stretch: 92%; letter-spacing: -.008em; line-height: 1.22; }
 .block > summary:hover h3 { text-decoration: underline; text-decoration-thickness: .06em; text-underline-offset: .16em; }
 .more { border-top: 1px solid var(--rule); }
+/* History is for scanning, so it is set smaller. */
+.more .block h3 { font-size: 1.125rem; font-stretch: 94%; }
+.more .block > summary { padding-block: .85rem .95rem; }
 .more > summary { list-style: none; padding-block: .95rem; font: 600 1rem/1.5 var(--head); }
 .more > summary::-webkit-details-marker { display: none; }
 .more > summary span:not(.fresh) { text-decoration: underline 1px var(--soft); text-underline-offset: .22em; }
@@ -64,15 +73,14 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .more[open] > summary .closed, .more:not([open]) > summary .opened { display: none; }
 /* The one fact that changed, in proofreader's marks, before anyone opens the story. */
 .glance { grid-column: 1; font: 400 1rem/1.4 var(--head); color: var(--soft); }
-.glance del, .edit del { text-decoration: line-through var(--new) .1em; color: var(--soft); }
+.glance del { text-decoration: line-through var(--new) .1em; color: var(--soft); }
 .glance :is(del, ins) { display: inline-block; }
-.glance ins, .edit ins { text-decoration: none; color: var(--new); font-weight: 650; }
-.block[open] > summary > .glance { display: none; }
+.glance ins { text-decoration: none; color: var(--new); font-weight: 650; }
 .when { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
 .ago::before { content: ", "; }
 .fresh { color: var(--new); font-weight: 700; margin-left: .7rem; }
 .inside { padding-bottom: 1.6rem; max-width: 38rem; }
-.inside p + p, .inside dl + p, .inside p + dl { margin-top: .95rem; }
+.inside p + p { margin-top: 1rem; }
 .tally { display: inline-block; width: 100%; margin-top: .35rem; font-size: .9375rem; font-weight: 500; font-stretch: 100%; letter-spacing: 0; line-height: 1.4; color: var(--soft); }
 .issue { font: 400 .9375rem/1.45 var(--head); color: var(--soft); border-top: 1px solid var(--rule); padding-block: .85rem .7rem; }
 .banner { display: block; width: 100%; height: auto; border-radius: calc(.5rem - 1px) calc(.5rem - 1px) 0 0; }
@@ -109,17 +117,15 @@ nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline
 .others li { padding-block: .45rem; }
 .others ul { padding-top: .35rem; }
 :is(.papers, .others) :is(sub, sup) { font-size: .72em; line-height: 0; }
-.cites { font: 400 .8125rem/1.5 var(--head); color: var(--soft); }
-.cites span { display: inline-block; }
+/* On a line of their own, and apart without commas: some publishers' names have one. */
+.cites { display: flex; flex-wrap: wrap; column-gap: 1rem; margin-top: .2rem; font: 400 .875rem/1.4 var(--head); color: var(--soft); }
+.cites a { padding-block: .2rem; }
 .thread { font: 400 1rem/1.45 var(--head); color: var(--soft); }
 .thread a { color: var(--ink); }
 .added { font: 400 .875rem/1.45 var(--head); color: var(--soft); }
 .correction { background: var(--alert-paper); color: var(--alert); padding: .7rem .9rem; border-radius: 4px; }
 .correction .cites { color: inherit; }
 
-/* The old fact struck out, the new one written in. */
-.edit { font: 400 1.125rem/1.4 var(--head); }
-.edit dt { font-size: .9375rem; font-weight: 500; color: var(--soft); }
 
 .checked { color: var(--soft); }
 .checked.late { font: 500 1rem/1.45 var(--head); color: var(--alert); background: var(--alert-paper); padding: .7rem .9rem; margin-top: 1rem; border-radius: 4px; }
@@ -191,6 +197,7 @@ footer p + p { margin-top: .7rem; }
   .block > summary { grid-template-columns: 10.5rem minmax(0, 1fr) 1.25rem; align-items: baseline; }
   .block > summary::after { grid-column: 3; grid-row: 1; }
   .block h3 { font-size: 1.5rem; }
+  .more .block h3 { font-size: 1.1875rem; }
   .glance { grid-column: 2; }
   .ago { display: block; }
   .ago::before { content: none; }

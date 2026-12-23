@@ -16,9 +16,9 @@ const time = (date) => `<time datetime="${date}">${(date.startsWith(thisYear) ? 
 
 // Each link is named after its publisher, so a reader can judge a claim at a glance.
 function cites(item, sources) {
-  const links = item.sources.map((id, i) => {
+  const links = item.sources.map((id) => {
     const {publisher, title, url, language} = sources[id];
-    return `<span><a href="${esc(url)}" title="${esc(title)}">${esc(publisher)}${language ? ` (in ${esc(language)})` : ""}</a>${i < item.sources.length - 1 ? "," : ""}</span>`;
+    return `<a href="${esc(url)}" title="${esc(title)}">${esc(publisher)}${language ? ` (in ${esc(language)})` : ""}</a>`;
   });
   return `<span class="cites">${links.join(" ")}</span>`;
 }
@@ -47,6 +47,8 @@ function layout({title, description, root, page, body, footer, script = "site.js
   <meta name="apple-mobile-web-app-title" content="${SITE}">
   <link rel="icon" href="${root}icon.svg" type="image/svg+xml">
   <link rel="alternate" type="application/rss+xml" title="${SITE}" href="${root}feed.xml">
+  <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${root}site.css">
   <script type="module" src="${root}${script}"></script>
 </head>
@@ -80,11 +82,7 @@ function renderBlock(block, blocks) {
           <span class="glance">${esc(edit.subject)}: <del><span class="sr">was </span>${esc(edit.was)}</del> <ins><span class="sr">now </span>${esc(edit.now)}</ins></span>` : ""}
         </summary>
         <div class="inside">
-${correction ? `          <p class="correction">Corrected ${time(correction.date)}: ${esc(correction.text)} ${cites(correction, sources)}</p>\n` : ""}${after ? `          <p class="thread">Since then: ${link(after)}</p>\n` : ""}${edit ? `          <dl class="edit">
-            <dt>${esc(edit.subject)}</dt>
-            <dd><del><span class="sr">Was: </span>${esc(edit.was)}</del></dd>
-            <dd><ins><span class="sr">Now: </span>${esc(edit.now)}</ins></dd>
-          </dl>\n` : ""}${block.body.map((item) => `          <p>${esc(item.text)} ${cites(item, sources)}</p>`).join("\n")}
+${correction ? `          <p class="correction">Corrected ${time(correction.date)}: ${esc(correction.text)} ${cites(correction, sources)}</p>\n` : ""}${after ? `          <p class="thread">Since then: ${link(after)}</p>\n` : ""}${block.body.map((item) => `          <p>${esc(item.text)} ${cites(item, sources)}</p>`).join("\n")}
 ${before ? `          <p class="thread">Before this: ${link(before)}</p>\n` : ""}${block.added_on === block.happened_on ? "" : `          <p class="added">Added to this page ${time(block.added_on)}</p>\n`}        </div>
       </details>`;
 }

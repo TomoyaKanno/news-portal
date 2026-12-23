@@ -54,7 +54,7 @@ for (const {name, scheme, ...device} of [
   {name: "tablet", scheme: "light", viewport: {width: 834, height: 1112}},
   {name: "desktop", scheme: "light", viewport: {width: 1280, height: 900}},
 ]) {
-  const context = await browser.newContext({...device, colorScheme: scheme});
+  const context = await browser.newContext({...device, colorScheme: scheme, reducedMotion: "reduce"});
   const page = await context.newPage();
   await page.clock.setFixedTime(new Date(Date.parse(checkedAt) + 3_600_000));
   await serveWeather(page, QUIET());
