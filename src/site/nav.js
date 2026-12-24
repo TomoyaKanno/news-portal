@@ -23,6 +23,17 @@ export const DAY = 86_400_000;
 export const today = new Date().toLocaleDateString("en-CA"); // 2027-01-15, where the reader is
 export const daysSince = (date) => Math.round((Date.parse(today) - Date.parse(date)) / DAY);
 
+// Runs `action` when the reader comes back to a page that stood for so many minutes, or
+// for less if it is `urgent`.
+export function onReturn(minutes, action, urgent = () => false) {
+  let last = Date.now();
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden || (Date.now() - last < minutes * 60_000 && !urgent())) return;
+    last = Date.now();
+    action();
+  });
+}
+
 // A dot says that something new is waiting on that page. Each tab lists what its
 // page holds now. A page that was never opened gets no dot: all of it would be new.
 const isPaper = (id) => id.startsWith("10.");
@@ -51,13 +62,10 @@ for (const line of document.querySelectorAll("[data-checked]")) {
 // A tab left open overnight, or an app opened from the home screen, can wake up with
 // yesterday's page. It loads again if a newer one has been published since, or if the day
 // has changed: "today" and "3 days ago" were worked out when it opened.
-let looked = Date.now();
-document.addEventListener("visibilitychange", async () => {
-  const dayIsOver = daysSince(new Date().toLocaleDateString("en-CA")) < 0;
-  if (document.hidden || (!dayIsOver && Date.now() - looked < 600_000)) return;
-  looked = Date.now();
+const dayIsOver = () => daysSince(new Date().toLocaleDateString("en-CA")) < 0;
+onReturn(10, async () => {
   try {
     const answer = await fetch(location.pathname, {cache: "no-cache"});
-    if (answer.ok && (dayIsOver || !(await answer.text()).includes(`data-edition="${document.documentElement.dataset.edition}"`))) location.reload();
+    if (answer.ok && (dayIsOver() || !(await answer.text()).includes(`data-edition="${document.documentElement.dataset.edition}"`))) location.reload();
   } catch { /* offline: the old page is better than none */ }
-});
+}, dayIsOver);

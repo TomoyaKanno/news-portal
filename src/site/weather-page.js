@@ -1,6 +1,7 @@
 // Fetches the forecast when the page opens and writes it in. All text from the
 // service is set as text, never as markup.
 import {ELSEWHERE, elsewhere} from "./elsewhere.js";
+import {onReturn} from "./nav.js";
 import {STALE, get, getForecasts, getWarnings} from "./service.js";
 import {hangSign, signsAllowed} from "./sign.js";
 import {TIME_ZONE, current, hours, unknownTo, warnings} from "./weather.js";
@@ -134,16 +135,11 @@ async function loadElsewhere() {
   }
 }
 
-$("retry").addEventListener("click", load);
-dateNote();
-load();
-loadElsewhere();
-// A tab left open overnight should not show yesterday.
-let opened = Date.now();
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden || Date.now() - opened < 1_800_000) return;
-  opened = Date.now();
+function start() {
   dateNote();
   load();
   loadElsewhere();
-});
+}
+$("retry").addEventListener("click", load);
+start();
+onReturn(30, start); // a tab left open overnight should not show yesterday

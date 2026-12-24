@@ -27,7 +27,7 @@ export const behaviourChecks = (site) => {
       const session = await visit("four days late");
       await session.at(now + 4 * DAY);
       await session.open("");
-      expect(await session.count(".checked.late") === 1, "news: no warning four days after the last check");
+      expect(await session.count(".checked.late") === 1, "today: no warning four days after the last check");
       await session.close();
     },
 
@@ -276,9 +276,9 @@ export const behaviourChecks = (site) => {
         await session.page.evaluate(() => { window.old = true; document.dispatchEvent(new Event("visibilitychange")); });
         return session.page.waitForFunction(() => !window.old, null, {timeout: 1500}).then(() => true, () => false);
       };
-      expect(!await wakes(now + HOUR), "news: a page that wakes up loads again although nothing was published");
+      expect(!await wakes(now + HOUR), "today: a page that wakes up loads again although nothing was published");
       site.publish();
-      expect(await wakes(now + 2 * HOUR), "news: a page that wakes up stays old after a new one was published");
+      expect(await wakes(now + 2 * HOUR), "today: a page that wakes up stays old after a new one was published");
       await session.at(now + 15 * HOUR); // 11 at night
       await session.open("");
       expect(!await wakes(now + 15 * HOUR + 60_000), "today: a page that wakes up a minute later loads again");

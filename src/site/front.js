@@ -1,6 +1,6 @@
 // The front page: how old each story is, the lamps on the boards, and the weather now.
 import {light} from "./board.js";
-import {daysSince} from "./nav.js";
+import {daysSince, onReturn} from "./nav.js";
 import {STALE, getForecasts, getWarnings} from "./service.js";
 import {lampsAllowed} from "./sign.js";
 import {current, unknownTo, warnings} from "./weather.js";
@@ -75,11 +75,4 @@ async function readSky() {
   else say(level, advice, official === null ? "The official warnings could not be read" : line ?? summary);
 }
 readSky();
-
-// A page left open should not go on showing this morning.
-let opened = Date.now();
-document.addEventListener("visibilitychange", () => {
-  if (document.hidden || Date.now() - opened < 1_800_000) return;
-  opened = Date.now();
-  readSky();
-});
+onReturn(30, readSky);

@@ -27,6 +27,22 @@ const AXE_RULES = ["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa", "best-practice"]
 const sideways = () => document.documentElement.scrollWidth - window.innerWidth;
 const offScreen = () => [...document.querySelectorAll(".masthead *, main *")].filter((element) => element.checkVisibility() && !element.closest(".sr") && element.getBoundingClientRect().right > innerWidth + 1).slice(0, 3).map((element) => element.className || element.tagName);
 const spilling = () => [...document.querySelectorAll("main :is(h1, h2, h3, h4, p, summary, li, td, a)")].filter((element) => element.checkVisibility() && !element.closest(".sr") && element.clientWidth > 0 && element.scrollWidth > element.clientWidth + 1).slice(0, 3).map((element) => `"${element.textContent.trim().slice(0, 40)}"`);
+// Short words that the page had to break, because their column got too narrow.
+const broken = () => {
+  const found = [];
+  const texts = document.createTreeWalker(document.querySelector("main"), NodeFilter.SHOW_TEXT);
+  while (texts.nextNode() && found.length < 3) {
+    const {currentNode: text} = texts;
+    if (!text.parentElement.checkVisibility() || text.parentElement.closest(".sr")) continue;
+    for (const {0: word, index} of text.data.matchAll(/(?<!\p{L})\p{L}{3,11}(?!\p{L})/gu)) {
+      const range = document.createRange();
+      range.setStart(text, index);
+      range.setEnd(text, index + word.length);
+      if (new Set([...range.getClientRects()].map(({top}) => Math.round(top))).size > 1) found.push(`"${word}"`);
+    }
+  }
+  return found;
+};
 function titleOnPicture(element) {
   const image = element.querySelector("img");
   const words = document.createRange();
@@ -77,6 +93,8 @@ async function checkPage(session, file, name, {expect, shot}) {
   await page.evaluate((size) => { document.documentElement.style.fontSize = size; }, name.startsWith("phone") ? "200%" : "150%");
   const large = [...await page.evaluate(offScreen), ...await page.evaluate(spilling)];
   expect(large.length === 0, `${where}: with large text, ${large.join(", ")} does not fit`);
+  const parts = await page.evaluate(broken);
+  expect(parts.length === 0, `${where}: with large text, ${parts.join(", ")} is broken over two lines`);
   await page.evaluate(() => { document.documentElement.style.fontSize = ""; });
 }
 

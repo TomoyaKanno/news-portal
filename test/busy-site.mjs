@@ -2,21 +2,12 @@
 // headlines, a correction, a topic with one story and no picture, a week that has
 // just begun, a dangerous day. The browser checks run on it, so a quiet week of real
 // news cannot hide a broken feature. It obeys the same rules as real content.
-import {ROOM} from "../src/site/board.js";
-import {lampsWide} from "../src/site/sign.js";
-
 export const TODAY = "2027-03-10"; // a Wednesday
 export const NOW = Date.parse(`${TODAY}T08:00:00-05:00`);
 const written = (hour) => `${TODAY}T0${hour}:00:00-05:00`;
 const daysAgo = (days) => new Date(Date.parse(TODAY) - days * 86_400_000).toISOString().slice(0, 10);
 const cut = (text, length) => text.repeat(9).slice(0, length - 1).trimEnd().padEnd(length, "n");
 const sentence = (count) => `${Array.from({length: count}, (_, i) => ["Regulators", "said", "the", "extraordinarily", "long", "certification", "programme", "would", "take", "another", "year"][i % 11]).join(" ")}.`;
-
-const widest = () => { // for the board: as many lamps as there is room for
-  let text = "Mammoths swim across swamps";
-  while (lampsWide(`${text}i`) <= ROOM) text += "i";
-  return text;
-};
 
 let sources = 0;
 const source = (date, more = {}) => ({publisher: "Example News", title: "A report", url: `https://example.com/${++sources}`, date, ...more});
@@ -67,7 +58,7 @@ const labs = [
 ].map((row) => ({...row, id: row.lab.toLowerCase().replace(" ", "-")}));
 
 const paper = (doi, date, more = {}) => ({doi, title: "Trapping CO_2_ with ^13^C-labelled frameworks in unusually long and hyphenated-everything conditions", author: "Maximiliane Schwarzenegger-Leutheusser", lab: "Aikaterini Papadopoulou-Konstantinidis", date, ...more});
-const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), short: widest(), org: "The University of Texas MD Anderson Cancer Center", lab_org: "Max Planck Institute for Evolutionary Anthropology", summary: sentence(30)});
+const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), short: "Mammoths swim across swamps", /* 154 lamps, where 155 have room */ org: "The University of Texas MD Anderson Cancer Center", lab_org: "Max Planck Institute for Evolutionary Anthropology", summary: sentence(30)});
 const week = (journal, doi, monday, picks, others) => ({
   journal, week: monday,
   picks: Array.from({length: picks}, (_, i) => pick(doi(monday, i), monday)),
