@@ -1,5 +1,5 @@
-// On every page: what this browser remembers, the dots on the tabs, and a fresh
-// copy for a page that wakes up old.
+// On every page: what this browser remembers, what day it is, the dots on the tabs, and a
+// fresh copy for a page that wakes up old.
 export const store = {
   get(key, fallback) {
     let saved = null;
@@ -18,6 +18,10 @@ export const store = {
 };
 export const SEEN = "stet-seen-blocks"; // stories opened, and papers that were on show
 export const SHOWN = "stet-shown"; // stories whose headline was on show, with the day
+
+export const DAY = 86_400_000;
+export const today = new Date().toLocaleDateString("en-CA"); // 2027-01-15, where the reader is
+export const daysSince = (date) => Math.round((Date.parse(today) - Date.parse(date)) / DAY);
 
 // A dot says that something new is waiting on that page. Each tab lists what its
 // page holds now. A page that was never opened gets no dot: all of it would be new.

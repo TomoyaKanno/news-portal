@@ -2,6 +2,8 @@
 // named after its Monday.
 import {readdir, readFile} from "node:fs/promises";
 import path from "node:path";
+import {ROOM} from "./site/board.js";
+import {lampsWide} from "./site/sign.js";
 
 // A DOI names its journal, so sister journals such as Nature Medicine or Cell
 // Reports can never slip in. This is also the order on the page.
@@ -84,8 +86,10 @@ export function paperProblems({journal, week, picks, others}, today) {
     need(labOrg === undefined || (lab && isText(labOrg) && labOrg !== org), `${doi} has a lab_org without a lab, or the same as org; leave it out`);
     need(isDate(date) && weekOf(date) === week && date <= today, `${doi} needs the day it came out, in the week of ${week} and not in the future`);
   }
-  for (const {doi, line, summary} of picks ?? []) {
+  for (const {doi, line, short, summary} of picks ?? []) {
     need(isText(line) && line.length <= LONGEST_LINE && !/[.]$/.test(line), `${doi} needs a line of at most ${LONGEST_LINE} characters, with no period`);
+    need(isText(short) && !/[.]$/.test(short), `${doi} needs a short headline for the board on the front page, with no period`);
+    need(!isText(short) || lampsWide(short) <= ROOM, `${doi} has a short headline that is ${lampsWide(short ?? "") - ROOM} lamps too wide for the board, and a letter takes about six`);
     need(isText(summary) && summary.split(/\s+/).length <= LONGEST_SUMMARY && /[.?]$/.test(summary), `${doi} needs a one-sentence summary of at most ${LONGEST_SUMMARY} words`);
   }
   return problems;

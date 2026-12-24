@@ -1,6 +1,7 @@
-// A sign made of lamps, like the ones over the doors of old bullet trains. It carries what
-// a page keeps folded away: a line goes by and tells what is in there. It is a picture of
-// a list that stands beside it as text, for whoever cannot see it, or wants to read on.
+// Signs made of lamps, like the ones over the doors of old bullet trains and on their
+// platforms. A sign is always a picture of text that stands beside it, for whoever cannot
+// see it, or wants to read on. This file has the lamps, what makes any sign run, and the
+// sign for a line that opens a list. The boards of the front page are in board.js.
 
 // Five columns for each character from space to ~, top lamp first. The usual 5 by 7
 // letters, with an eighth row for the tails of g, j, p, q and y.
@@ -31,17 +32,16 @@ const lettersOf = (text) => [...text].flatMap((character) => {
   const lit = columns.map((column) => column > 0);
   return [...columns.slice(lit.indexOf(true), lit.lastIndexOf(true) + 1), 0];
 });
-const columnsOf = (parts) => parts.flatMap(([text, color]) => lettersOf(text).map((bits) => [bits, color]));
+export const columnsOf = (parts) => parts.flatMap(([text, color]) => lettersOf(text).map((bits) => [bits, color]));
 
-const COLORS = {amber: "#ffb52e", green: "#74ff80", red: "#ff5f4a"}; // the three that such signs had
+export const lampsWide = (text) => columnsOf([[text, "amber"]]).length - 1; // the last column is the space after it
+
+const COLORS = {amber: "#ffb52e", green: "#74ff80", red: "#ff5f4a", soft: "#b98537"}; // the three that such signs had, and amber turned down
 const [UNLIT, PANEL] = ["#2d272b", "#110e12"];
-const [ABOVE, ROWS] = [5, 17]; // dark rows over the letters, and all of them
-const LEFT = 3; // where an entry begins
-const [SPACE, GAP] = [6, 34]; // after a number, and between the two times a text goes by
-const LAMP = 2.2; // the width of a lamp, in the page's pixels
-const SPEED = 60; // steps a second: one in every frame, because an uneven step stutters
-const [PAUSE, READ] = [60, 210]; // steps of rest before a text moves off, and for one that fits
-const ROLL = 2; // steps for each row when one entry gives way to the next
+export const STEPS = 60; // a second: one in every frame, because an uneven step stutters
+export const LEFT = 3; // where an entry begins
+export const SPACE = 6; // after a number
+export const at = (columns, x, row, within = {}) => ({columns, x, row, within: {top: 0, bottom: Infinity, left: 0, ...within}});
 
 const surface = (width, height, paint) => {
   const canvas = Object.assign(document.createElement("canvas"), {width, height});
@@ -58,103 +58,144 @@ const lamp = (size, color, rings) => surface(size * 3, size * 3, (pen) => {
     pen.fill();
   }
 });
+// Lamps are small, so a screen with one dot to a pixel gets a picture with two.
+const fine = () => Math.max(2, devicePixelRatio);
+const dots = (size) => Math.max(2, Math.round(size * fine()));
+export const lampSize = (size) => dots(size) / fine(); // what a lamp really measures on this screen
 
-// Readers who asked for less motion, or who set very large text, keep the plain line:
-// lamps cannot stand still and say everything, and they cannot grow with the letters.
-export const signsAllowed = () => !matchMedia("(prefers-reduced-motion: reduce)").matches && parseFloat(getComputedStyle(document.documentElement).fontSize) <= 22;
+// Lamps cannot grow with the letters, and high contrast has colors of its own.
+export const lampsAllowed = () => parseFloat(getComputedStyle(document.documentElement).fontSize) <= 22 && !matchMedia("(forced-colors: active)").matches;
+export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Puts a sign on the line that opens `details`. Each entry has `parts`, a list of texts
-// with their colors, and it may have a `number`. As on the trains, the number stands still
-// at the left while its text goes by, twice. Then the sign rolls up to the next entry. A
-// text that fits just stands there for a while. The sign runs while it is in sight and
-// the list is closed.
+// Hangs a sign in `box` and runs it while it is in sight. What it shows is a program: for a
+// number of lamps side by side it gives the `rows`, the `steps` each entry takes, and
+// `draw(entry, step)`, the columns that are lit then and where they are. With `ends` it comes
+// to rest at that step. Signs with `together` keep the page's time, so they change in the
+// same moment. A `still` one shows its last step, or its first if it has no end.
+export function hang(box, program, {size, together = false, still = false, runs = () => true, tell = () => {}}) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 0; // a new one is 300 wide, and a sign can really be that wide
+  canvas.setAttribute("aria-hidden", "true");
+  box.append(canvas);
+  const pen = canvas.getContext("2d");
+  let [show, board, lamps, dot, across] = [null, null, {}, 0, 0];
+  let [entry, step, last] = [0, 0, ""];
+
+  const paint = (anew = false) => {
+    const lit = show.draw(entry, step);
+    const now = lit.map(({x, row}) => `${x},${row}`).join();
+    if (!anew && now === last) return;
+    last = now;
+    pen.drawImage(board, 0, 0);
+    for (const {columns, x, row, within} of lit) for (let i = Math.max(0, within.left - x); i < columns.length && x + i < across; i++) {
+      const [bits, color] = columns[i];
+      for (let bit = 0; bit < 8; bit++) if (bits >> bit & 1 && row + bit >= within.top && row + bit < within.bottom) pen.drawImage(lamps[color], (x + i - 1) * dot, (row + bit - 1) * dot);
+    }
+  };
+  const fit = () => {
+    const width = Math.round(box.clientWidth * fine());
+    if (width === 0 || width === canvas.width) return;
+    dot = dots(size);
+    across = Math.ceil(width / dot);
+    show = program(across);
+    if (still) step = show.ends ?? 0; // otherwise it goes on where it was
+    const height = show.rows * dot;
+    Object.assign(canvas, {width, height});
+    canvas.style.width = `${width / fine()}px`;
+    box.style.height = `${height / fine()}px`;
+    const dark = lamp(dot, UNLIT, [[.4, 1]]);
+    board = surface(width, height, (under) => {
+      under.fillStyle = PANEL;
+      under.fillRect(0, 0, width, height);
+      for (let i = 0; i < show.rows * across; i++) under.drawImage(dark, (i % across - 1) * dot, (Math.floor(i / across) - 1) * dot);
+    });
+    lamps = Object.fromEntries(Object.entries(COLORS).map(([name, color]) => [name, lamp(dot, color, [[1.35, .1], [.85, .24], [.56, 1]])]));
+    paint(true);
+    run();
+  };
+
+  let [frame, then, owed, inSight] = [0, 0, 0, false];
+  const keepTime = () => {
+    let left = Math.floor(performance.now() * STEPS / 1000) % show.steps.reduce((sum, steps) => sum + steps, 0);
+    entry = 0;
+    while (left >= show.steps[entry]) left -= show.steps[entry++];
+    step = left;
+  };
+  const advance = (now) => {
+    owed = Math.min(owed + (now - then) * STEPS / 1000, 4); // a slow phone falls behind instead of jumping
+    then = now;
+    const go = Math.floor(owed + .25);
+    owed -= go;
+    for (let i = 0; i < go; i++) if (++step >= show.steps[entry]) [entry, step] = [(entry + 1) % show.steps.length, 0];
+  };
+  const tick = (now) => {
+    if (together) keepTime(); else advance(now);
+    paint();
+    tell(show, entry, step);
+    if (!(step >= show.ends)) frame = requestAnimationFrame(tick); // at rest it costs nothing
+  };
+  function run() {
+    cancelAnimationFrame(frame);
+    if (!show || still || !inSight || !runs() || step >= show.ends) return;
+    then = performance.now();
+    frame = requestAnimationFrame(tick);
+  }
+  fit();
+  new ResizeObserver(() => requestAnimationFrame(fit)).observe(box);
+  // Several reports can come at once, and only the last one still holds.
+  new IntersectionObserver((reports) => { inSight = reports.at(-1).isIntersecting; run(); }, {threshold: .5}).observe(box);
+  return run;
+}
+
+// Lamps that cannot move cannot say everything here, so a reader who wants less motion
+// keeps the plain line.
+export const signsAllowed = () => lampsAllowed() && !calm();
+
+const [ABOVE, ROWS] = [5, 17]; // dark rows over the letters, and all of them
+const GAP = 34; // between the two times a text goes by
+const LAMP = 2.2; // the width of a lamp, in the page's pixels
+const [PAUSE, READ] = [60, 210]; // steps of rest before a text moves off, and for one that fits
+const ROLL = ROWS * 2; // steps in which one entry gives way to the next
+
+// As on the trains, a number stands still at the left while its text goes by, twice. Then
+// the sign rolls up to the next entry. A text that fits just stands there for a while.
+const oneLine = (entries) => (across) => {
+  const items = entries.map(({number = "", parts}) => {
+    const tag = columnsOf([[number, "green"]]);
+    const text = columnsOf(parts);
+    const home = LEFT + (tag.length > 0 ? tag.length + SPACE : 0);
+    const fits = home + text.length <= across;
+    return {number, tag, text, home, fits, rests: fits ? READ : PAUSE, passes: fits ? 0 : 2 * text.length + GAP};
+  });
+  const write = ({tag, text, home}, up, gone = 0) => [
+    at(tag, LEFT, ABOVE - up),
+    at(text, home - gone, ABOVE - up, {left: home}),
+    ...(gone > 0 ? [at(text, home - gone + text.length + GAP, ABOVE - up, {left: home})] : []), // the second time follows the first
+  ];
+  return {
+    rows: ROWS,
+    steps: items.map(({rests, passes}) => rests + passes + ROLL),
+    says: (i, step) => `${items[i].number} ${step < items[i].rests ? "rest" : step < items[i].rests + items[i].passes ? "pass" : "roll"}`,
+    draw(i, step) {
+      const item = items[i];
+      const rolled = step - item.rests - item.passes;
+      if (rolled < 0) return write(item, 0, Math.max(0, step - item.rests));
+      const up = Math.floor(rolled / 2);
+      return [...write(item.fits ? item : {...item, text: []}, up), ...write(items[(i + 1) % items.length], up - ROWS)];
+    },
+  };
+};
+
+// Puts a sign on the line that opens `details`. Each entry has `parts`, a list of texts with
+// their colors, and it may have a `number`. The sign runs while the list is closed.
 export function hangSign(details, entries) {
   const summary = details.querySelector("summary");
   summary.firstElementChild.classList.add("sr");
   summary.querySelector(".sign")?.remove();
   const box = Object.assign(document.createElement("span"), {className: "sign"});
-  const canvas = document.createElement("canvas");
-  canvas.setAttribute("aria-hidden", "true");
-  box.append(canvas);
   summary.append(box);
-  const pen = canvas.getContext("2d");
-  const items = entries.map(({number = "", parts}) => {
-    const tag = columnsOf([[number, "green"]]);
-    return {number, tag, text: columnsOf(parts), home: LEFT + (tag.length > 0 ? tag.length + SPACE : 0)};
-  });
-  let [size, across, board, lamps] = [0, 0, null, {}];
-  let [shown, phase, count] = [0, "rest", 0]; // which entry, what it is doing, and for how many steps
-
-  const write = ({tag, text, home}, gone, rows) => {
-    const light = ([bits, color], column) => {
-      for (let bit = 0; bit < 8; bit++) if (bits >> bit & 1) pen.drawImage(lamps[color], (column - 1) * size, (ABOVE + rows + bit - 1) * size);
-    };
-    tag.forEach((column, x) => light(column, LEFT + x));
-    const again = gone > 0 ? [home - gone + text.length + GAP] : []; // the second time follows the first
-    for (const start of [home - gone, ...again]) {
-      for (let x = Math.max(0, home - start); x < text.length && start + x < across; x++) light(text[x], start + x);
-    }
-  };
-  const draw = () => {
-    pen.drawImage(board, 0, 0);
-    if (phase !== "roll") return write(items[shown], phase === "pass" ? count : 0, 0);
-    const rows = Math.floor(count / ROLL);
-    write({...items[shown], text: fits(items[shown]) ? items[shown].text : []}, 0, -rows);
-    write(items[(shown + 1) % items.length], 0, ROWS - rows);
-  };
-  const fits = ({text, home}) => home + text.length <= across;
-  const enter = (next) => { [phase, count] = [next, 0]; };
-  const advance = () => {
-    const item = items[shown];
-    count++;
-    if (phase === "rest" && count >= (fits(item) ? READ : PAUSE)) enter(fits(item) ? "roll" : "pass");
-    else if (phase === "pass" && count >= 2 * item.text.length + GAP) enter("roll");
-    else if (phase === "roll" && count >= ROWS * ROLL) {
-      shown = (shown + 1) % items.length;
-      enter("rest");
-    }
-    box.dataset.shows = `${items[shown].number} ${phase}`;
-  };
-  const fit = () => {
-    const width = Math.round(box.clientWidth * devicePixelRatio);
-    if (width === 0 || width === canvas.width) return;
-    size = Math.max(2, Math.round(LAMP * devicePixelRatio));
-    across = Math.ceil(width / size);
-    const height = ROWS * size;
-    Object.assign(canvas, {width, height});
-    canvas.style.width = `${width / devicePixelRatio}px`;
-    box.style.height = `${height / devicePixelRatio}px`;
-    const dark = lamp(size, UNLIT, [[.4, 1]]);
-    board = surface(width, height, (under) => {
-      under.fillStyle = PANEL;
-      under.fillRect(0, 0, width, height);
-      for (let i = 0; i < ROWS * across; i++) under.drawImage(dark, (i % across - 1) * size, (Math.floor(i / across) - 1) * size);
-    });
-    lamps = Object.fromEntries(Object.entries(COLORS).map(([name, color]) => [name, lamp(size, color, [[1.35, .1], [.85, .24], [.56, 1]])]));
-    draw();
-  };
-  fit();
-  new ResizeObserver(() => requestAnimationFrame(fit)).observe(box);
-
-  let [frame, last, owed] = [0, 0, 0];
-  const step = (now) => {
-    owed = Math.min(owed + (now - last) * SPEED / 1000, 4); // a slow phone falls behind instead of jumping
-    last = now;
-    const steps = Math.floor(owed + .25);
-    owed -= steps;
-    for (let i = 0; i < steps; i++) advance();
-    if (steps > 0) draw();
-    frame = requestAnimationFrame(step);
-  };
-  let inSight = false;
   let held = false;
-  const run = () => {
-    cancelAnimationFrame(frame);
-    if (!inSight || held || details.open) return;
-    last = performance.now();
-    frame = requestAnimationFrame(step);
-  };
-  new IntersectionObserver(([{isIntersecting}]) => { inSight = isIntersecting; run(); }, {threshold: .5}).observe(box);
+  const run = hang(box, oneLine(entries), {size: LAMP, runs: () => !held && !details.open, tell: (show, entry, step) => { box.dataset.shows = show.says(entry, step); }});
   details.addEventListener("toggle", run);
   if (matchMedia("(hover: hover)").matches) for (const [event, holds] of [["mouseenter", true], ["mouseleave", false]]) box.addEventListener(event, () => { held = holds; run(); });
 }

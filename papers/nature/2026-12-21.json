@@ -3,6 +3,7 @@
     {
       "doi": "10.1038/s41586-026-11457-9",
       "line": "AI put an estimated 100,000 fake citations into papers in 2025",
+      "short": "AI invents fake citations",
       "title": "Large language model use distorts the scientific record with hallucinated citations",
       "author": "Zhenyue Zhao",
       "corresponding": [
@@ -16,6 +17,7 @@
     {
       "doi": "10.1038/s41586-026-11564-7",
       "line": "Human cells with no HOX genes cannot form the body’s first segments",
+      "short": "No HOX genes, no segments",
       "title": "Defective human somitogenesis in the absence of HOX genes",
       "author": "Kongju Zhu",
       "corresponding": [
@@ -29,6 +31,7 @@
     {
       "doi": "10.1038/s41586-026-11327-4",
       "line": "One electrical surge can rapidly retune a brain cell in mice",
+      "short": "One surge retunes a neuron",
       "title": "Dendritic plateau potentials drive rapid plasticity and learning in the neocortex",
       "author": "Courtney E. Yaeger",
       "corresponding": [
@@ -42,6 +45,7 @@
     {
       "doi": "10.1038/s41586-026-11469-5",
       "line": "Birds whose brains were cooled while learning sang a sped-up song",
+      "short": "Cooled birds sing faster",
       "title": "A neural clock underlying an auditory memory",
       "author": "Andrew H. Bahle",
       "corresponding": [
@@ -55,6 +59,7 @@
     {
       "doi": "10.1038/s41586-026-11456-w",
       "line": "A brain-inspired chip learns mazes and plans routes by itself",
+      "short": "A chip learns mazes alone",
       "title": "On-chip training and planning with cognitive maps on a memristive chip",
       "author": "Tong Wang",
       "corresponding": [

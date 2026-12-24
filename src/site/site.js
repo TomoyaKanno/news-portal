@@ -1,18 +1,9 @@
-// The news, science and log pages. All of them read fine without any of this.
-import {SEEN, SHOWN, store} from "./nav.js";
+// Every page but the weather. All of them read fine without any of this.
+import {DAY, SEEN, SHOWN, daysSince, store, today} from "./nav.js";
 import {hangSign, signsAllowed} from "./sign.js";
 import {ageOf, pileCards} from "./cards.js";
 
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
-const DAY = 86_400_000;
-const today = new Date().toLocaleDateString("en-CA"); // 2027-01-15, where the reader is
-const daysSince = (date) => Math.round((Date.parse(today) - Date.parse(date)) / DAY);
-
-// The weather note's first sentence, until the note was read or is old. It comes
-// first, before anything scrolls: whatever appears later pushes the page down.
-const headsUp = document.querySelector(".heads-up");
-const warns = headsUp !== null && Date.now() < Date.parse(headsUp.dataset.until) && store.get("stet-note-read") !== headsUp.dataset.written;
-if (warns) headsUp.hidden = false;
 
 // Say how long ago the last check was, and warn when the mornings have stopped:
 // otherwise a broken check and a quiet week would look the same.
@@ -142,15 +133,3 @@ if (views) {
   views.hidden = false;
   if (store.get("stet-view") === "lead") lay("lead");
 }
-
-// A sentence written this morning gives way to a warning that came out after it.
-async function checkWarnings() {
-  const {API, PLACE, unknownTo, warnings} = await import("./weather.js");
-  const response = await fetch(`${API}/alerts/active?point=${PLACE}`);
-  const [newer] = unknownTo(headsUp.dataset.knew, warnings(await response.json(), Date.now()));
-  if (!newer) return;
-  headsUp.dataset.level = "none";
-  headsUp.querySelector("strong").textContent = `${newer.event}:`;
-  headsUp.querySelector("span").textContent = newer.when;
-}
-if (warns) checkWarnings().catch((error) => console.warn("Warnings unavailable:", error));

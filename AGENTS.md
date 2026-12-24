@@ -18,15 +18,26 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - `topics/<topic>/brief.json` says what counts as news for a topic: two lists of examples, and an optional `test`, one question to judge by. The log page shows all three.
 - `src/content.mjs` decides whether content is valid, and `src/papers.mjs` does so for papers. Put a new content rule there, with a test.
 - `src/pages/` has one file for each page, and `parts.mjs` for what they share. `src/build.mjs` writes the site to a folder.
-- `src/site/` is what the browser gets. `weather.js` turns the forecast into what the page shows, with no page or network code, so it can be tested.
+- `src/site/` is what the browser gets. `weather.js` turns the forecast into what the page shows, with no page or network code, so it can be tested. `service.js` asks for it. `sign.js` has the lamps and what makes a sign run, and `board.js` the boards.
 - `test/busy-site.mjs` is a made-up site that uses every feature at the limit of the rules. The browser checks run on it as well as on the real one. When you add a feature, put it there and check it in `scripts/smoke/`.
+
+## The front page
+
+- It answers "is there anything new?" on one or two screens of a phone: the weather, the newest story of each topic, and the top five of three journals. Every line leads to its own page. It holds nothing that is not on one of them, and nothing to open or set.
+- A topic stands there for seven days after its newest story, and the three newest topics always do. New cars come last.
+- The three journals each have a board like the ones over a platform, in a dark metal frame with the name printed on it (`src/site/board.js`). The owner designed this step by step: the names on the frame and not in lamps, three boards and not one that turns, a small window that flips between "New: Yesterday" and the date. The name is lit from behind while the journal has something from today or yesterday.
+- Lamps stay on the boards. The owner tried little lamp signs in the news box and took them out, because the box is flat. What is new there says so in plain green type.
+- "New" here means that it happened today or yesterday, the same for every reader. The blue mark on the other pages means new to this reader. Keep the two apart.
+- A board shows a pick's `line` where it fits and its `short` headline elsewhere. The text stays under the lamps for a screen reader, and takes their place for a reader who set large letters or high contrast.
+- The weather there is the note's first sentence, with the temperature and any warning read live. A newer warning takes the note's place, and an old note gives way to the forecast.
+- The news was on the front page until December 2026. `src/site/front.js` sends old links to a story on to `/news/`, so keep that.
 
 ## How it should look and behave
 
 - Design for a phone first. The page must be useful with every block closed, and the first screen belongs to stories. Explain the site in the footer or the log, not above the first headline.
 - Each section is one box with a thin border (`--edge`), a little darker than the lines between its blocks (`--rule`). Keep the two apart.
 - Sections are laid out by their own width (`@container section`), so a narrow column on a computer looks like a phone. From 72rem they stand side by side.
-- Blue (`--new`) means new, and nothing else is blue. A story is marked until it is opened, or until the day after its headline was on screen, so nobody has to clear marks by hand. A dot on a tab means something new is waiting on that page.
+- Blue (`--new`) means new to this reader, and nothing else is blue. A story is marked until it is opened, or until the day after its headline was on screen, so nobody has to clear marks by hand. A dot on a tab means something new is waiting on that page.
 - A block with an `edit` shows it while closed: the old fact struck out, the new one written in. Keep it short enough for one or two lines.
 - A page that was left open checks for a newer edition when the reader comes back to it, and loads it (`src/site/nav.js`). Yesterday's page must not pass for today's.
 - Nothing may move once the page is up. Safari does not hold the reader's place when something appears higher up.
@@ -38,6 +49,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - The reader can switch between five lines and a lead story. Keep both working.
 - Drafts come from `npm run papers`, so titles and links are never typed by hand.
 
+- Each pick also has a `short` headline for the front page. `ROOM` in `src/site/board.js` is how many lamps it may take on the narrowest phone, and the content check measures it.
 - The titles that were not picked for Nature go by on a lamp sign like the ones in old bullet trains (`src/site/sign.js`), on the line that opens their list. The owner is fond of it and chose how it moves: the green number stands still at the left, its title goes by twice, and then the sign rolls up to the next one. Behind the title, in red, come the first author, the corresponding author with an envelope, and the lab, which he asked for too. It runs only while it is in sight and the list is closed, and it is always a picture of text that stands beside it.
 
 ## Weather
@@ -45,8 +57,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - Today's forecast and the warnings are read from the National Weather Service in the visitor's browser, so they are never stale. Warnings are shown exactly as issued.
 - The colored note is the morning run's own judgement, in `weather/note.json`. Do not turn it back into rules. The page takes it down after 30 hours and greys it out when a warning appears that the note did not know about. Keep both: old or overtaken advice must never look current.
 - The same sign at the end of the page tells the weather in five other cities, which the owner chose (`src/site/elsewhere.js`). It comes from Open-Meteo, because the National Weather Service covers the United States only. It is an extra: when that service does not answer, the page says nothing about it.
-- Green, yellow and red belong to that note only, and always come with words.
-- On a yellow or red day its first sentence stands above the news until the reader has opened the weather page. It never shows on a green day or when it is old, and it gives way to a newer official warning.
+- Green, yellow and red papers belong to that note only, and always come with words.
 
 ## Pictures
 

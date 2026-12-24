@@ -3,6 +3,7 @@
     {
       "doi": "10.1016/j.cell.2026.11.017",
       "line": "An AI finds patients whose tumors are genetically alike",
+      "short": "AI matches similar tumors",
       "title": "Learning patient similarity from tumor genomics for precision oncology",
       "author": "Maha Shady",
       "corresponding": [
@@ -16,6 +17,7 @@
     {
       "doi": "10.1016/j.cell.2026.11.011",
       "line": "Part of a jumping gene now helps control human genes",
+      "short": "Jumping gene took a new job",
       "title": "Transposable element co-option drives transcription factor neofunctionalization",
       "author": "Olga Rosspopoff",
       "corresponding": [
@@ -30,6 +32,7 @@
     {
       "doi": "10.1016/j.cell.2026.10.048",
       "line": "How a jellyfish reprograms its genes to grow young again",
+      "short": "How a jellyfish grows young",
       "title": "Genome reprogramming drives life cycle reversal and organismal rejuvenation",
       "author": "Anastasia P. Grigorenko",
       "corresponding": [
@@ -43,6 +46,7 @@
     {
       "doi": "10.1016/j.cell.2026.11.019",
       "line": "Engineered immune cells settled in mouse brains and cleared plaques",
+      "short": "Immune cells clear plaques",
       "title": "Engineered T cells extensively populate the healthy brain via calibrated signaling",
       "author": "William H. Xie",
       "corresponding": [
@@ -57,6 +61,7 @@
     {
       "doi": "10.1016/j.cell.2026.11.021",
       "line": "Blocking a nutrient’s recycling reversed heart failure in animals",
+      "short": "Reversing heart failure",
       "title": "Targeting the methionine salvage pathway remodels the cardiac epigenome, rescues metabolism, and attenuates HFpEF",
       "author": "Qihao Sun",
       "corresponding": [

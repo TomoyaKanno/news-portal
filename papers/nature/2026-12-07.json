@@ -3,6 +3,7 @@
     {
       "doi": "10.1038/s41586-026-11407-5",
       "line": "A mystery mutation pattern may come from DNA-copying errors",
+      "short": "Mutations from DNA copying?",
       "title": "Collateral mutagenesis funnels varied DNA damage types into signature SBS5",
       "author": "Natanael Spisak",
       "corresponding": [
@@ -18,6 +19,7 @@
     {
       "doi": "10.1038/s41586-026-11383-w",
       "line": "Dog breeds’ family lines split at least 1,000 years ago",
+      "short": "Dog breeds split long ago",
       "title": "Lineages leading to European dog breeds diverged by the high Middle Ages",
       "author": "Laura Botigué",
       "corresponding": [
@@ -34,6 +36,7 @@
     {
       "doi": "10.1038/s41586-026-11397-4",
       "line": "A gene therapy for severe autism helped monkeys in one dose",
+      "short": "Autism therapy aids monkeys",
       "title": "Gene therapy improves phenotypes in a SHANK3 marmoset model of autism",
       "author": "William Menegas",
       "corresponding": [
@@ -50,6 +53,7 @@
     {
       "doi": "10.1038/s41586-026-11419-1",
       "line": "Reported dengue cases are up about 34-fold since 1990",
+      "short": "Dengue cases up 34-fold",
       "title": "Rapid global growth and intensification of dengue since 1990",
       "author": "Ahyoung Lim",
       "corresponding": [
@@ -63,6 +67,7 @@
     {
       "doi": "10.1038/s41586-026-11386-7",
       "line": "Human relatives butchered an elephant 2.6 million years ago",
+      "short": "Ancient elephant butchery",
       "title": "The oldest known elephant butchery event",
       "author": "David R. Braun",
       "corresponding": [

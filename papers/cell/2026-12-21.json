@@ -3,6 +3,7 @@
     {
       "doi": "10.1016/j.cell.2026.11.034",
       "line": "Genes that bacteria build from RNA shut cells down to stop viruses",
+      "short": "Genes from RNA stop viruses",
       "title": "RNA-templated gene synthesis converges on membrane depolarization for antiviral defense",
       "author": "Murat Buyukyoruk",
       "corresponding": [
@@ -16,6 +17,7 @@
     {
       "doi": "10.1016/j.cell.2026.11.035",
       "line": "T cells keep antibodies in check by attacking the cells that make them",
+      "short": "T cells rein in antibodies",
       "title": "Synapse-seq reveals cytotoxic CD4^+^ T cell suppression of human antibody responses",
       "author": "Karan R. Kathuria",
       "corresponding": [
@@ -29,6 +31,7 @@
     {
       "doi": "10.1016/j.cell.2026.11.036",
       "line": "One small change helps cancer-fighting T cells avoid wearing out",
+      "short": "T cells that tire less",
       "title": "Exhaustion-proof TCR-T cells for solid tumors through recalibration of TCR signaling",
       "author": "Kun Wang",
       "corresponding": [

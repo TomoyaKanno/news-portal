@@ -3,6 +3,7 @@
     {
       "doi": "10.1038/s41586-026-11440-4",
       "line": "An AI predicts the many shapes a protein shifts between",
+      "short": "AI maps how proteins shift",
       "title": "Conformational ensemble prediction for multidomain proteins and complexes",
       "author": "Junjie Zhu",
       "corresponding": [
@@ -16,6 +17,7 @@
     {
       "doi": "10.1038/s41586-026-11438-y",
       "line": "Signs of superconductivity near −3°C, under crushing pressure",
+      "short": "Superconducting near −3°C?",
       "title": "Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H",
       "author": "Yinggang Song",
       "corresponding": [
@@ -30,6 +32,7 @@
     {
       "doi": "10.1038/s41586-026-11432-4",
       "line": "Small DNA changes set human neurons apart from chimps’",
+      "short": "DNA sets our neurons apart",
       "title": "FOS binding sites shape evolution of human activity-dependent gene programs",
       "author": "Ava C. Carter",
       "corresponding": [
@@ -45,6 +48,7 @@
     {
       "doi": "10.1038/s41586-026-11450-2",
       "line": "A study of 80,000 children ties 6,073 DNA sites to health",
+      "short": "6,073 DNA links to health",
       "title": "Genome-wide association study of child health and development in Japan",
       "author": "Natsuhiko Kumasaka",
       "org": "JECS Genetics Research Group",
@@ -54,6 +58,7 @@
     {
       "doi": "10.1038/s41586-026-11422-6",
       "line": "A new antibiotic hits TB where no current drug does",
+      "short": "New antibiotic jams TB",
       "title": "A selective antimycobacterial agent targeting a unique site on the ribosome",
       "author": "Michael A. Cook",
       "corresponding": [

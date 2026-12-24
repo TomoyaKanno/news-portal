@@ -17,6 +17,7 @@ const written = (date, format) => `<time datetime="${date}">${format.format(new 
 // The site is built every morning, so "this year" is never more than a day behind.
 export const day = (date) => written(date, date.startsWith(thisYear) ? dayMonth : dayYear);
 export const shortDay = (date) => written(date, dayMonth);
+export const firstSentence = (text) => /^.+?[.!?](?=\s|$)/.exec(text)?.[0] ?? text;
 export const today = () => new Intl.DateTimeFormat("en-CA", {timeZone: "America/New_York"}).format(new Date());
 export const moment = (time) => dayTime.format(new Date(time));
 
@@ -70,10 +71,10 @@ export const marksOf = ({id, lab, models = [{id}], next = []}) => [...models.map
 // What a page holds now, for the dot on its tab. The older weeks of papers are
 // left out, because a new pick there is rare and small.
 const HOLDS = {
-  "": ({topics}) => topics.flatMap(({blocks}) => blocks.flatMap(marksOf)),
+  "news/": ({topics}) => topics.flatMap(({blocks}) => blocks.flatMap(marksOf)),
   "science/": ({science}) => science.journals.flatMap(({weeks}) => splitWeeks(weeks)[0].flatMap(({picks}) => picks.map(({doi}) => doi))),
 };
-const TABS = [["", "News"], ["science/", "Science"], ["weather/", "Weather"]];
+const TABS = [["", "Today"], ["news/", "News"], ["science/", "Science"], ["weather/", "Weather"]];
 
 function tab(site, page, root, [href, label]) {
   const address = `${root}${href}` || "./";
@@ -89,7 +90,7 @@ const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src
 // `page` is the page's own folder, such as "science/", or "" for the front page.
 export function frame(site, page, {title, description, body, footer, scripts = ["site.js"], ahead = ""}) {
   const root = page === "" ? "" : "../";
-  const others = TABS.some(([href]) => href === page) ? TABS.filter(([href]) => href !== page) : [];
+  const others = page !== "" && TABS.some(([href]) => href === page) ? TABS.filter(([href]) => href !== page) : []; // the front page is a way on by itself
   return `<!doctype html>
 <html lang="en">
 <head>

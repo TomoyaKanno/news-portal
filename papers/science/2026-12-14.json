@@ -3,6 +3,7 @@
     {
       "doi": "10.1126/science.aeb4238",
       "line": "A brain tumor mutation silences a gene with DNA methylation",
+      "short": "Tumor mutation mutes a gene",
       "title": "Mutant IDH silences GSX2 to reprogram neural progenitor cell fate and promote gliomagenesis",
       "author": "Yi Xiao",
       "lab": "Samuel K. McBrayer",
@@ -13,6 +14,7 @@
     {
       "doi": "10.1126/science.aeb4028",
       "line": "Spiders that live in groups mutate at half the usual rate",
+      "short": "Social spiders mutate less",
       "title": "Repeated evolution of sociality is associated with reduced mutation rates in spiders",
       "author": "Jilong Ma",
       "lab": "Mikkel Heide Schierup",
@@ -23,6 +25,7 @@
     {
       "doi": "10.1126/science.aeg3072",
       "line": "Carbon dioxide from the air turns into plastic in seconds",
+      "short": "Plastic from air in seconds",
       "title": "Supramolecular plastics from carbon dioxide",
       "author": "Yang Hong",
       "lab": "Takuzo Aida",
@@ -33,6 +36,7 @@
     {
       "doi": "10.1126/science.ads9600",
       "line": "A Moon lander studied a rock that seems to come from the mantle",
+      "short": "Moon rock from the mantle?",
       "title": "Lander observations of a rock with centimeter-sized olivine clasts sourced from the lunar mantle",
       "author": "Makiko Ohtake",
       "org": "Okayama University",
@@ -42,6 +46,7 @@
     {
       "doi": "10.1126/science.aec8672",
       "line": "Edible battery noodles can power implants in the gut",
+      "short": "Noodles power gut implants",
       "title": "Eating battery noodles for in-body power",
       "author": "Xinheng Yan",
       "lab": "Huisheng Peng",

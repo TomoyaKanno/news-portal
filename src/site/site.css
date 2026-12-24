@@ -1,5 +1,5 @@
 /* 1 Colors and letters. Blue means new: the "New" mark, and the fact that replaced
-   an older one. Nothing else is blue. The dots under the name are the proofreader's
+   an older one. Nothing else is blue. Green says "today or yesterday" on the front page. The dots under the name are the proofreader's
    sign for "let it stand". */
 @font-face { font-family: Archivo; src: url(fonts/archivo.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
 @font-face { font-family: Literata; src: url(fonts/literata.woff2) format("woff2"); font-weight: 400; font-display: swap; }
@@ -43,12 +43,12 @@ button { font: 600 1rem/1.2 var(--head); color: var(--paper); background: var(--
 .when, .date, .tally, .who, .issue { font: 500 .9375rem/1.4 var(--head); color: var(--soft); }
 .who, .issue { font-weight: 400; line-height: 1.45; }
 .cites, .added, .key, .byline { font: 400 .875rem/1.45 var(--head); color: var(--soft); }
-.thread, .ahead, .unread, .heads-up { font: 400 1rem/1.4 var(--head); }
+.thread, .ahead, .unread { font: 400 1rem/1.4 var(--head); }
 
 /* 3 The top and the bottom of every page. */
-.masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: 1.25rem; padding-block: 1.1rem .9rem; }
+.masthead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; column-gap: .75rem; padding-block: 1.1rem .9rem; }
 .wordmark, .wordmark:hover { font: 800 1.5rem/1 var(--head); font-stretch: 112%; letter-spacing: -.02em; text-decoration: underline dotted currentColor .13em; text-underline-offset: .22em; }
-nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; font: 500 .9375rem/1.4 var(--head); }
+nav { display: flex; flex-wrap: wrap; gap: 0 clamp(.6rem, 3.4vw, 1.25rem); font: 500 .9375rem/1.4 var(--head); }
 nav a { text-decoration: none; color: var(--soft); padding-block: .5rem; }
 nav a[aria-current], nav a:hover { color: var(--ink); text-decoration: underline 2px currentColor; text-underline-offset: .35em; }
 .dot { display: inline-block; width: .45rem; height: .45rem; margin-left: .3rem; border-radius: 50%; background: var(--new); vertical-align: .35em; }
@@ -253,10 +253,6 @@ summary { cursor: pointer; }
 .note[data-level="red"] { --level-paper: var(--red-paper); --level: var(--red); }
 .note[data-level="none"] { --level-paper: transparent; --level: var(--soft); }
 .note { background: var(--level-paper); color: var(--level); }
-/* Its first sentence, above the news. */
-.heads-up { display: block; margin-top: .5rem; padding: .7rem 1rem; border-radius: var(--round); text-decoration: none; }
-.heads-up:hover span { text-decoration: underline 1px; text-underline-offset: .2em; }
-.heads-up[data-level="none"] { border: 1px solid var(--edge); }
 
 .weather { margin-top: .5rem; }
 .weather[data-state="loading"] :is(.ready, .failed), .weather[data-state="failed"] :is(.ready, .loading), .weather[data-state="ready"] :is(.loading, .failed) { display: none; }
@@ -304,7 +300,54 @@ summary { cursor: pointer; }
 .elsewhere .range { padding-right: 0; text-align: right; white-space: nowrap; color: var(--soft); }
 #updated.late { color: var(--alert); font-weight: 600; }
 
-/* 9 The log. */
+/* 9 The front page: the day on one or two screens of a phone. */
+.front > * + * { margin-top: .75rem; }
+.sky { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); column-gap: .7rem; align-items: center; padding: .65rem .85rem; border-radius: var(--round); text-decoration: none; font: 400 1rem/1.35 var(--head); }
+.sky[data-level="none"] { color: var(--ink); box-shadow: inset 0 0 0 1px var(--edge); }
+.sky[data-level="alert"] { --level-paper: var(--alert-paper); --level: var(--alert); } /* official, and newer than the note */
+.sky:hover strong { text-decoration: underline 1px; text-underline-offset: .2em; }
+.sky strong { display: block; font-weight: 650; }
+.official-line { display: block; min-height: 1.4em; margin-top: .15rem; font-size: .875rem; }
+.degrees { font: 400 2.6rem/1 var(--head); font-stretch: 75%; }
+.degrees span { display: block; margin-top: .15rem; white-space: nowrap; font: 500 .8125rem/1.2 var(--head); font-stretch: 100%; }
+@media (scripting: none) { .sky { display: block; } .degrees { display: none; } }
+
+.latest { padding: .35rem .9rem .3rem; border: 1px solid var(--edge); border-radius: var(--round); }
+.latest li + li { border-top: 1px solid var(--rule); }
+.latest a { display: block; padding-block: .5rem; text-decoration: none; font: 620 1rem/1.3 var(--head); }
+.latest a:hover { text-decoration: underline 1px; text-underline-offset: .16em; }
+.of { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 1rem; margin-bottom: .1rem; font: 500 .8125rem/1.3 var(--head); color: var(--soft); }
+.just { color: var(--green); font-weight: 700; }
+
+/* Three boards from a platform: coated metal, a little lighter where light falls on it. The
+   name is printed on the frame, and lit from behind while the journal has something new. */
+.board { --dot: 1.5px; position: relative; padding: 0 .5rem .5rem; border-radius: .5rem; color: #c3c8d0; background: linear-gradient(#4a4f57, #2f3339 6%, #25282d 60%, #1b1d21); box-shadow: inset 0 1px 0 rgb(255 255 255 / .3), inset 0 -1px 0 rgb(0 0 0 / .45), 0 0 0 1px rgb(0 0 0 / .55), 0 5px 10px -5px rgb(0 0 0 / .45); }
+@media (min-resolution: 2.5dppx) { .board { --dot: 1.6667px; } }
+.board + .board { margin-top: .65rem; }
+.board header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 2.3rem; }
+.board h3 { margin-left: -.1rem; padding: 0 .5rem; border-radius: .2rem; font: 680 1.0625rem/1.65rem var(--head); }
+.board.just h3 { color: #16181b; background: radial-gradient(120% 140% at 50% 45%, #fffef6, #f6edcf); box-shadow: 0 0 0 1px rgb(0 0 0 / .7), 0 0 9px rgb(255 240 190 / .38); }
+.board h3 a { text-decoration: none; }
+.board h3 a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: .5rem; }
+.board h3 a:focus-visible { outline: none; }
+.board h3 a:focus-visible::after { outline: 3px solid var(--new); outline-offset: 2px; }
+/* Dark glass, set into the frame: its lower edge catches the light. Until the lamps are on,
+   and wherever there are none, the same text stands in it. */
+.board :is(.rows, .age) { position: relative; overflow: hidden; border-radius: .2rem; color: #ffb52e; background: #110e12; box-shadow: 0 0 0 1px #000, 0 1.5px 0 1px rgb(255 255 255 / .16); }
+.board .sign { height: 100%; border-radius: inherit; }
+.board .age { padding: .1rem .45rem; font: 500 .8125rem/1.3 var(--head); color: #d9a24d; }
+.board.just .age { color: #74ff80; }
+.board .age.lit { padding: 0; }
+.board ol { padding: .3rem .5rem; font: 500 .9375rem/1.35 var(--head); counter-reset: rank; }
+.board li { counter-increment: rank; padding: .2rem 0 .2rem 1.3rem; text-indent: -1.3rem; }
+.board li::before { content: counter(rank); display: inline-block; width: 1.3rem; text-indent: 0; color: #74ff80; }
+@media (scripting: enabled) { /* as high as the lamps will be, so nothing moves when they come on */
+  .board:not(.plain) .rows:not(.lit) { height: calc(var(--dot) * 77); }
+  .board:not(.plain) .rows:not(.lit) ol { padding: 0 .3rem; }
+  .board:not(.plain) .rows:not(.lit) li { height: calc(var(--dot) * 15); padding-block: 0; line-height: calc(var(--dot) * 15); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+}
+
+/* 10 The log. */
 .desk { padding-block: 1.5rem 1rem; max-width: 40rem; display: grid; gap: 2.25rem; }
 .desk h1 { font-size: 2.25rem; font-weight: 750; font-stretch: 88%; margin-bottom: .6rem; }
 .desk h2 { font-size: 1.25rem; font-weight: 700; margin-bottom: .85rem; }
@@ -327,7 +370,7 @@ summary { cursor: pointer; }
 .check strong.was-added { color: var(--new); }
 .check strong.was-failed { color: var(--alert); }
 
-/* 10 Less room and more. A section is laid out by its own width, not the screen's: a
+/* 11 Less room and more. A section is laid out by its own width, not the screen's: a
    third of a wide screen is a phone. Under 15rem the reader has set very large text. */
 @container section (max-width: 15rem) {
   .launch { grid-template-columns: minmax(0, 1fr); row-gap: .2rem; }
@@ -373,6 +416,10 @@ summary { cursor: pointer; }
   body { padding-inline: 2rem; }
   .masthead, main, footer { max-width: 88rem; }
   .onward { display: none; }
+  .latest ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
+  .latest li:nth-child(2) { border-top: 0; }
+  .boards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+  .board + .board { margin-top: 0; }
   .topic { --pad: 1.25rem; }
   .topics { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: 1.25rem; align-items: start; }
   .topic + .topic { margin-top: 0; }

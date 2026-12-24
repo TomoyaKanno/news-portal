@@ -13,7 +13,8 @@ const SETTINGS = {
   "desktop-light": {viewport: {width: 1280, height: 900}, colorScheme: "light"},
 };
 const MUST_HAVE = {
-  "": [".topic h2", ".topic .banner", ".block summary time", ".block summary h3", ".block .inside .cites a", ".story p"],
+  "": [".sky #advice", ".latest li a[href^='news/#']", ".latest time", ".board h3 a[href^='science/#']", ".board li[data-short]", ".board .age time"],
+  "news/": [".topic h2", ".topic .banner", ".block summary time", ".block summary h3", ".block .inside .cites a", ".story p"],
   "science/": [".topic .banner", ".week .pick h4", ".papers .title a", ".papers .who", ".others li a", ".issue a"],
   "weather/": ["h1", "#title", "#retry", ".note[data-level] h2", "#text"],
   "log/": [".checks > li", ".verdict"],
@@ -71,7 +72,7 @@ async function checkPage(session, file, name, {expect, shot}) {
     expect(contrast >= 4.5, `${where}: "${title}" is hard to read on its picture (contrast ${contrast.toFixed(1)})`);
   }
   await page.evaluate(() => scrollTo(0, 0));
-  await shot(page, `${name}-${file.replace("/", "") || "news"}`);
+  await shot(page, `${name}-${file.replace("/", "") || "today"}`);
   // Some readers set their text much larger, on a phone up to twice the size.
   await page.evaluate((size) => { document.documentElement.style.fontSize = size; }, name.startsWith("phone") ? "200%" : "150%");
   const large = [...await page.evaluate(offScreen), ...await page.evaluate(spilling)];
@@ -87,6 +88,28 @@ async function checkAccess(session, file, name, {expect}) {
   await page.evaluate(AXE);
   const problems = await page.evaluate(async (rules) => (await window.axe.run(document, {runOnly: rules, resultTypes: ["violations"]})).violations.map(({help, nodes}) => `${help} (${nodes[0].target.join(" ")})`), AXE_RULES);
   for (const problem of problems) expect(false, `${name} /${file}: ${problem}`);
+}
+
+// How many lamps are lit on each board, counted on the glass itself: a board can believe
+// that it shows something and be dark. A lit lamp is much redder than a dark one.
+export const litBoards = () => [...document.querySelectorAll(".board .rows canvas")].map((canvas) => {
+  if (canvas.width === 0) return 0;
+  const {data} = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
+  let lit = 0;
+  for (let i = 0; i < data.length; i += 4) if (data[i] > 200) lit++;
+  return lit;
+});
+export const LIT = 1500; // points, for five short headlines on the coarsest screen
+
+async function checkFront(session, name, {expect}) {
+  const where = `${name} /`;
+  const {page} = session;
+  const boards = await page.evaluate(litBoards);
+  expect(boards.length > 1 && boards.every((lit) => lit > LIT), `${where}: a board is dark (${boards.join(", ")} points are lit)`);
+  expect(await page.locator(".board").evaluateAll((all) => all.every((board) => board.querySelectorAll("li").length === 5)), `${where}: a board does not have five papers`);
+  const {tops, bottoms} = await page.locator(".board").evaluateAll((all) => ({tops: all.map((board) => Math.round(board.getBoundingClientRect().top)), bottoms: all.map((board) => Math.round(board.getBoundingClientRect().bottom))}));
+  if (name.startsWith("desktop")) expect(tops[0] === tops[1], `${where}: the boards are not side by side (${tops.join(", ")})`);
+  else expect(tops[1] >= bottoms[0], `${where}: the boards lie on each other`);
 }
 
 async function checkSections(session, file, name, {expect, shot}) {
@@ -110,9 +133,9 @@ async function checkSections(session, file, name, {expect, shot}) {
     }
     const total = await topic.locator(".block, .launch").count();
     const visible = () => topic.locator(":is(.block, .launch):visible").count();
-    const shown = file === "" ? Math.min(total, list ? 5 : 3) : total; // every week of papers is in sight
+    const shown = file === "news/" ? Math.min(total, list ? 5 : 3) : total; // every week of papers is in sight
     expect(await visible() === shown, `${where}: ${id} shows ${await visible()} of ${total} blocks before "Show more", not ${shown}`);
-    if (!list) expect(total <= (file === "" ? 10 : 3), `${where}: ${id} holds ${total} blocks, so old ones do not leave`);
+    if (!list) expect(total <= (file === "news/" ? 10 : 3), `${where}: ${id} holds ${total} blocks, so old ones do not leave`);
     if (file === "science/") expect(await topic.locator(".week h4:visible").count() >= PICKS, `${where}: ${id} shows fewer than five picks without a tap`);
     if (total === shown) continue;
     await topic.locator(".more > summary").click();
@@ -120,7 +143,7 @@ async function checkSections(session, file, name, {expect, shot}) {
   }
   await page.evaluate(() => document.querySelectorAll("details").forEach((details) => { details.open = true; }));
   expect(await page.evaluate(sideways) <= 0, `${where}: wider than the screen with everything open`);
-  await shot(page, `${name}-${file.replace("/", "") || "news"}-open`);
+  await shot(page, `${name}-${file.replace("/", "") || "today"}-open`);
   const crowded = await page.locator(".papers").evaluateAll((lists) => Math.max(0, ...lists.map((list) => list.children.length)));
   expect(crowded <= PICKS, `${where}: a week shows ${crowded} picks`);
 }
@@ -132,7 +155,8 @@ export const pageChecks = (site) => Object.entries(SETTINGS).map(([name, setting
   for (const file of Object.keys(MUST_HAVE)) {
     await session.open(file);
     await checkPage(session, file, name, site);
-    if (file === "" || file === "science/") await checkSections(session, file, name, site);
+    if (file === "") await checkFront(session, name, site);
+    if (file === "news/" || file === "science/") await checkSections(session, file, name, site);
     if (settings.isMobile) await checkAccess(session, file, name, site);
   }
   await session.close();

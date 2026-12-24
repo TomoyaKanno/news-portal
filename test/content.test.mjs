@@ -3,6 +3,7 @@ import {test} from "node:test";
 import {blockProblems, briefProblems, launchProblems, loadContent, logProblems, modelProblems, nowProblems, siteProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf, peopleOf, placeOf, whoWrote} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
+import {latest, topFive} from "../src/pages/front.mjs";
 import {current, currentBlocks} from "../src/current.mjs";
 import {ageOf} from "../src/site/cards.js";
 import {busySite, NOW} from "./busy-site.mjs";
@@ -146,7 +147,7 @@ test("text from the web cannot become markup", () => {
   assert.equal(esc(`<img src=x onerror="a('b')">`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;");
 });
 
-const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", line: "It found a thing", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", date: "2027-01-06", summary: "It found a thing.", ...changes});
+const paper = (changes = {}) => ({doi: "10.1038/s41586-026-11422-6", line: "It found a thing", short: "A thing was found", title: "A title", author: "A. Author", lab: "B. Senior", org: "A University", date: "2027-01-06", summary: "It found a thing.", ...changes});
 const week = (...papers) => ({journal: "Nature", week: "2027-01-04", picks: papers, others: []});
 
 test("only the main journals are listed", () => {
@@ -206,6 +207,27 @@ test("weeks run Monday to Sunday, and a paper sits in its own", () => {
 test("a pick has a line that fits a phone", () => {
   assert.match(paperProblems(week(paper({line: undefined})), "2027-01-07").join(), /needs a line/);
   assert.match(paperProblems(week(paper({line: "x".repeat(71)})), "2027-01-07").join(), /at most 70 characters/);
+});
+
+test("a pick has a short headline that fits the board, measured in lamps", () => {
+  assert.match(paperProblems(week(paper({short: undefined})), "2027-01-07").join(), /needs a short headline/);
+  assert.match(paperProblems(week(paper({short: "Tumor mutation mutes a gene."})), "2027-01-07").join(), /no period/);
+  assert.equal(paperProblems(week(paper({short: "i".repeat(38)})), "2027-01-07").join(), ""); // narrow letters
+  assert.match(paperProblems(week(paper({short: "W".repeat(27)})), "2027-01-07").join(), /6 lamps too wide/); // wide ones
+});
+
+test("the front page has one line for each topic that moved this week, and three at least", () => {
+  const {topics} = current(busySite());
+  const lines = (list) => latest(list, topics[0].checkedAt).map(({topic, headline}) => `${topic}: ${headline}`.slice(0, 60));
+  assert.deepEqual(latest(topics, topics[0].checkedAt).map(({topic}) => topic), ["Commercial Aviation", "Frontier models", "Semiconductor export controls in Asia", "Fusion", "New products"]);
+  assert.deepEqual(lines(topics.filter(({id}) => id === "launches")), ["New products: Example Roadster 0 and Mercedes-Benz AMG GT 4-"]);
+  assert.deepEqual(lines(topics.filter(({id}) => id === "models")), ["Frontier models: Example AI releases Model 7.7 Colossus-XXL"]);
+  assert.deepEqual(latest(topics.filter(({id}) => ["quiet", "two-stories"].includes(id)), topics[0].checkedAt).map(({topic}) => topic), ["Rail", "Tidal power"]); // both older than a week
+});
+
+test("a board has five papers, from the week before too when a week has just begun", () => {
+  const [nature] = busySite().science.journals;
+  assert.deepEqual(topFive(nature).map(({date}) => date), ["2027-03-08", "2027-03-08", "2027-03-01", "2027-03-01", "2027-03-01"]);
 });
 
 test("five picks are on show even when a week has just begun", () => {

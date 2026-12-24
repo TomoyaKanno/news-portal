@@ -1,11 +1,9 @@
 // Fetches the forecast when the page opens and writes it in. All text from the
 // service is set as text, never as markup.
 import {ELSEWHERE, elsewhere} from "./elsewhere.js";
-import {store} from "./nav.js";
+import {STALE, get, getForecasts, getWarnings} from "./service.js";
 import {hangSign, signsAllowed} from "./sign.js";
-import {API, PLACE, TIME_ZONE, current, hours, unknownTo, warnings} from "./weather.js";
-
-const STALE = 18 * 3_600_000;
+import {TIME_ZONE, current, hours, unknownTo, warnings} from "./weather.js";
 
 const $ = (id) => document.getElementById(id);
 const make = (tag, className, ...children) => {
@@ -14,20 +12,6 @@ const make = (tag, className, ...children) => {
   element.append(...children);
   return element;
 };
-
-// The service often fails once and then answers. It asks for about five seconds
-// before trying again when it is busy.
-async function get(url, waits = [1500, 5000]) {
-  try {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`${response.status} from ${url}`);
-    return await response.json();
-  } catch (error) {
-    if (waits.length === 0) throw error;
-    await new Promise((resolve) => setTimeout(resolve, waits[0]));
-    return get(url, waits.slice(1));
-  }
-}
 
 function showWarnings(list) {
   $("warnings").replaceChildren(...list.map(({event, when, text}) => make("details", "warning",
@@ -92,10 +76,9 @@ const answered = (answer, show) => answer.then(show).then(() => true, (error) =>
 async function load() {
   if ($("weather").dataset.state !== "ready") $("weather").dataset.state = "loading"; // a refresh keeps what is there
   const now = Date.now();
-  const place = get(`${API}/points/${PLACE}`);
-  const from = (field) => place.then(({properties}) => get(`${properties[field]}?units=si`));
+  const from = getForecasts();
   const [warned, forecast, hourly] = await Promise.all([
-    answered(get(`${API}/alerts/active?point=${PLACE}`), (alerts) => {
+    answered(getWarnings(), (alerts) => {
       const official = warnings(alerts, now);
       showWarnings(official);
       checkNote(official);
@@ -126,7 +109,6 @@ function dateNote() {
     $("byline").remove();
     return;
   }
-  store.set("stet-note-read", $("note").dataset.written); // so the news page need not repeat it
   const day = (time) => new Intl.DateTimeFormat("en-US", {timeZone: TIME_ZONE, dateStyle: "short"}).format(time);
   const clock = written.toLocaleTimeString("en-US", {timeZone: TIME_ZONE, hour: "numeric", minute: "2-digit"});
   $("byline").textContent = `Claude, ${day(written) === day(Date.now()) ? "today" : "yesterday"} at ${clock}`;

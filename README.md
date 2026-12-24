@@ -4,6 +4,8 @@
 
 A news page for people who follow a few things closely and don't want a daily report about them. Each topic is one running list of major developments, collapsed to their headlines. The three newest are on show and the rest sit behind "Show more". A new one appears only when something meaningful happens, and it leaves again after 90 days.
 
+The front page shows the day at a glance: the weather, the newest story of each topic, and the week's five best papers from *Nature*, *Science* and *Cell* on three small departure boards. Everything on it leads to the page where the rest is.
+
 On a wide screen the topics stand side by side. A dot on a tab means something new is waiting there, and a "New" mark goes away once you have opened the story or the day after you saw its headline.
 
 *Stet* is a proofreader's mark. It means "let it stand".
@@ -14,7 +16,7 @@ On a wide screen the topics stand side by side. A dot on a tab means something n
 2. It compares what it finds with the blocks already there and the topic's own rules for what counts. Usually nothing does, and only the "last checked" time moves.
 3. When something has happened, it adds one block with its sources. Published blocks are never rewritten, only corrected.
 4. It keeps two parts of each topic true: the next known date, and one paragraph on the story so far, written only from the blocks.
-5. It reads the new research papers in *Nature*, *Science* and *Cell* on PubMed and keeps the five most worth knowing about from each week, each with a one-line finding and a one-sentence summary.
+5. It reads the new research papers in *Nature*, *Science* and *Cell* on PubMed and keeps the five most worth knowing about from each week, each with a one-line finding, a short headline for the front page and a one-sentence summary.
 6. It reads the week's forecast and writes the day's weather note.
 7. GitHub checks the content, builds the site, opens every page in a browser and publishes only if all of that works.
 
@@ -31,6 +33,10 @@ On a wide screen the topics stand side by side. A dot on a tab means something n
 | `scripts/`, `test/` | The commands below, the browser checks, and a made-up site they run on beside the real one |
 
 The blocks live on `main` next to the code. All of them are kept there, also after they have left the page. The built site is never committed.
+
+## News
+
+`/news/` holds the topics. The front page links to its stories, and so does the feed.
 
 ## Weather
 

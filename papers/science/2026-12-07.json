@@ -3,6 +3,7 @@
     {
       "doi": "10.1126/science.aei5158",
       "line": "A pangenome finds the jumping genes that turn a fish gold",
+      "short": "Jumping genes gild a fish",
       "title": "Evolution and maintenance of a transspecies color polymorphism in Midas cichlid fishes",
       "author": "Ming Li",
       "lab": "Axel Meyer",
@@ -13,6 +14,7 @@
     {
       "doi": "10.1126/science.aed1271",
       "line": "In mice, some tumors wire into the brainstem and strain the heart",
+      "short": "Tumors wire into brainstem",
       "title": "A tumor-to-brainstem circuit drives sympathetic outflow and myelopoiesis in BAP1-deficient cancers",
       "author": "Xupeng Yang",
       "lab": "Qiang Gao",
@@ -23,6 +25,7 @@
     {
       "doi": "10.1126/science.aef3421",
       "line": "A new plastic falls apart when exposed to carbon dioxide",
+      "short": "Plastic undone by CO2",
       "title": "CO_2_-driven chemical recycling of dynamic polymers",
       "author": "Ru Qiao",
       "lab": "Qi Zhang",
@@ -33,6 +36,7 @@
     {
       "doi": "10.1126/science.aej0828",
       "line": "One drug reversed seizures and memory problems in mice",
+      "short": "Epilepsy drug works in mice",
       "title": "Decoupling the molecular origins of epilepsy and cognitive dysfunction in mTORC1-mediated disease",
       "author": "James T. Okoh",
       "lab": "Mauro Costa-Mattioli",
@@ -43,6 +47,7 @@
     {
       "doi": "10.1126/science.aee9865",
       "line": "People in the Amazon buried bread 750 years ago",
+      "short": "Bread buried 750 years ago",
       "title": "Multidisciplinary approach reveals archaeological Indigenous breads in the Amazon",
       "author": "Laura Pereira Furquim",
       "lab": "Patrick Roberts",

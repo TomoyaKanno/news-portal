@@ -1,7 +1,6 @@
 import {isList, isModels} from "../content.mjs";
 import {NEWEST, NEWEST_LISTED} from "../current.mjs";
 import {blockList, day, esc, frame, marksOf, newsFooter, pictureCredits, SITE, TAGLINE, titled, today} from "./parts.mjs";
-import {noteEnds} from "./weather.mjs";
 import {ageOf} from "../site/cards.js";
 
 // Each link is named after its publisher, so a reader can judge a claim at a glance.
@@ -35,7 +34,7 @@ ${[
 
 // One line for a launch. A blue dot says it is new here, because the word is taken.
 const KIND = {new: "New", refresh: "Refresh"};
-const launchName = ({maker, model}) => `${maker} ${model}`;
+export const launchName = ({maker, model}) => `${maker} ${model}`;
 const renderLaunch = (launch) => `      <div class="launch" id="${launch.id}">
         <h3><a href="${esc(launch.source.url)}" title="${esc(`${launch.source.publisher}: ${launch.source.title}`)}">${esc(launchName(launch))}</a><span class="fresh dot" hidden><span class="sr"> (added since your last visit)</span></span></h3>
         <span class="kind" data-kind="${launch.kind}">${KIND[launch.kind]}</span>
@@ -50,7 +49,7 @@ const daysUntil = (today, date) => Math.round((Date.parse(today) - Date.parse(da
 const from = ({publisher, title, url}, text = esc(publisher)) => `<a href="${esc(url)}" title="${esc(text === esc(publisher) ? title : `${publisher}: ${title}`)}">${text}</a>`;
 const familyOf = (name) => /^[A-Za-z]+[ -](?=.)/.exec(name)?.[0] ?? "";
 const renderModel = ({released_on: date}, name, today, kind, logo = "", mark = "") => `<p ${kind}><strong>${logo}${esc(name)}</strong>${mark} <span class="days"><span data-since="${date}">${daysUntil(today, date)}</span><span class="unit" aria-hidden="true">d</span><span class="sr"> days since release</span></span></p>`;
-const renderLogo = ({light, dark}) => `<picture>${dark ? `<source srcset="${dark}" media="(prefers-color-scheme: dark)">` : ""}<img class="logo" src="${light}" alt=""></picture>`;
+const renderLogo = ({light, dark}) => `<picture>${dark ? `<source srcset="../${dark}" media="(prefers-color-scheme: dark)">` : ""}<img class="logo" src="../${light}" alt=""></picture>`;
 const renderLab = ({models: [newest, ...others], ...row}, today, logo) => {
   const family = familyOf(newest.name);
   const short = (name) => (name.startsWith(family) ? name.slice(family.length) : name);
@@ -86,18 +85,14 @@ const storySoFar = ({story}) => `      <details class="story reveal">
         <p class="added">Written ${day(story.written_on)}</p>
       </details>\n`;
 
-// On a day that calls for it, the first sentence of the weather note stands above
-// the news until the reader has seen the note itself. A calm day says nothing.
-const ABOVE_NEWS = {yellow: "Weather to plan around", red: "Dangerous weather"};
-const headsUp = ({level, text, written_at: written, official_warnings: knew}) => (ABOVE_NEWS[level] ? `    <a class="note heads-up" href="weather/" data-level="${level}" data-written="${esc(written)}" data-until="${noteEnds(written)}" data-knew="${esc(knew.join("|"))}" hidden><strong>${ABOVE_NEWS[level]}:</strong> <span>${esc(/^.+?[.!?](?=\s|$)/.exec(text)?.[0] ?? text)}</span></a>\n` : "");
-
-export const newsPage = (site) => frame(site, "", {
-  description: TAGLINE,
-  footer: newsFooter("", site.checkedAt) + pictureCredits(site.topics.map(({brief}) => brief.picture)),
-  body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>
-${headsUp(site.note)}    <div class="topics">
+export const newsPage = (site) => frame(site, "news/", {
+  title: "News",
+  description: "A running list for each topic, with a new story only when something meaningful has happened.",
+  footer: newsFooter("../", site.checkedAt) + pictureCredits(site.topics.map(({brief}) => brief.picture)),
+  body: `    <h1 class="sr">News</h1>
+    <div class="topics">
 ${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic${isModels({brief}) ? " soft" : ""}" id="${id}">
-      ${brief.picture ? titled(2, brief.name, brief.picture, site.art[id]) : `<h2 class="plain">${esc(brief.name)}</h2>`}
+      ${brief.picture ? titled(2, brief.name, brief.picture, `../${site.art[id]}`) : `<h2 class="plain">${esc(brief.name)}</h2>`}
 ${isModels({brief}) ? labTable(blocks, today(), site.logos) : isList({brief})
     ? blockList(blocks.map(renderLaunch), NEWEST_LISTED)
     : comingUp(now) + blockList(blocks.map((block) => renderBlock(block, blocks)), NEWEST, storySoFar(now))}
@@ -112,7 +107,7 @@ export function feed({topics}, siteUrl) {
     .sort((a, b) => b.block.added_on.localeCompare(a.block.added_on) || b.block.id.localeCompare(a.block.id)).slice(0, 40)
     .map(({brief, block}) => `  <item>
     <title>${esc(`${brief.name}: ${headline(block)}`)}</title>
-    <link>${siteUrl}#${block.row ?? block.id}</link>
+    <link>${siteUrl}news/#${block.row ?? block.id}</link>
     <guid isPermaLink="false">${brief.id}/${block.id}</guid>
     <pubDate>${new Date(`${block.added_on}T11:00:00Z`).toUTCString()}</pubDate>
     <description>${esc(block.body?.[0].text ?? headline(block))}</description>
