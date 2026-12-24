@@ -71,4 +71,4 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 
 Publish with `npm run release -- "message"`. It stops before committing if any check fails. Look at the screenshots too (`SMOKE_SCREENSHOTS=shots`), because the check cannot tell whether a page reads well.
 
-Only `main` publishes, and only after every page opens cleanly in Chrome. A second workflow repeats the browser checks in the engines behind Safari and Firefox when the code changes. It does not hold up the news, so look at its result yourself. Do not weaken a check to get something out.
+Only `main` publishes, and only after every page opens cleanly in Chrome. A second workflow repeats the browser checks in the engines behind Safari and Firefox when the code changes. It does not hold up the news, so look at its result yourself. Do not weaken a check to get something out. A check has to pass on every future morning too, so it must not depend on today's date, the year or how much news there is: one that only works this year would stop the site on January 1.
