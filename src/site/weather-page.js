@@ -1,6 +1,8 @@
 // Fetches the forecast when the page opens and writes it in. All text from the
 // service is set as text, never as markup.
+import {ELSEWHERE, elsewhere} from "./elsewhere.js";
 import {store} from "./nav.js";
+import {hangSign, signsAllowed} from "./sign.js";
 import {API, PLACE, TIME_ZONE, current, hours, unknownTo, warnings} from "./weather.js";
 
 const STALE = 18 * 3_600_000;
@@ -136,9 +138,24 @@ function checkNote(list) {
   if ($("note").dataset.level !== "none" && unknownTo($("note").dataset.knew, list).length > 0) setNote("none", "Written before a newer warning");
 }
 
+// An extra at the end of the page, from another service. Without an answer it is not there.
+async function loadElsewhere() {
+  try {
+    const cities = elsewhere(await get(ELSEWHERE));
+    $("cities").replaceChildren(...cities.map(({name, clock, now, sky, high, low}) => make("tr", "",
+      make("th", "", name, make("span", "", clock)), make("td", "now", now), make("td", "", sky), make("td", "range", `${high}/${low}`))));
+    $("elsewhere").hidden = false;
+    if (signsAllowed()) hangSign($("elsewhere"), cities.map(({name, now, sky}) => ({parts: [[`${name} `, "amber"], [`${now} `, "green"], [sky, "amber"]]})));
+  } catch (error) {
+    console.warn("No weather from elsewhere:", error);
+    $("elsewhere").hidden = true;
+  }
+}
+
 $("retry").addEventListener("click", load);
 dateNote();
 load();
+loadElsewhere();
 // A tab left open overnight should not show yesterday.
 let opened = Date.now();
 document.addEventListener("visibilitychange", () => {
@@ -146,4 +163,5 @@ document.addEventListener("visibilitychange", () => {
   opened = Date.now();
   dateNote();
   load();
+  loadElsewhere();
 });

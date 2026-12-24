@@ -100,11 +100,12 @@ async function checkSections(session, file, name, {expect, shot}) {
     const list = await topic.locator(".launch").count() > 0;
     const rows = await topic.locator(".model").count(); // a tile for each lab: this reader wants less motion, so every model's card is in sight
     if (rows > 0) {
-      const tiles = await topic.locator(".model").evaluateAll((all) => all.map((tile) => ({days: [...tile.querySelectorAll("[data-since]")].map((count) => count.checkVisibility() && count.textContent), lines: [...tile.querySelectorAll("summary :is(strong, .expected)")].map((line) => line.getClientRects().length > 1 ? 99 : line.getBoundingClientRect().height)})));
+      const tiles = await topic.locator(".model").evaluateAll((all) => all.map((tile) => ({days: [...tile.querySelectorAll("[data-since]")].map((count) => count.checkVisibility() && count.textContent), lines: [...tile.querySelectorAll("summary strong")].map((line) => line.getClientRects().length > 1 ? 99 : line.getBoundingClientRect().height)})));
       expect(tiles.every(({days}) => days.length > 0 && days.every((count) => /^\d+$/.test(count))), `${where}: ${id} has a model out of sight, or without a number of days`);
       const cards = await topic.locator(".card").evaluateAll((all) => all.map((card) => ({days: Number(card.querySelector("[data-since]").textContent), age: card.dataset.age, hidden: getComputedStyle(card).opacity !== "1", cut: card.scrollWidth > card.clientWidth})));
       expect(cards.length > 0 && cards.every(({days, age, hidden, cut}) => age === ageOf(days) && !hidden && !cut), `${where}: a card of ${id} is hidden, cut off or of the wrong age (${cards.map(({days, age}) => `${days} ${age}`).join(", ")})`);
-      expect(tiles.every(({lines}) => lines.every((height) => height < 40)), `${where}: ${id} has a model or a date on two lines (${tiles.map(({lines}) => lines.map(Math.round).join("+")).join(", ")})`);
+      expect(tiles.every(({lines}) => lines.every((height) => height < 60)), `${where}: ${id} has a name on three lines (${tiles.map(({lines}) => lines.map(Math.round).join("+")).join(", ")})`);
+      expect(await topic.locator(".logo").evaluateAll((all) => all.every((logo) => logo.naturalWidth > 0)), `${where}: a logo does not load`);
       continue;
     }
     const total = await topic.locator(".block, .launch").count();

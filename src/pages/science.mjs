@@ -18,11 +18,12 @@ const pickItem = (paper) => `          <li><details class="pick" data-mark="${es
             </div>
           </details></li>`;
 
-// The picks, best first, then the titles of the rest.
-const weekList = ({picks, others}) => `        <ol class="papers">
+// The picks, best first, then the titles of the rest. Nature has the most of those, so
+// they go by on a sign while the list is closed: see sign.js.
+const weekList = ({picks, others}, signed = false) => `        <ol class="papers">
 ${picks.map(pickItem).join("\n")}
         </ol>${others.length === 0 ? "" : `
-        <details class="others reveal">
+        <details class="others reveal"${signed ? " data-sign" : ""}>
           <summary><span>The other ${others.length === 1 ? "one" : others.length}, by title</span></summary>
           <ul>
 ${others.map((paper) => `            <li>${paperLink(paper)}</li>`).join("\n")}
@@ -36,7 +37,7 @@ const marks = ({picks}) => esc(picks.map(({doi}) => doi).join(" "));
 const openWeek = (item) => `      <div class="week" id="${weekId(item)}" data-marks="${marks(item)}">
         <h3 class="when">Week of ${shortDay(item.week)}</h3>
         <p class="tally">${weekTally(item)}</p>
-${weekList(item)}
+${weekList(item, item.journal === "Nature")}
       </div>`;
 
 const closedWeek = (item) => `      <details class="block past" id="${weekId(item)}" data-marks="${marks(item)}">

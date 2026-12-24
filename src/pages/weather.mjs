@@ -46,9 +46,14 @@ export const weatherPage = (site) => frame(site, "weather/", {
             <p class="next" id="next"></p>
           </div>
         </section>
+        <details class="others reveal elsewhere" id="elsewhere" hidden>
+          <summary><span>Weather elsewhere</span></summary>
+          <table><thead class="sr"><tr><th>City</th><th>Now</th><th>Sky</th><th>High and low today</th></tr></thead><tbody id="cities"></tbody></table>
+        </details>
       </div>
     </div>`,
   footer: `<p id="updated"></p>
     <p>Temperatures are in Celsius. Today’s forecast and any warnings come straight from the National Weather Service each time you open this page. The note is written each morning by Claude, an AI, after reading the forecast. It can be wrong or overtaken by a newer forecast, so trust an official warning over it.</p>
+    <p class="credits">The weather elsewhere is a model forecast from <a href="https://open-meteo.com/">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>).</p>
     <p><a href="${OFFICIAL}">Full forecast</a></p>${pictureCredits([SKYLINE])}`,
 });

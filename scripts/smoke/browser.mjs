@@ -3,7 +3,7 @@
 import {readFile} from "node:fs/promises";
 import {createServer} from "node:http";
 import path from "node:path";
-import {QUIET} from "../../test/weather-fixture.mjs";
+import {ABROAD, QUIET} from "../../test/weather-fixture.mjs";
 
 const TYPES = {".html": "text/html; charset=utf-8", ".css": "text/css", ".js": "text/javascript", ".svg": "image/svg+xml", ".avif": "image/avif", ".woff2": "font/woff2", ".png": "image/png", ".webmanifest": "application/manifest+json", ".xml": "application/xml"};
 const PREFIX = "/news-portal/"; // a subfolder, as on GitHub Pages, so root-relative links fail here too
@@ -47,6 +47,7 @@ export async function reader({browser, origin, expect}, name, settings = {}) {
     if (!answers?.[kind]) return route.fulfill({status: 503, body: "{}", headers: {"access-control-allow-origin": "*"}});
     return route.fulfill({json: answers[kind], headers: {"access-control-allow-origin": "*"}});
   });
+  await page.route("https://api.open-meteo.com/**", (route) => route.fulfill({...(answers?.abroad === null ? {status: 503, body: "{}"} : {json: ABROAD}), headers: {"access-control-allow-origin": "*"}}));
   page.on("pageerror", (error) => expect(false, `${place}: ${error.message}`));
   page.on("console", (message) => {
     const text = message.text();
@@ -54,13 +55,13 @@ export async function reader({browser, origin, expect}, name, settings = {}) {
     if (browser.browserType().name() === "webkit" && text.startsWith("Refused to apply a stylesheet")) return;
     expect(!/Content Security Policy|violates/i.test(text), `${place}: ${text}`);
   });
-  page.on("response", (response) => response.status() >= 400 && !response.url().includes("api.weather.gov") && !response.url().endsWith("favicon.ico") && expect(false, `${place}: ${response.status()} for ${response.url()}`));
+  page.on("response", (response) => response.status() >= 400 && !/api\.weather\.gov|api\.open-meteo\.com/.test(response.url()) && !response.url().endsWith("favicon.ico") && expect(false, `${place}: ${response.status()} for ${response.url()}`));
   const self = {
     page,
     count: (selector) => page.locator(`${selector}:visible`).count(),
     at: (time) => page.clock.setFixedTime(new Date(time)),
     weather: (next) => { answers = next; },
-    calm: (time, alerts = []) => { answers = {...QUIET(iso(time)), alerts: {features: alerts}}; },
+    calm: (time, alerts = [], more = {}) => { answers = {...QUIET(iso(time)), alerts: {features: alerts}, ...more}; },
     async open(file) {
       place = `${name} /${file}`;
       await page.goto("about:blank"); // so that a link within the same page loads it again

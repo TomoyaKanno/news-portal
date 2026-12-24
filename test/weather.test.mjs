@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {noteProblems} from "../src/content.mjs";
+import {CITIES, ELSEWHERE, elsewhere, skyOf} from "../src/site/elsewhere.js";
 import {current, hours, warnings} from "../src/site/weather.js";
-import {QUIET, SNOWY} from "./weather-fixture.mjs";
+import {ABROAD, QUIET, SNOWY} from "./weather-fixture.mjs";
 
 const MORNING = Date.parse("2027-01-12T11:20:00-05:00"); // a Tuesday
 
@@ -85,4 +86,25 @@ test("a day with an official warning cannot be green", () => {
   assert.match(noteProblems({...note, official_warnings: ["Flood Watch"]}, now).join(), /cannot be green/);
   assert.deepEqual(noteProblems({...note, official_warnings: ["Flood Watch"], level: "yellow"}, now), []);
   assert.deepEqual(noteProblems({...note, official_warnings: ["Special Weather Statement"]}, now), []);
+});
+
+test("the weather elsewhere has a line for each city, on its own clock", () => {
+  const [washington, morioka, hachinohe, , salt] = elsewhere(ABROAD);
+  assert.deepEqual(washington, {name: "Washington DC", clock: "Tue 9:15 PM", now: "6°", sky: "Rain", high: "8°", low: "2°"});
+  assert.deepEqual([morioka.now, morioka.sky, morioka.low], ["−3°", "Snow", "−7°"]);
+  assert.equal(hachinohe.now, "0°", "never minus zero");
+  assert.deepEqual([salt.now, salt.sky], ["−12°", "Freezing rain"]);
+  assert.deepEqual([0, 1, 2, 3, 48, 53, 65, 77, 82, 99].map(skyOf), ["Clear", "Clear", "Partly cloudy", "Cloudy", "Fog", "Drizzle", "Rain", "Snow", "Showers", "Thunderstorm"]);
+});
+
+test("a city without weather is an error, never a wrong line", () => {
+  assert.throws(() => elsewhere(ABROAD.slice(1)), /each city/);
+  assert.throws(() => elsewhere({error: true}), /each city/);
+  assert.throws(() => elsewhere(ABROAD.map((answer) => ({...answer, current: {...answer.current, temperature_2m: null}}))), /no weather for Washington DC/);
+});
+
+test("the cities are asked about in one question", () => {
+  const {searchParams: asked} = new URL(ELSEWHERE);
+  assert.equal(asked.get("latitude").split(",").length, CITIES.length);
+  assert.equal(asked.get("longitude").split(",").length, CITIES.length);
 });

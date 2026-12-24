@@ -44,3 +44,9 @@ export const SNOWY = (now = "2027-01-12T11:20:00-05:00") => weatherFixture(now, 
 ], [{event: "Winter Storm Warning", severity: "Severe", headline: "Winter Storm Warning issued January 12 at 10:41AM EST until January 14 at 7:00AM EST by NWS Mount Holly NJ", description: "* WHAT...Heavy snow expected. Total snow accumulations between 8 and 12 cm.\n\n* WHERE...Philadelphia and nearby counties.", instruction: "If you must travel, keep an extra flashlight, food\nand water in your vehicle.", onset: "2027-01-13T10:00:00+00:00", expires: "2027-01-14T12:00:00+00:00", ends: "2027-01-14T12:00:00+00:00"}]);
 
 export const QUIET = (now = "2027-01-12T11:20:00-05:00") => weatherFixture(now, [7, 8, 6, 9, 10, 8, 7].map((high) => ({high, low: high - 7})));
+
+// An answer shaped like Open-Meteo's, for the five cities elsewhere.
+export const ABROAD = [[6.2, 61, 8.1, 2.4], [-3.4, 73, 1.2, -6.8], [-0.4, 86, 2, -4.4], [4.9, 3, 7.7, 3.1], [-11.6, 66, -5, -15.2]].map(([now, code, high, low]) => ({
+  current: {time: "2027-01-12T21:15", temperature_2m: now, weather_code: code},
+  daily: {temperature_2m_max: [high], temperature_2m_min: [low]},
+}));

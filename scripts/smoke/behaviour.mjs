@@ -67,6 +67,7 @@ export const behaviourChecks = (site) => {
       const session = await visit("model table");
       await session.open("");
       const {blocks: rows} = content.topics.find(({id}) => id === "models");
+      expect(await session.count("#models .logo") === 1 && (await session.page.locator("#models .newest strong").allTextContents()).join() === "7.7 Colossus-XXL,Claude Fable 5.2,GPT-6.3 Astra", "news: a logo does not take the place of the first word, or does so where there is none");
       const days = () => session.page.locator("#models [data-since]").allTextContents();
       const before = await days();
       expect(before[0] === "0", `news: a model released today is ${before[0]} days old`);
@@ -89,7 +90,7 @@ export const behaviourChecks = (site) => {
       await session.open("");
       const lab = session.page.locator("#models .model").first();
       const shows = (names) => session.page.waitForFunction((wanted) => [...document.querySelector(".cards").children].filter((card) => getComputedStyle(card).opacity === "1").map((card) => card.querySelector("strong").textContent).join() === wanted, names.join(), {timeout: 15_000}).catch(() => expect(false, `news: the cards never show ${names.join(" and ")}`));
-      const [, ...others] = content.topics.find(({id}) => id === "models").blocks[0].models.map(({name}) => name);
+      const [, ...others] = content.topics.find(({id}) => id === "models").blocks[0].models.map(({name}) => name.replace("Model ", "")); // the first word is the lab's
       await shows([others[0]]);
       await lab.scrollIntoViewIfNeeded();
       await session.page.waitForTimeout(1500); // for the glint of a new card to pass
@@ -101,6 +102,27 @@ export const behaviourChecks = (site) => {
       await shows(others); // nothing moves while a lab is open
       await lab.locator("summary").click();
       await shows([others[1]]);
+      await session.close();
+    },
+
+    // On the sign a number stands still while its title goes by twice, and then gives way.
+    async function paperSign() {
+      const session = await visit("paper sign", PHONE);
+      await session.open("science/");
+      const others = session.page.locator("#nature [data-sign]").first();
+      const says = (what, timeout = 40_000) => session.page.waitForFunction((wanted) => document.querySelector("#nature .sign").dataset.shows === wanted, what, {timeout}).catch(() => expect(false, `science: the sign never shows "${what}"`));
+      expect(await session.count(".sign") === await session.count("#nature [data-sign]"), "science: a sign is missing, or stands outside Nature");
+      await others.locator("summary").scrollIntoViewIfNeeded();
+      const total = await others.locator("li").count();
+      await says(`1/${total} pass`);
+      await shot(session.page, "sign");
+      await says(`2/${total} rest`);
+      await others.locator("summary").click();
+      const before = await others.locator(".sign").getAttribute("data-shows");
+      await session.page.waitForTimeout(1500);
+      expect(await others.locator("li").first().isVisible() && await others.locator(".sign").getAttribute("data-shows") === before, "science: the sign does not stop while its list is open");
+      await others.locator("summary").click();
+      await says(`2/${total} pass`);
       await session.close();
     },
 
@@ -218,6 +240,23 @@ export const behaviourChecks = (site) => {
         expect(await session.page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `weather, ${label}: wider than the screen`);
         await shot(session.page, `weather-${label}`);
       }
+      await session.close();
+    },
+
+    async function weatherElsewhere() {
+      const session = await visit("weather elsewhere", PHONE);
+      await session.open("weather/");
+      await session.page.locator("#elsewhere .sign").waitFor({timeout: 10_000}).catch(() => expect(false, "weather: no sign with the other cities"));
+      await session.page.locator("#elsewhere > summary").click();
+      await session.page.waitForTimeout(500);
+      expect(await session.page.locator("#elsewhere table").evaluate((table) => table.scrollWidth <= table.parentElement.clientWidth && table.getBoundingClientRect().right <= table.closest(".weather").getBoundingClientRect().right), "weather: the list of cities is cut off");
+      expect(await session.count("#cities tr") === 5, "weather: not five cities in the list");
+      await shot(session.page, "weather-elsewhere");
+      session.calm(now, [], {abroad: null});
+      await session.open("weather/");
+      await session.page.waitForSelector('[data-state="ready"]', {timeout: 10_000});
+      await session.page.waitForTimeout(7500); // for every try
+      expect(await session.count("#elsewhere") === 0, "weather: the other cities leave a hole when their service is down");
       await session.close();
     },
 
