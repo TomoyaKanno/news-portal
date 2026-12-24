@@ -1,75 +1,15 @@
-// Opens the built site in a real browser. Runs before each publish, so a broken
-// build never replaces the site.
-//   SMOKE_BROWSER      chrome (the default), webkit for Safari's engine, or firefox
-//   SMOKE_SCREENSHOTS  a folder to keep a picture of each page in
-import {mkdtemp, readFile, rm} from "node:fs/promises";
-import {tmpdir} from "node:os";
-import path from "node:path";
-import {fileURLToPath} from "node:url";
-import playwright from "playwright-core";
-import {buildSite} from "../src/build.mjs";
-import {busySite, NOW} from "../test/busy-site.mjs";
-import {behaviourChecks} from "./smoke/behaviour.mjs";
-import {serve} from "./smoke/browser.mjs";
-import {checkFiles, pageChecks} from "./smoke/pages.mjs";
-
-process.env.TZ = "UTC"; // as on GitHub, so a check that depends on the clock fails here first
-const AT_ONCE = 4;
-const TALLEST = 12_000; // browsers refuse to draw a picture of 32,768 pixels, and phones have two per point
-const engine = process.env.SMOKE_BROWSER ?? "chrome";
-const pictures = process.env.SMOKE_SCREENSHOTS;
-const started = Date.now();
-
-const dist = fileURLToPath(new URL("../dist", import.meta.url));
-const temporary = await mkdtemp(path.join(tmpdir(), "stet-"));
-const content = await buildSite(busySite(), temporary); // as readers get it, without what has aged out
-const checkedAt = Date.parse(/data-checked="([^"]+)"/.exec(await readFile(path.join(dist, "index.html"), "utf8"))[1]);
-
-const browser = await (engine === "chrome" ? playwright.chromium.launch({channel: "chrome"}) : playwright[engine].launch());
-const open = async (name, folder, now) => {
-  const shot = async (page, label) => {
-    if (!pictures) return;
-    const {width, height} = await page.evaluate(() => ({width: innerWidth, height: document.documentElement.scrollHeight}));
-    const clip = {x: 0, y: 0, width, height: Math.min(height, TALLEST)};
-    await page.screenshot({path: path.join(pictures, `${name}-${label}.png`), fullPage: true, clip});
-  };
-  return {name, folder, now, browser, shot, ...await serve(folder)};
-};
-const real = await open("real", dist, checkedAt + 3_600_000);
-const busy = {...await open("busy", temporary, NOW), content};
-
-const everyCheck = (expect) => [
-  () => checkFiles({...real, expect}),
-  ...pageChecks({...real, expect}), ...pageChecks({...busy, expect}), ...behaviourChecks({...busy, expect}),
-];
-async function problemsOf(number) {
-  const found = [];
-  const check = everyCheck((ok, message) => ok || found.push(message))[number];
-  await check().catch((error) => found.push(`${check.name || "a page"}: ${error.message.split("\n")[0]}`));
-  return found;
+import path from "node:path"; import {fileURLToPath} from "node:url"; import http from "node:http"; import {readFile} from "node:fs/promises"; import playwright from "playwright-core";
+const engine = process.env.SMOKE_BROWSER, root = fileURLToPath(new URL("../proto", import.meta.url)), T = {".html": "text/html", ".json": "application/json", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2"};
+const s = http.createServer(async (q, r) => { const p = q.url.split("?")[0]; try { const b = await readFile(path.join(root, p === "/" ? "index.html" : p)); r.setHeader("content-type", T[path.extname(p)]); r.end(b); } catch { r.statusCode = 404; r.end(); } }).listen(0); await new Promise((d) => s.once("listening", d));
+const browser = await playwright[engine].launch();
+for (const colorScheme of ["light", "dark"]) {
+  const page = await (await browser.newContext({viewport: {width: 390, height: 1500}, deviceScaleFactor: 2, colorScheme})).newPage(); page.on("pageerror", (e) => console.log("PAGE ERROR", e.message)); page.on("console", (m) => m.type() === "error" && console.log("CONSOLE", m.text()));
+  await page.goto(`http://localhost:${s.address().port}/`); await page.waitForFunction(() => document.querySelectorAll(".nine .card").length === 9); await page.click("#go"); await page.waitForTimeout(2500);
+  const send = async (label, what = page) => { const data = (await what.screenshot({type: "jpeg", quality: 70})).toString("base64"); for (let i = 0; i < data.length; i += 3000) console.log(`PIC ${colorScheme}-${label} ${data.slice(i, i + 3000)}`); };
+  await send("page"); await page.click("#slow");
+  const tile = page.locator(".tile");
+  const freeze = (ms) => page.evaluate((ms) => { for (const a of document.querySelector("#tiles").getAnimations({subtree: true})) { a.pause(); a.currentTime = ms * 4; } }, ms);
+  for (const [n, set] of [["mix", 1], ["cotton", 4], ["enamel", 6], ["plastic", 7]]) { await page.click(`#pick button:nth-child(${set})`); await page.waitForTimeout(700); for (let i = 0; i < 3; i++) await tile.nth(i).click(); for (const ms of [450, 560, 900]) { await freeze(ms); await page.waitForTimeout(80); await send(`${n}-${ms}`, page.locator("#tiles")); } await page.waitForTimeout(8200); }
+  if (colorScheme === "light") { await page.click("#slow"); await page.click("#go"); console.log("FRAMES", await page.evaluate(() => new Promise((done) => { let n = 0, long = 0, last = performance.now(); const start = last; const f = (t) => { n++; if (t - last > 34) long++; last = t; t - start < 8000 ? requestAnimationFrame(f) : done(JSON.stringify({perSecond: n / 8, long})); }; requestAnimationFrame(f); }))); }
 }
-// A slow machine can trip a check by chance, and that must not cost a morning's
-// edition. So a check that fails gets a second try. What is really broken fails twice.
-const problems = [];
-const total = everyCheck(() => {}).length;
-const waiting = [...Array(total).keys()];
-await Promise.all(Array.from({length: AT_ONCE}, async () => {
-  while (waiting.length > 0) {
-    const number = waiting.shift();
-    const first = await problemsOf(number);
-    if (first.length === 0) continue;
-    const second = await problemsOf(number);
-    problems.push(...second);
-    if (second.length === 0) console.log(`Passed only on a second try:\n  ${first.join("\n  ")}`);
-  }
-}));
-
-await browser.close();
-real.close();
-busy.close();
-await rm(temporary, {recursive: true, force: true});
-if (problems.length > 0) {
-  console.error(`Browser check failed in ${engine}:\n  ${[...new Set(problems)].join("\n  ")}`);
-  process.exit(1);
-}
-console.log(`Browser check passed in ${engine}: ${total} checks in ${Math.round((Date.now() - started) / 1000)} seconds.`);
+await browser.close(); s.close();

@@ -1,0 +1,15 @@
+/* The slot, the stack and the cards. --u is one CSS px of the design (the window is 324 x 50 of them). */
+.well{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:324/50;border-radius:7px;overflow:hidden;background:linear-gradient(var(--rim1),var(--rim2) 55%);box-shadow:0 1px 0 var(--lit),0 -1px 0 var(--dim)}
+.well::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;box-shadow:inset 0 1px 2px rgb(20 18 50/.38),inset 0 0 0 .5px rgb(20 18 50/.18);background:linear-gradient(rgb(46 48 92/.22),rgb(46 48 92/0) 11%) no-repeat}
+.deep{position:absolute;inset:0;background:rgb(20 18 50/.045);border-radius:inherit;pointer-events:none;opacity:0;z-index:2;box-shadow:inset 1px 5px 8px rgb(20 18 50/.42),inset -1px -1px 4px rgb(20 18 50/.18)}
+.stack{position:absolute;inset:0;will-change:transform;transform:scale(1.008,1.07)}
+.card{--u:calc(100cqw/324);position:absolute;inset:0;color:#18202f;filter:drop-shadow(0 2px 2px rgb(20 18 50/.36))}
+.card>img,.card>.gloss{position:absolute;left:calc(-8*var(--u));top:calc(-8*var(--u));width:calc(340*var(--u));height:calc(66*var(--u));display:block}
+.plate{position:absolute;inset:0;background:var(--core,#b9a98a)}
+.card>img.hem{transform-origin:50% 87.5%}
+.card>img[hidden]{display:none}
+.words{position:absolute;inset:0;transform-origin:50% 50%;transform:scaleY(.942)}
+.name,.days{position:absolute;top:0;line-height:calc(47*var(--u));font-size:calc(17.5*var(--u));font-weight:620;font-stretch:93%;white-space:nowrap}
+.name{left:calc(24*var(--u))}.days{right:calc(14*var(--u));font-variant-numeric:tabular-nums}
+.gloss{pointer-events:none;overflow:hidden;opacity:0;-webkit-mask-size:100% 100%;mask-size:100% 100%}
+.gloss>b{position:absolute;inset:-40% -60%;background:linear-gradient(100deg,transparent 44%,rgb(255 255 255/.75) 49%,rgb(255 255 255/.9) 50.5%,rgb(255 255 255/.25) 53%,transparent 58%);transform:translateX(-60%)}
