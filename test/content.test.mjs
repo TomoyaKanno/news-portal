@@ -4,6 +4,7 @@ import {blockProblems, briefProblems, launchProblems, loadContent, logProblems, 
 import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
 import {current, currentBlocks} from "../src/current.mjs";
+import {ageOf} from "../src/site/cards.js";
 import {busySite, NOW} from "./busy-site.mjs";
 
 const ID = "2027-01-04-first-order";
@@ -82,6 +83,10 @@ test("a launch is one line: new or refresh, a maker and a model, and never twice
   assert.equal(current(busySite()).topics.find(({id}) => id === "launches").blocks.length, 23, "every line of the last 90 days");
 });
 
+test("a model's card is new for ten days and old after ninety", () => {
+  assert.deepEqual([0, 10, 11, 90, 91, 400].map(ageOf), ["new", "new", "standard", "standard", "old", "old"]);
+});
+
 test("a lab has one row: its current models, and at most three rumors with a name behind them", () => {
   const from = source("https://example.com/report", "2027-01-10");
   const rumor = (changes = {}) => ({when: "Early 2027", what: "The next model is in testing, says its maker.", said_on: "2027-01-10", source: from, ...changes});
@@ -95,7 +100,6 @@ test("a lab has one row: its current models, and at most three rumors with a nam
   assert.match(problems({models: [1, 2, 3, 4, 5, 6].map(() => model())}), /5 at most/);
   assert.match(problems({models: [model({released_on: "2027-01-16"})]}), /not in the future/);
   assert.match(problems({models: [model({name: "A name that would need two lines"})]}), /22 characters/);
-  assert.match(problems({models: [model({name: "GPT‑6.3 Astra"})]}), /no lamps for/);
   assert.match(problems({models: [model({released_on: "2026-11-01"}), model()]}), /newest model comes first/);
   assert.match(problems({next: [1, 2, 3, 4].map(() => rumor())}), /3 rumors at most/);
   assert.match(problems({next: [rumor({source: undefined})]}), /needs a source/);

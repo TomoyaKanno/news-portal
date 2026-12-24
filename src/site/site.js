@@ -1,6 +1,6 @@
 // The news, science and log pages. All of them read fine without any of this.
 import {SEEN, SHOWN, store} from "./nav.js";
-import {lightSigns} from "./sign.js";
+import {ageOf, pileCards} from "./cards.js";
 
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
 const DAY = 86_400_000;
@@ -37,9 +37,13 @@ for (const date of $$(".block:not(.past) .when time")) {
   date.after(ago);
 }
 
-for (const count of $$("[data-since]")) count.textContent = Math.max(0, daysSince(count.dataset.since));
-
-lightSigns($$(".slot"));
+for (const count of $$("[data-since]")) {
+  const days = Math.max(0, daysSince(count.dataset.since));
+  count.textContent = days;
+  const card = count.closest(".card");
+  if (card) card.dataset.age = ageOf(days);
+}
+pileCards($$(".cards"));
 
 // The next date that has not passed. None is better than an old one.
 for (const topic of $$(".topic")) {

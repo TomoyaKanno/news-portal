@@ -83,32 +83,24 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
-    // The checks of the pages ask for less motion and see the signs standing still. This one does not.
-    async function modelSign() {
-      const session = await visit("model sign", PHONE);
+    // The checks of the pages ask for less motion and see every card. This one does not.
+    async function modelCards() {
+      const session = await visit("model cards", PHONE);
       await session.open("");
       const lab = session.page.locator("#models .model").first();
-      const shows = (text) => session.page.waitForFunction((names) => document.querySelector(".slot canvas").dataset.shows === names, text, {timeout: 15_000}).catch(() => expect(false, `news: the sign never shows "${text}"`));
+      const shows = (names) => session.page.waitForFunction((wanted) => [...document.querySelector(".cards").children].filter((card) => getComputedStyle(card).opacity === "1").map((card) => card.querySelector("strong").textContent).join() === wanted, names.join(), {timeout: 15_000}).catch(() => expect(false, `news: the cards never show ${names.join(" and ")}`));
       const [, ...others] = content.topics.find(({id}) => id === "models").blocks[0].models.map(({name}) => name);
-      expect(await lab.locator("canvas").getAttribute("data-shows") === "", "news: the sign is lit before anyone sees it");
+      await shows([others[0]]);
       await lab.scrollIntoViewIfNeeded();
-      for (const name of [...others, others[0]]) await shows(name); // once around, and back to the first
-      await session.page.waitForTimeout(500); // for it to come to rest
-      const lit = await lab.locator("canvas").evaluate((canvas) => {
-        const {data} = canvas.getContext("2d").getImageData(0, 0, canvas.width, canvas.height);
-        let [amber, green] = [0, 0];
-        for (let i = 0; i < data.length; i += 4) {
-          if (data[i] > 220 && data[i + 2] < 100) amber++;
-          if (data[i + 1] > 220 && data[i] < 160) green++;
-        }
-        return amber > 200 && green > 50;
-      });
-      expect(lit, "news: the sign has no amber name or no green number");
-      await shot(session.page, "sign");
+      await session.page.waitForTimeout(1500); // for the glint of a new card to pass
+      await shot(session.page, "cards");
+      await shows([others[1]]);
       await lab.locator("summary").click();
-      await shows(others.join(", "));
+      await shows(others);
+      await session.page.waitForTimeout(6500);
+      await shows(others); // nothing moves while a lab is open
       await lab.locator("summary").click();
-      await shows(others[0]);
+      await shows([others[1]]);
       await session.close();
     },
 

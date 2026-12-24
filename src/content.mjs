@@ -116,7 +116,6 @@ export function modelProblems({lab, expected, models, next}, today, earlier = []
   if (!Array.isArray(models) || models.length === 0 || models.length > LINEUP) return [...problems, `needs its current public models, ${LINEUP} at most`];
   models.forEach(({name, released_on: day, source}, i) => {
     need(isText(name) && name.length <= 22, "each model needs a name, 22 characters at most, so it stays on one line");
-    need(/^[ -~]*$/.test(name), `${name} has a character that the sign has no lamps for: use plain letters, digits and signs`);
     need(isDate(day) && day <= today, `${name} needs a real released_on date, not in the future`);
     need(isSource(source), `${name} needs a source with publisher, title and https link`);
     need(i === 0 || models[i - 1].released_on >= day, "the newest model comes first");

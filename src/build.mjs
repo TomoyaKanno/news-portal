@@ -16,7 +16,7 @@ const own = (file) => fileURLToPath(new URL(file, import.meta.url));
 const font = (file) => own(`../node_modules/${file}`);
 
 const PAGES = {"index.html": newsPage, "science/index.html": sciencePage, "weather/index.html": weatherPage, "log/index.html": logPage};
-const ASSETS = ["site.css", "nav.js", "sign.js", "site.js", "weather.js", "weather-page.js"];
+const ASSETS = ["site.css", "cards.js", "nav.js", "site.js", "weather.js", "weather-page.js"];
 const FILES = {
   "icon.svg": own("site/icon.svg"), "icon-180.png": own("site/icon-180.png"), "icon-512.png": own("site/icon-512.png"),
   "fonts/archivo.woff2": font("@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2"), "fonts/literata.woff2": font("@fontsource/literata/files/literata-latin-400-normal.woff2"),

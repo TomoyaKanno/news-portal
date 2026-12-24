@@ -146,11 +146,14 @@ summary { cursor: pointer; }
 .kind[data-kind="new"] { color: var(--paper); background: var(--ink); border-color: var(--ink); }
 
 /* The labs: the one panel here that is made of something. Light falls from the top left
-   on a single soft material. What is raised stays put, and what is sunk moves: the lab's
-   newest model is part of its tile, and the others pass by on a sign. The words keep
+   on a single soft material, and a lab's newest model is part of its tile. The words keep
    their full contrast, which is where this look used to fail. */
-.soft { --clay: #e6e6f1; --lit: #ffffff; --dim: #bbbdd4; --deep: #9ea1bf; --sheet: #f6f6fb; --groove: #c6c8dc; background: var(--clay); }
-@media (prefers-color-scheme: dark) { .soft { --clay: #242839; --lit: #353c54; --dim: #131724; --deep: #0b0e17; --sheet: #303750; --groove: #171b2a; } }
+.soft { --clay: #e6e6f1; --lit: #ffffff; --dim: #bbbdd4; --deep: #9ea1bf; --sheet: #f6f6fb; --groove: #c6c8dc;
+  --fresh: #fff 0 26%, #faf6ff 42%, #f1f7ff 55%, #f2fff9 67%, #fffdf3 79%, #fff 92%; --spark: #8d7fd6; --glint: rgb(214 200 255 / .55);
+  --aged: #ece5d5, #f0eadc 32%, #e9dfcc; --aged-ink: #38332a; --aged-rim: #d2c7ae; --aged-shade: rgb(150 120 60 / .2); background: var(--clay); }
+@media (prefers-color-scheme: dark) { .soft { --clay: #242839; --lit: #353c54; --dim: #131724; --deep: #0b0e17; --sheet: #303750; --groove: #171b2a;
+  --fresh: #3b4463 0 26%, #424267 42%, #3d4b6d 55%, #3c4f68 67%, #444a66 79%, #3b4463 92%; --spark: #fff; --glint: rgb(214 220 255 / .3);
+  --aged: #3b372f, #403b32 32%, #37332b; --aged-ink: #ddd4c3; --aged-rim: #544d40; --aged-shade: rgb(0 0 0 / .3); } }
 .soft .blocks { display: grid; gap: 1.15rem; padding-bottom: 1rem; }
 .columns { padding: .75rem 1.7rem .55rem 0; font: 500 .875rem/1.4 var(--head); color: var(--soft); text-align: right; }
 .model { --arrow: .5rem; border-radius: 1.15rem; box-shadow: -4px -4px 10px var(--lit), 5px 6px 14px var(--dim), inset 1px 1px 0 color-mix(in srgb, var(--lit) 70%, transparent); scroll-margin-top: 1rem; }
@@ -167,17 +170,29 @@ summary { cursor: pointer; }
 .newest strong { font-weight: inherit; }
 .newest .days { font-size: 1.12em; }
 
-/* A sunken slot with a list in it, or with a sign behind smoked glass: see sign.js. */
-.slot { position: relative; border-radius: .75rem; overflow: hidden; background: var(--sheet); font-size: min(1.0938rem, 5.6cqi); font-weight: 620; font-stretch: 93%; }
-.slot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 3px 4px 7px var(--deep), inset -2px -2px 5px var(--lit); pointer-events: none; }
-.slot strong { font-weight: inherit; }
-.slot p { min-height: 2.25rem; padding-inline: .8rem; line-height: 1.2; }
-.slot p + p { border-top: 1px solid var(--groove); box-shadow: inset 0 1px 0 var(--lit); }
-.slot.lit { background: #110e12; border: 1px solid #000; box-shadow: 0 1px 1px var(--lit), 0 -1px 1px var(--dim); white-space: nowrap; }
-.slot.lit::after { background: linear-gradient(170deg, rgb(255 255 255 / .11), rgb(255 255 255 / .03) 42%, transparent 43%); box-shadow: inset 2px 3px 6px #000, inset -1px -1px 1px rgb(255 255 255 / .14); }
-.slot canvas { display: block; margin-inline: auto; }
-@media (prefers-reduced-motion: no-preference) { .slot.lit { transition: height .22s ease; } }
-@media (prefers-contrast: more), (forced-colors: active) { .soft :is(.model, .slot) { border: 1px solid; } }
+/* The other models: plain cards that read like a list. Nothing on them competes with
+   the name and the number. See cards.js for how they take turns. */
+.cards { display: grid; gap: .45rem; font-size: min(1.0938rem, 5.6cqi); font-weight: 620; font-stretch: 93%; }
+.card { --rim: color-mix(in srgb, var(--deep) 34%, transparent); position: relative; z-index: 0; overflow: hidden; min-height: 3.1rem; padding: .4rem .85rem; border-radius: .75rem; line-height: 1.2; background: var(--sheet); box-shadow: inset 0 0 0 1px var(--rim); }
+.card strong { font-weight: inherit; }
+.pile { overflow: hidden; border-radius: .75rem; background: var(--groove); box-shadow: 0 1px 2px var(--dim); }
+.pile > .card { grid-area: 1 / 1; opacity: 0; }
+.pile > :is(.showing, .coming) { opacity: 1; }
+.pile > .coming { z-index: 1; }
+/* The first ten days: brighter than the rest, with a shimmer like mother-of-pearl and
+   three small sparkles beside the number. A glint crosses it once when it lands. */
+.card[data-age="new"] { background: linear-gradient(105deg, var(--fresh)); }
+.card[data-age="new"]::before { --ray: radial-gradient(closest-side, var(--spark), transparent); content: ""; position: absolute; z-index: -1; right: 2.4rem; top: 50%; width: 2.8rem; height: 2.3rem; translate: 0 -50%;
+  background: var(--ray) 1.45rem .5rem / 1rem .1rem, var(--ray) 1.9rem .05rem / .1rem 1rem, var(--ray) 1.75rem .35rem / .4rem .4rem,
+    var(--ray) 2.1rem 1.4rem / .6rem .08rem, var(--ray) 2.36rem 1.14rem / .08rem .6rem, var(--ray) .3rem 1.7rem / .74rem .08rem, var(--ray) .63rem 1.37rem / .08rem .74rem, var(--ray) .55rem 1.62rem / .24rem .24rem; background-repeat: no-repeat; }
+.card[data-age="new"]::after { content: ""; position: absolute; z-index: -1; inset: 0; background: linear-gradient(105deg, transparent 32%, var(--glint) 50%, transparent 68%); transform: translateX(-100%); }
+.arrived[data-age="new"]::after { animation: glint .9s ease-out .1s; }
+.arrived[data-age="new"]::before { animation: twinkle 1.1s ease-out .25s backwards; }
+@keyframes glint { to { transform: translateX(100%); } }
+@keyframes twinkle { from { opacity: 0; transform: scale(.5); } 45% { opacity: 1; transform: scale(1.25); } }
+/* After ninety days: a little yellowed, and darker towards the rim. */
+.card[data-age="old"] { --rim: var(--aged-rim); color: var(--aged-ink); background: linear-gradient(100deg, var(--aged)); box-shadow: inset 0 0 0 1px var(--rim), inset 0 0 .6rem var(--aged-shade); }
+@media (prefers-contrast: more), (forced-colors: active) { .soft :is(.model, .card) { border: 1px solid; } }
 
 /* Inside a lab the date leads, because it is what the reader opened it for. */
 .model .inside { padding: .1rem .9rem 1rem; max-width: none; }

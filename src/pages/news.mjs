@@ -2,6 +2,7 @@ import {isList, isModels} from "../content.mjs";
 import {NEWEST, NEWEST_LISTED} from "../current.mjs";
 import {blockList, day, esc, frame, marksOf, newsFooter, pictureCredits, SITE, TAGLINE, titled, today} from "./parts.mjs";
 import {noteEnds} from "./weather.mjs";
+import {ageOf} from "../site/cards.js";
 
 // Each link is named after its publisher, so a reader can judge a claim at a glance.
 const cites = (item, sources) => `<span class="cites">${item.sources.map((id) => {
@@ -40,22 +41,22 @@ const renderLaunch = (launch) => `      <div class="launch" id="${launch.id}">
         <span class="kind" data-kind="${launch.kind}">${KIND[launch.kind]}</span>
       </div>`;
 
-// One tile for each lab. The newest model is part of the tile. The others lie in a slot
-// below it, as a list that the script puts on a sign. It also counts the days again where
-// the reader is, so the numbers are right between two mornings. What was said about the
+// One tile for each lab. The newest model is part of the tile. The others are cards
+// below it, which the script puts in a pile. It also counts the days again where the
+// reader is, so the numbers are right between two mornings. What was said about the
 // next model, and where the release dates come from, waits inside.
 const daysUntil = (today, date) => Math.round((Date.parse(today) - Date.parse(date)) / 86_400_000);
 const from = ({publisher, title, url}, text = esc(publisher)) => `<a href="${esc(url)}" title="${esc(text === esc(publisher) ? title : `${publisher}: ${title}`)}">${text}</a>`;
-const renderModel = ({name, released_on: date}, today, kind = "") => `<p${kind}><strong>${esc(name)}</strong> <span class="days"><span data-since="${date}">${daysUntil(today, date)}</span><span class="sr"> days since release</span></span></p>`;
+const renderModel = ({name, released_on: date}, today, kind) => `<p ${kind}><strong>${esc(name)}</strong> <span class="days"><span data-since="${date}">${daysUntil(today, date)}</span><span class="sr"> days since release</span></span></p>`;
 const renderLab = ({models: [newest, ...others], ...row}, today) => `        <details class="model" id="${row.id}" data-marks="${marksOf({...row, models: [newest, ...others]}).join(" ")}">
           <summary>
             <h3 class="lab">${esc(row.lab)}<span class="fresh dot" hidden><span class="sr"> (something new since your last visit)</span></span></h3>
             <p class="expected">Next: ${esc(row.expected)}</p>
             <div class="top">
-              ${renderModel(newest, today, ' class="newest"')}${others.length === 0 ? "" : `
-              <div class="slot"><div>
-${others.map((model) => `                ${renderModel(model, today)}`).join("\n")}
-              </div></div>`}
+              ${renderModel(newest, today, 'class="newest"')}${others.length === 0 ? "" : `
+              <div class="cards">
+${others.map((model) => `                ${renderModel(model, today, `class="card" data-age="${ageOf(daysUntil(today, model.released_on))}"`)}`).join("\n")}
+              </div>`}
             </div>
           </summary>
           <div class="inside">
