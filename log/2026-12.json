@@ -482,5 +482,14 @@
       "outcome": "written",
       "note": "Red. The city is under a Flood Warning and a Coastal Flood Warning, with roads expected to become impassable near the river during Christmas Eve travel."
     }
+  },
+  {
+    "checked_at": "2026-12-24T12:46:57-05:00",
+    "topics": {
+      "cars": {
+        "outcome": "nothing",
+        "note": "The list holds only launches that have just happened again. A car now has to be added within 14 days of the day its maker showed it, so 15 that had been added months late were taken off."
+      }
+    }
   }
 ]

@@ -59,7 +59,7 @@ export function logPage(site) {
       </header>
       <section>
         <h2>What counts as news</h2>
-        <p>A story leaves the page 90 days after it happened, or once ten newer ones have arrived. The newest three of a topic always stay. A line in a list, such as new cars, stays for 90 days from the day it was added. Papers stay for four weeks.</p>
+        <p>A story leaves the page 90 days after it happened, or once ten newer ones have arrived. The newest three of a topic always stay. A line in a list, such as new cars, stays for 90 days from the day its maker showed it. Papers stay for four weeks.</p>
 ${site.topics.map(topicRules).join("\n")}
       </section>
       <section>

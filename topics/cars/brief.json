@@ -2,7 +2,7 @@
   "id": "cars",
   "name": "New Cars",
   "format": "launches",
-  "about": "Every new generation and big refresh headed for US dealers, once its maker has shown it.",
+  "about": "New generations and big refreshes headed for US dealers, listed when their makers show them.",
   "picture": {
     "alt": "A blue Subaru Forester on a show stand, seen from the side and front",
     "credits": [
@@ -22,6 +22,7 @@
     "A car shown abroad first counts once its maker confirms it for the US"
   ],
   "leaves_it_alone": [
+    "A car that was shown more than 14 days ago, even if this list missed it",
     "Teasers, names, plans and prices of a car that has not been shown",
     "A new model year with other colors, trims, packages or features",
     "A hybrid, electric or faster version of a car that is already out, when the car itself stays the same",

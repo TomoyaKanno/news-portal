@@ -49,14 +49,14 @@ The site is a dashboard, not an archive. A block leaves the page 90 days after i
 
 A list, such as new cars, has no headlines, no text, no "Coming up" and no story so far. It only says what was launched. Everything above about deciding and confirming still holds, and the brief says what counts. These points differ:
 
-- One file for each product, `topics/<topic>/blocks/<today>-<maker>-<model>.json`. Copy the shape of an existing one: `added_on`, `kind`, `maker`, `model` and one `source`.
+- One file for each product, `topics/<topic>/blocks/<today>-<maker>-<model>.json`. Copy the shape of an existing one: `shown_on`, `added_on`, `kind`, `maker`, `model` and one `source`.
 - `kind` is `new` for a new generation or a product that did not exist before, and `refresh` for a redesign within a generation. Nothing else belongs in it.
 - `maker` and `model` are the plain names, such as "Honda" and "Civic". Leave out the model year, the trim and the engine.
-- The only date is today, the day you add it. The reader does not see it. Do not look up when the product was shown, and do not leave one out because it was shown months ago. If it meets the brief, is not on the list and is still news to someone shopping, add it.
+- **Only what was just launched is news.** Find out which day the maker showed it, or confirmed it for the US if it was shown abroad first. That day is `shown_on`, and today is `added_on`. If it was more than 14 days ago, leave it out, however good it is and even if it should have been here at the time. The list is not a catalog, so never fill its gaps, and do not go through a maker's whole range or a roundup of coming cars to find more. If you cannot find the day, leave it out. The check refuses anything older. The reader sees neither date.
 - The maker, the model and the news tell you whether it is already covered. The same launch under a slightly different name, its price or its arrival at dealers is not a new line.
 - Add every launch that meets the brief, even several on one morning. The bar is whether it counts, not how exciting it is.
 - If a line turns out to be wrong, correct or remove it, and say so in the log.
-- A line leaves the page 90 days after it was added, and the newest five always stay.
+- The product shown last stands first. A line leaves the page 90 days after its product was shown, and the newest five always stay.
 
 ## The models
 

@@ -82,12 +82,17 @@ export function blockProblems(block, id, earlier = []) {
 export const isList = ({brief}) => brief.format === "launches";
 const KINDS = ["new", "refresh"];
 const LONGEST_NAME = 40; // characters, one line on a phone
+const STILL_NEWS = 14; // days after it was shown; whatever is found later than that is history
+const BEGAN = "2026-12-23"; // the day a list of cars began, with those of the 90 days before
 
-// Its only date is the day it was added. `earlier` holds the lines added before, so
-// that a car is not listed twice.
-export function launchProblems({added_on: day, kind, maker, model, source, ...rest}, id, earlier = []) {
+// The reader sees no date, but the day the maker showed it decides whether it is news,
+// where it stands and when it leaves. `earlier` holds the older lines, so that a car is
+// not listed twice.
+export function launchProblems({shown_on: shown, added_on: day, kind, maker, model, source, ...rest}, id, earlier = []) {
   const problems = [];
   const need = (ok, message) => ok || problems.push(message);
+  need(isDate(shown) && shown <= day, "shown_on must be the day the maker showed it, not after added_on");
+  need(day === BEGAN || !(Date.parse(day) - Date.parse(shown) > STILL_NEWS * 86_400_000), `was shown on ${shown}, more than ${STILL_NEWS} days before it was added, so it is not news; leave it out`);
   need(BLOCK.test(id) && isDate(day) && id.startsWith(`${day}-`), "added_on must be a real date that starts the file name, such as 2027-01-15-honda-civic.json");
   need(KINDS.includes(kind), `kind must be ${KINDS.join(" or ")}`);
   need(isText(maker) && isText(model) && `${maker} ${model}`.length <= LONGEST_NAME, `needs a maker and a model, ${LONGEST_NAME} characters at most together`);
@@ -267,7 +272,7 @@ export async function loadContent(root) {
       return {id, brief, now: null, blocks: rows.map(named), checkedAt: checkedAt(id)};
     }
     const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
-    if (isList({brief})) blocks.sort((a, b) => b.added_on.localeCompare(a.added_on) || a.id.localeCompare(b.id)); // by name within a day
+    if (isList({brief})) blocks.sort((a, b) => b.shown_on.localeCompare(a.shown_on) || a.id.localeCompare(b.id)); // by name within a day
     const now = isList({brief}) ? null : await readJson(path.join(folder, "now.json"));
     return {id, brief, now, blocks, checkedAt: checkedAt(id)};
   }));
