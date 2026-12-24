@@ -309,9 +309,9 @@ summary { cursor: pointer; }
 .sky:hover strong { text-decoration: underline 1px; text-underline-offset: .2em; }
 .sky strong { display: block; font-weight: 650; }
 .official-line { display: block; min-height: 1.4em; margin-top: .15rem; font-size: .875rem; }
-.degrees { font: 400 2.6rem/1 var(--head); font-stretch: 75%; }
+.degrees { min-height: 3.75rem; font: 400 2.6rem/1 var(--head); font-stretch: 75%; } /* its height, so nothing moves when it arrives */
 .degrees span { display: block; margin-top: .15rem; white-space: nowrap; font: 500 .8125rem/1.2 var(--head); font-stretch: 100%; }
-@container front (max-width: 16rem) { .sky { display: block; } .sky .degrees:not(:empty) { display: block; margin-bottom: .5rem; } } /* very large text */
+@container front (max-width: 16rem) { .sky { display: block; } .sky .degrees { display: block; margin-bottom: .5rem; } } /* very large text */
 @media (scripting: none) { .sky { display: block; } .degrees { display: none; } }
 
 .latest { padding: .35rem .9rem .3rem; border: 1px solid var(--edge); border-radius: var(--round); }

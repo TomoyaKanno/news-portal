@@ -196,8 +196,12 @@ export const behaviourChecks = (site) => {
       const unread = await shows(now, known, {alerts: null});
       expect(unread.official.includes("could not be read"), "today: does not say that the warnings could not be read");
       session.weather(null);
+      await session.page.setViewportSize({width: 1000, height: 800}); // so wide that the advice takes one line, and the temperature is the taller part
       await session.open("");
+      const top = () => session.page.locator(".latest").evaluate((news) => Math.round(news.getBoundingClientRect().top));
+      const [before, waiting] = [await top(), await session.page.locator("#degrees span").count() === 0];
       await session.page.waitForSelector("#degrees span", {timeout: 20_000});
+      expect(waiting && await top() === before, `today: the news moves from ${before} to ${await top()} when the temperature arrives`);
       expect((await session.page.locator("#degrees").textContent()).startsWith("–") && text.startsWith(await session.page.locator("#advice").textContent()), "today: an outage takes the note away, or is not explained");
       await session.close();
     },
