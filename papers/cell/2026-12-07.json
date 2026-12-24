@@ -5,6 +5,9 @@
       "line": "An AI finds patients whose tumors are genetically alike",
       "title": "Learning patient similarity from tumor genomics for precision oncology",
       "author": "Maha Shady",
+      "corresponding": [
+        "Eliezer M. Van Allen"
+      ],
       "lab": "Eliezer M. Van Allen",
       "org": "Harvard Medical School",
       "date": "2026-12-10",
@@ -15,6 +18,10 @@
       "line": "Part of a jumping gene now helps control human genes",
       "title": "Transposable element co-option drives transcription factor neofunctionalization",
       "author": "Olga Rosspopoff",
+      "corresponding": [
+        "Olga Rosspopoff",
+        "Didier Trono"
+      ],
       "lab": "Didier Trono",
       "org": "EPFL",
       "date": "2026-12-09",
@@ -25,6 +32,9 @@
       "line": "How a jellyfish reprograms its genes to grow young again",
       "title": "Genome reprogramming drives life cycle reversal and organismal rejuvenation",
       "author": "Anastasia P. Grigorenko",
+      "corresponding": [
+        "Evgeny I. Rogaev"
+      ],
       "lab": "Evgeny I. Rogaev",
       "org": "Sirius University of Science and Technology",
       "date": "2026-12-10",
@@ -35,6 +45,10 @@
       "line": "Engineered immune cells settled in mouse brains and cleared plaques",
       "title": "Engineered T cells extensively populate the healthy brain via calibrated signaling",
       "author": "William H. Xie",
+      "corresponding": [
+        "Justin Eyquem",
+        "Andrew C. Yang"
+      ],
       "lab": "Andrew C. Yang",
       "org": "Gladstone Institutes",
       "date": "2026-12-07",
@@ -45,6 +59,9 @@
       "line": "Blocking a nutrient’s recycling reversed heart failure in animals",
       "title": "Targeting the methionine salvage pathway remodels the cardiac epigenome, rescues metabolism, and attenuates HFpEF",
       "author": "Qihao Sun",
+      "corresponding": [
+        "Arjun Deb"
+      ],
       "lab": "Arjun Deb",
       "org": "University of California, Los Angeles",
       "date": "2026-12-07",
@@ -56,20 +73,37 @@
       "doi": "10.1016/j.cell.2026.11.024",
       "title": "Catecholamines confer cuproptosis susceptibility for cancer therapy",
       "author": "Zhihao Xu",
+      "corresponding": [
+        "Boyi Gan"
+      ],
       "lab": "Boyi Gan",
+      "org": "University of Texas MD Anderson Cancer Center",
       "date": "2026-12-10"
     },
     {
       "doi": "10.1016/j.cell.2026.11.012",
       "title": "Cryo-EM structures of brain-derived metabotropic glutamate receptors",
       "author": "Nicholas J. Wright",
+      "corresponding": [
+        "Nicholas J. Wright",
+        "Bryan L. Roth"
+      ],
       "lab": "Bryan L. Roth",
+      "org": "University of North Carolina at Chapel Hill",
       "date": "2026-12-09"
     },
     {
       "doi": "10.1016/j.cell.2026.11.018",
       "title": "Neuronal STRIP1 links stress to tumor immune evasion via meningeal lymphatics",
       "author": "Zhifa Cao",
+      "corresponding": [
+        "Liwei An",
+        "Shi Jiao",
+        "Zhaocai Zhou"
+      ],
+      "lab": "Zhaocai Zhou",
+      "lab_org": "Fudan University",
+      "org": "Tianfu Jincheng Laboratory",
       "date": "2026-12-07"
     }
   ]

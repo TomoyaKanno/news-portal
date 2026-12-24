@@ -5,6 +5,11 @@
       "line": "A common gene variant is linked to poor metabolic health",
       "title": "A common missense variant in the ketone body receptor HCAR2 is a prevalent contributor to human metabolic dysfunction",
       "author": "Alexandra R. Yesian",
+      "corresponding": [
+        "Kendra K. Bence",
+        "Jean-Philippe Fortin",
+        "Stephen O’Rahilly"
+      ],
       "lab": "Stephen O’Rahilly",
       "lab_org": "University of Cambridge",
       "org": "Pfizer",
@@ -16,6 +21,9 @@
       "line": "Tobacco plants can now make the cancer drug paclitaxel",
       "title": "Complete biosynthesis of paclitaxel guided by its biosynthetic network",
       "author": "Bin Jiang",
+      "corresponding": [
+        "Jianbin Yan"
+      ],
       "lab": "Jianbin Yan",
       "org": "Chinese Academy of Agricultural Sciences",
       "date": "2026-12-16",
@@ -26,6 +34,10 @@
       "line": "A new scan lights up aged cells inside tumors",
       "title": "First-in-class positron emission tomography tracer for in vivo imaging of senescence",
       "author": "Jonathan Cotton",
+      "corresponding": [
+        "Lars Zender",
+        "Bernd J. Pichler"
+      ],
       "lab": "Bernd J. Pichler",
       "org": "University of Tübingen",
       "date": "2026-12-18",
@@ -36,6 +48,10 @@
       "line": "New sensors watch two brain signals at once as animals learn",
       "title": "Red-shifted chemigenetic glutamate indicators for recording multiplexed neural computation",
       "author": "Nikki Tjahjono",
+      "corresponding": [
+        "Ehud Y. Isacoff",
+        "Lin Tian"
+      ],
       "lab": "Lin Tian",
       "org": "Max Planck Florida Institute for Neuroscience",
       "date": "2026-12-18",
@@ -46,6 +62,9 @@
       "line": "How a small disturbance lets a cell pick a direction",
       "title": "Caging of membrane-to-cortex attachment proteins can trigger cellular symmetry breaking",
       "author": "Srishti Dar",
+      "corresponding": [
+        "Alba Diz-Muñoz"
+      ],
       "lab": "Alba Diz-Muñoz",
       "org": "European Molecular Biology Laboratory",
       "date": "2026-12-16",

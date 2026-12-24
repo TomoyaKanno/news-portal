@@ -5,6 +5,9 @@
       "line": "An AI predicts the many shapes a protein shifts between",
       "title": "Conformational ensemble prediction for multidomain proteins and complexes",
       "author": "Junjie Zhu",
+      "corresponding": [
+        "Hai-Feng Chen"
+      ],
       "lab": "Hai-Feng Chen",
       "org": "Shanghai Jiao Tong University",
       "date": "2026-12-16",
@@ -15,6 +18,10 @@
       "line": "Signs of superconductivity near −3°C, under crushing pressure",
       "title": "Evidence for superconductivity above 270 K in pressurized ternary La–Sc–H",
       "author": "Yinggang Song",
+      "corresponding": [
+        "Guangtao Liu",
+        "Yanming Ma"
+      ],
       "lab": "Yanming Ma",
       "org": "Jilin University",
       "date": "2026-12-16",
@@ -25,6 +32,11 @@
       "line": "Small DNA changes set human neurons apart from chimps’",
       "title": "FOS binding sites shape evolution of human activity-dependent gene programs",
       "author": "Ava C. Carter",
+      "corresponding": [
+        "Christopher A. Walsh",
+        "Janet H. T. Song",
+        "Michael E. Greenberg"
+      ],
       "lab": "Michael E. Greenberg",
       "org": "Harvard Medical School",
       "date": "2026-12-16",
@@ -44,6 +56,11 @@
       "line": "A new antibiotic hits TB where no current drug does",
       "title": "A selective antimycobacterial agent targeting a unique site on the ribosome",
       "author": "Michael A. Cook",
+      "corresponding": [
+        "Alexander S. Mankin",
+        "Daniel N. Wilson",
+        "Gerard D. Wright"
+      ],
       "lab": "Gerard D. Wright",
       "org": "McMaster University",
       "date": "2026-12-16",
@@ -55,167 +72,295 @@
       "doi": "10.1038/s41586-026-11536-x",
       "title": "Descriptor-guided coordination engineering for perovskite–CIGS tandems",
       "author": "Zhongyang Zhang",
+      "corresponding": [
+        "Yan Jiang",
+        "Qi Chen"
+      ],
       "lab": "Qi Chen",
+      "org": "Beijing Institute of Technology",
       "date": "2026-12-17"
     },
     {
       "doi": "10.1038/s41586-026-11373-y",
       "title": "TREX1 mislocalization enables PROTAC therapy for a genetic disease",
       "author": "Samuel D. Chauvin",
+      "corresponding": [
+        "Nouri Neamati",
+        "Jonathan J. Miner"
+      ],
       "lab": "Jonathan J. Miner",
+      "org": "University of Pennsylvania",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11394-7",
       "title": "TDP-43 toxic gain of function links ALS, FTD and Alzheimer's disease via mis-splicing",
       "author": "Welmoed van Zuiden",
+      "corresponding": [
+        "Eran Hornstein"
+      ],
       "lab": "Eran Hornstein",
+      "org": "Weizmann Institute of Science",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11413-7",
       "title": "CAR-DC1s drive polyclonal neoantigen-specific immunity",
       "author": "Shelby Namen",
+      "corresponding": [
+        "Carl J. DeSelm"
+      ],
       "lab": "Carl J. DeSelm",
+      "org": "Washington University in St. Louis",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11430-6",
       "title": "Ecological determinants of disease and immunity in myelodysplastic syndromes",
       "author": "Robert F. Stanley",
+      "corresponding": [
+        "Benjamin D. Greenbaum",
+        "Omar Abdel-Wahab",
+        "Susan DeWolf"
+      ],
       "lab": "Susan DeWolf",
+      "org": "Memorial Sloan Kettering Cancer Center",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11405-7",
       "title": "Autoantibody-bound extracellular MDA5 filaments on LINE RNA drive autoimmunity",
       "author": "Tiffany Y.-T. Hsu",
+      "corresponding": [
+        "Ingrid E. Lundberg",
+        "Kazuki Kato",
+        "Sun Hur"
+      ],
       "lab": "Sun Hur",
+      "org": "Boston Children’s Hospital",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11443-1",
       "title": "O-Acetyl-ADP-ribose suppresses fatty acid oxidation via ACADM inhibition",
       "author": "Song-Hua Hu",
+      "corresponding": [
+        "Marcia C. Haigis"
+      ],
       "lab": "Marcia C. Haigis",
+      "org": "Harvard Medical School",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11418-2",
       "title": "Cohesion establishment by CTCF and MCM3",
       "author": "Roel Oldenkamp",
+      "corresponding": [
+        "Daniel Panne",
+        "Benjamin D. Rowland"
+      ],
       "lab": "Benjamin D. Rowland",
+      "org": "Netherlands Cancer Institute",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11416-4",
       "title": "Mechanism of WAPL-driven cohesin release and regulation by cellular ligands",
       "author": "Joshua J. Graham",
+      "corresponding": [
+        "Benjamin D. Rowland",
+        "Daniel Panne"
+      ],
       "lab": "Daniel Panne",
+      "org": "University of Leicester",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11398-3",
       "title": "Computational design of a zero-radius proximity labelling enzyme",
       "author": "Shizhong A. Dai",
+      "corresponding": [
+        "Alice Y. Ting"
+      ],
       "lab": "Alice Y. Ting",
+      "org": "Stanford University",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11424-4",
       "title": "Architecture and assembly mechanisms of PSI–PSII megacomplexes",
       "author": "Liangliang Shen",
+      "corresponding": [
+        "Liangliang Shen",
+        "Peiyi Wang",
+        "Guangye Han"
+      ],
       "lab": "Guangye Han",
+      "org": "Chinese Academy of Sciences",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11434-2",
       "title": "Spatial single-cell transcriptome–translatome co-profiling in the ageing brain",
       "author": "Jiakun Tian",
+      "corresponding": [
+        "Xiao Wang"
+      ],
       "lab": "Xiao Wang",
+      "org": "Broad Institute of MIT and Harvard",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11381-y",
       "title": "The neuronal circuit architecture of mouse brains",
       "author": "Partha P. Mitra",
+      "corresponding": [
+        "Partha P. Mitra",
+        "Hong-Wei Dong",
+        "Hanchuan Peng",
+        "Giorgio A. Ascoli"
+      ],
+      "lab": "Giorgio A. Ascoli",
+      "lab_org": "George Mason University",
+      "org": "Cold Spring Harbor Laboratory",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11390-x",
       "title": "A paired superficial adenohypophysis is ancestral for jawed vertebrates",
       "author": "Valéria Vaškaninová",
+      "corresponding": [
+        "Valéria Vaškaninová",
+        "Per E. Ahlberg"
+      ],
+      "lab": "Per E. Ahlberg",
+      "lab_org": "Uppsala University",
+      "org": "Charles University",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11425-3",
       "title": "Priapulids polarize the recurring genomic evolution of Ecdysozoa",
       "author": "Ferdinand Marlétaz",
+      "corresponding": [
+        "Ferdinand Marlétaz",
+        "Daniel S. Rokhsar",
+        "Andreas Hejnol",
+        "Maximilian J. Telford"
+      ],
       "lab": "Maximilian J. Telford",
+      "org": "University College London",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11446-y",
       "title": "Projected AMOC weakening linked to numerical rather than physical mixing",
       "author": "Dmitry Sidorenko",
+      "corresponding": [
+        "Dmitry Sidorenko"
+      ],
+      "org": "Alfred Wegener Institute",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11426-2",
       "title": "A shortcut in Atlantic overturning",
       "author": "Marie-José Messias",
+      "corresponding": [
+        "Marie-José Messias"
+      ],
+      "org": "University of Exeter",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11371-0",
       "title": "Neglected carbon leakage across global metal recycling supply chains",
       "author": "Quanzhi Xia",
+      "corresponding": [
+        "Jing Meng"
+      ],
       "lab": "Jing Meng",
+      "org": "University College London",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11395-6",
       "title": "Spectral observations of Earth as a habitable exoplanet analogue",
       "author": "A. A. Simon",
+      "corresponding": [
+        "A. A. Simon"
+      ],
+      "org": "NASA Goddard Space Flight Center",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11349-y",
       "title": "Nearly pristine gas in a galaxy one billion years after the Big Bang",
       "author": "Sarah E. I. Bosman",
+      "corresponding": [
+        "Sarah E. I. Bosman"
+      ],
+      "org": "Heidelberg University",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11437-z",
       "title": "Evidence for superconductivity onset at about 270 K in pressurized ternary La–Sc–H",
       "author": "Xinyue Wu",
+      "corresponding": [
+        "Xiaoli Huang",
+        "Tian Cui"
+      ],
       "lab": "Tian Cui",
+      "org": "Jilin University",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11367-w",
       "title": "Evidence for superconductivity onset close to 270 K in pressurized ternary La–Sc–H",
       "author": "Feng Du",
+      "corresponding": [
+        "Feng Du",
+        "Chunyu Mark Guo",
+        "Panpan Kong",
+        "Alexander P. Drozdov"
+      ],
+      "org": "Max Planck Institute for Chemistry",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11382-x",
       "title": "Evidence for quadruple spin-texture locking in a 2D d-wave altermagnet",
       "author": "Dan Mu",
+      "corresponding": [
+        "Jianxin Zhong",
+        "Ruidan Zhong",
+        "Qiangqiang Gu",
+        "Baiqing Lv"
+      ],
       "lab": "Hong Ding",
+      "org": "Shanghai Jiao Tong University",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11314-9",
       "title": "Mass-manufacturable 448-Gbps-class monolithic germanium photodetectors",
       "author": "Yusheng Bian",
+      "corresponding": [
+        "Yusheng Bian"
+      ],
+      "org": "GlobalFoundries",
       "date": "2026-12-16"
     },
     {
       "doi": "10.1038/s41586-026-11372-z",
       "title": "Reversible lignin stabilization during aqueous alkaline pulping",
       "author": "Zezhong John Li",
+      "corresponding": [
+        "Jeremy S. Luterbacher"
+      ],
       "lab": "Jeremy S. Luterbacher",
+      "org": "EPFL",
       "date": "2026-12-16"
     }
   ]

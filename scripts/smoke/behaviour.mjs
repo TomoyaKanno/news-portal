@@ -110,8 +110,9 @@ export const behaviourChecks = (site) => {
       const session = await visit("paper sign", PHONE);
       await session.open("science/");
       const others = session.page.locator("#nature [data-sign]").first();
-      const says = (what, timeout = 40_000) => session.page.waitForFunction((wanted) => document.querySelector("#nature .sign").dataset.shows === wanted, what, {timeout}).catch(() => expect(false, `science: the sign never shows "${what}"`));
+      const says = (what, timeout = 60_000) => session.page.waitForFunction((wanted) => document.querySelector("#nature .sign").dataset.shows === wanted, what, {timeout}).catch(() => expect(false, `science: the sign never shows "${what}"`));
       expect(await session.count(".sign") === await session.count("#nature [data-sign]"), "science: a sign is missing, or stands outside Nature");
+      expect(await others.locator("li:has(a):has([data-mail])").count() === await others.locator("li").count(), "science: a paper behind the sign has no corresponding author");
       await others.locator("summary").scrollIntoViewIfNeeded();
       const total = await others.locator("li").count();
       await says(`1/${total} pass`);

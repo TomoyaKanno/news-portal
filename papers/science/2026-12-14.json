@@ -55,6 +55,7 @@
       "doi": "10.1126/science.aeg9511",
       "title": "A stalled 100,000-year-old human expansion wave out of Africa",
       "author": "Jeffrey I. Rose",
+      "org": "Universidade do Algarve",
       "date": "2026-12-17"
     },
     {
@@ -62,6 +63,7 @@
       "title": "RNA-guided type III-E CRISPR-Cas protease activates a pore-forming antiphage defense",
       "author": "Jiancheng An",
       "lab": "Kazuki Kato",
+      "org": "Institute of Science Tokyo",
       "date": "2026-12-17"
     },
     {
@@ -69,6 +71,7 @@
       "title": "mRNAs undergo 5' nucleotide additions in response to UTP fluctuations",
       "author": "Jianheng Fox Liu",
       "lab": "Samie R. Jaffrey",
+      "org": "Weill Cornell Medicine",
       "date": "2026-12-17"
     },
     {
@@ -76,6 +79,7 @@
       "title": "Tyrosine halogenation converts α-defensins into potent immunomodulators",
       "author": "Alessandro Foti",
       "lab": "Arturo Zychlinsky",
+      "org": "Max Planck Institute for Infection Biology",
       "date": "2026-12-17"
     },
     {
@@ -83,6 +87,7 @@
       "title": "Polyamine dysregulation causes resistance to sodium channel-targeting antiseizure medications",
       "author": "Kunihiko Araki",
       "lab": "Heinz Beck",
+      "org": "University of Bonn",
       "date": "2026-12-17"
     },
     {
@@ -90,6 +95,7 @@
       "title": "Extracellular matrix regulates lineage plasticity in prostate cancer through YAP/TEAD",
       "author": "Teng Han",
       "lab": "Charles L. Sawyers",
+      "org": "Memorial Sloan Kettering Cancer Center",
       "date": "2026-12-17"
     },
     {
@@ -97,6 +103,7 @@
       "title": "Climate controls bedrock river concavity",
       "author": "Adam G. G. Smith",
       "lab": "Jingtao Lai",
+      "org": "University of Glasgow",
       "date": "2026-12-17"
     },
     {
@@ -104,6 +111,7 @@
       "title": "Alkylotrophic methanogenesis imparts a heavy carbon isotope signature on subsurface methane",
       "author": "Ling Li",
       "lab": "Lei Cheng",
+      "org": "Biogas Institute, Chengdu",
       "date": "2026-12-17"
     },
     {
@@ -111,6 +119,7 @@
       "title": "High-specific-power lead-free nonlinear pyroelectric generator",
       "author": "Moiz Khalil",
       "lab": "Emmanuel Defay",
+      "org": "Luxembourg Institute of Science and Technology",
       "date": "2026-12-17"
     },
     {
@@ -118,6 +127,7 @@
       "title": "Three-dimensional electron diffraction reveals gas adsorption evolution of flexible zeolites",
       "author": "Yuanhao Li",
       "lab": "Zhongmin Liu",
+      "org": "Dalian Institute of Chemical Physics",
       "date": "2026-12-17"
     },
     {
@@ -125,6 +135,7 @@
       "title": "Signatures of superconductivity near reentrant and fractional quantum anomalous Hall insulators",
       "author": "Fan Xu",
       "lab": "Tingxin Li",
+      "org": "Shanghai Jiao Tong University",
       "date": "2026-12-17"
     },
     {
@@ -132,6 +143,7 @@
       "title": "Direct real-space imaging of sign-reversal superconducting state by scanning Josephson tunneling",
       "author": "Tianheng Wei",
       "lab": "Jian Wang",
+      "org": "Peking University",
       "date": "2026-12-17"
     },
     {
@@ -139,6 +151,7 @@
       "title": "Non-Landau quasiparticles in strain-tuned Sr_2_RuO_4_",
       "author": "A. Hunter",
       "lab": "F. Baumberger",
+      "org": "University of Geneva",
       "date": "2026-12-17"
     },
     {
@@ -146,6 +159,7 @@
       "title": "Strongly coupled ultracompressed self-cavity plasmon polaritons at millikelvin temperatures",
       "author": "Luojia Zhang",
       "lab": "Valla Fatemi",
+      "org": "Cornell University",
       "date": "2026-12-17"
     },
     {
@@ -153,6 +167,7 @@
       "title": "Phase locking nuclear spins in silicon with spin-orbit coupling",
       "author": "Habitamu Y. Walelign",
       "lab": "John M. Nichol",
+      "org": "University of Rochester",
       "date": "2026-12-17"
     }
   ]

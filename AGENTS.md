@@ -38,7 +38,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - The reader can switch between five lines and a lead story. Keep both working.
 - Drafts come from `npm run papers`, so titles and links are never typed by hand.
 
-- The titles that were not picked for Nature go by on a lamp sign like the ones in old bullet trains (`src/site/sign.js`), on the line that opens their list. The owner is fond of it and chose how it moves: the green number stands still at the left, its title goes by twice, and then the sign rolls up to the next one. It runs only while it is in sight and the list is closed, and it is always a picture of text that stands beside it.
+- The titles that were not picked for Nature go by on a lamp sign like the ones in old bullet trains (`src/site/sign.js`), on the line that opens their list. The owner is fond of it and chose how it moves: the green number stands still at the left, its title goes by twice, and then the sign rolls up to the next one. Behind the title, in red, come the first author, the corresponding author with an envelope, and the lab, which he asked for too. It runs only while it is in sight and the list is closed, and it is always a picture of text that stands beside it.
 
 ## Weather
 

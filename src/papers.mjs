@@ -30,6 +30,43 @@ export function weekOf(date) {
   return day.toISOString().slice(0, 10);
 }
 
+// Who wrote a paper, from its PubMed record: the first author, the last one, who usually
+// runs the lab, where each works, and whom to write to. Nature and Cell give the address
+// of every corresponding author. Science gives none.
+const nameOf = (author) => (author.collective_name ?? [author.fore_name, author.last_name].filter(Boolean).join(" ")).replace(/\b([A-Z])(?=[\s-])/g, "$1.").replaceAll("'", "’");
+const UNIVERSITY = /Universi|\bETH\b|Polytechni|Institute of (Science and )?Technology|\bMIT\b/;
+const INSTITUTION = /Institut|Hospital|Cent(er|re)\b|College|School|Academy|Laborator|Observator|Museum/;
+// The everyday name is the editor's to give. This finds the part of an address to start from.
+export function placeOf(address = "") {
+  const parts = address.split(/[;.](?=\s|$)/)[0].split(/,\s+/);
+  const at = [UNIVERSITY, INSTITUTION].map((kind) => parts.findLastIndex((part) => kind.test(part))).find((i) => i >= 0) ?? 0;
+  const campus = /^University of California$/.test(parts[at]) ? `, ${parts[at + 1]}` : "";
+  return (parts[at] + campus).replace(/ School of .*| \([^)]*\)$/, "").replace(/^The /, "").replaceAll("'", "’");
+}
+export function peopleOf({authors}) {
+  const [first, last] = [authors[0], authors.at(-1)];
+  const [org, labOrg] = [first, last].map(({affiliations}) => placeOf(affiliations?.[0]));
+  const corresponding = authors.filter(({affiliations}) => affiliations?.some((address) => address.includes("@"))).map(nameOf);
+  return {
+    author: nameOf(first), org,
+    ...(last !== first && {lab: nameOf(last), ...(labOrg !== org && {lab_org: labOrg})}),
+    ...(corresponding.length > 0 && {corresponding}),
+  };
+}
+
+// How a line of names goes: the first author, whom to write to, and the lab. When the
+// corresponding authors are many, the one who runs the lab stands for them.
+export function whoWrote({author, corresponding = [], lab, lab_org: labOrg, org}) {
+  const lead = [lab, author].find((name) => corresponding.includes(name)) ?? corresponding.at(-1);
+  const more = corresponding.filter((name) => name !== lead && name !== author).length;
+  const others = more > 0 ? ` and ${more} other${more > 1 ? "s" : ""}` : "";
+  return [
+    {name: author + (lead === author ? others : ""), corresponding: corresponding.includes(author)},
+    ...(lead && lead !== author ? [{name: lead + others, corresponding: true}] : []),
+    {name: [lab && lab !== lead && `${lab} lab`, labOrg ?? org].filter(Boolean).join(", ")},
+  ];
+}
+
 export function paperProblems({journal, week, picks, others}, today) {
   const problems = [];
   const need = (ok, message) => ok || problems.push(message);
@@ -38,16 +75,17 @@ export function paperProblems({journal, week, picks, others}, today) {
   need(papers.length > 0, "no papers");
   const wanted = Math.min(PICKS, papers.length);
   need(picks?.length === wanted, `needs ${wanted} picks and has ${picks?.length ?? 0}`);
-  for (const {doi, title, date} of papers) {
+  for (const {doi, title, date, author, corresponding, lab, lab_org: labOrg, org} of papers) {
     need(journalOf(doi) === journal, `${doi} is not from the main ${journal}`);
     need(isText(title), `${doi} needs a title`);
-    need(isDate(date) && weekOf(date) === week && date <= today, `${doi} needs the day it came out, in the week of ${week} and not in the future`);
-  }
-  for (const {doi, line, author, lab, lab_org: labOrg, org, summary} of picks ?? []) {
-    need(isText(line) && line.length <= LONGEST_LINE && !/[.]$/.test(line), `${doi} needs a line of at most ${LONGEST_LINE} characters, with no period`);
     need(isText(author) && isText(org), `${doi} needs an author and an organization`);
+    need(corresponding === undefined || (corresponding.length > 0 && corresponding.every(isText)), `${doi} has an empty name among its corresponding authors; copy them, or leave the field out`);
     need(lab === undefined || (isText(lab) && lab !== author), `${doi} has a lab that is empty or the same as the author; leave it out`);
     need(labOrg === undefined || (lab && isText(labOrg) && labOrg !== org), `${doi} has a lab_org without a lab, or the same as org; leave it out`);
+    need(isDate(date) && weekOf(date) === week && date <= today, `${doi} needs the day it came out, in the week of ${week} and not in the future`);
+  }
+  for (const {doi, line, summary} of picks ?? []) {
+    need(isText(line) && line.length <= LONGEST_LINE && !/[.]$/.test(line), `${doi} needs a line of at most ${LONGEST_LINE} characters, with no period`);
     need(isText(summary) && summary.split(/\s+/).length <= LONGEST_SUMMARY && /[.?]$/.test(summary), `${doi} needs a one-sentence summary of at most ${LONGEST_SUMMARY} words`);
   }
   return problems;

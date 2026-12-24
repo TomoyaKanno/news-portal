@@ -57,6 +57,7 @@
       "doi": "10.1126/science.aed6509",
       "title": "Early-life conditions shape lifetime reproductive outcomes in a wild mammal",
       "author": "Lauren Petrullo",
+      "org": "University of North Carolina at Chapel Hill",
       "date": "2026-12-10"
     },
     {
@@ -64,6 +65,7 @@
       "title": "Neural correlates of combinatorial reasoning in the dorsolateral prefrontal cortex",
       "author": "Tao Hong",
       "lab": "William R. Stauffer",
+      "org": "University of Pittsburgh",
       "date": "2026-12-10"
     },
     {
@@ -71,6 +73,7 @@
       "title": "Meta-decision-making in hierarchical planning",
       "author": "Tianyuan Teng",
       "lab": "Peter Dayan",
+      "org": "Max Planck Institute for Biological Cybernetics",
       "date": "2026-12-10"
     },
     {
@@ -78,6 +81,7 @@
       "title": "Distinct tricarboxylic acid cycle dependencies in normal lung tissue and lung adenocarcinoma",
       "author": "Claudie Bosc",
       "lab": "Navdeep S. Chandel",
+      "org": "Northwestern University",
       "date": "2026-12-10"
     },
     {
@@ -85,6 +89,7 @@
       "title": "Androgen deprivation induces prostate epithelial ferroptosis",
       "author": "Weiping Li",
       "lab": "Michael M. Shen",
+      "org": "Columbia University",
       "date": "2026-12-10"
     },
     {
@@ -92,6 +97,7 @@
       "title": "Trehalose 6-phosphate-sensing proteins couple sucrose availability to plant growth",
       "author": "Diana Reis-Barata",
       "lab": "Elena Baena-González",
+      "org": "Universidade Nova de Lisboa",
       "date": "2026-12-10"
     },
     {
@@ -99,12 +105,14 @@
       "title": "Cytoplasmic NLP7 nitrate sensor activates Ca^2+^-CPK-TOR circuitry to remodel shoot growth",
       "author": "Yongqi Yu",
       "lab": "Kun-Hsiang Liu",
+      "org": "Northwest Agriculture and Forestry University",
       "date": "2026-12-10"
     },
     {
       "doi": "10.1126/science.aei5238",
       "title": "Structural basis of CO_2_/HCO_3_^-^ perception by plant protein kinase heterodimer",
       "author": "Toshiaki Hosaka",
+      "org": "RIKEN",
       "date": "2026-12-10"
     },
     {
@@ -112,6 +120,7 @@
       "title": "Coupling of electron-bifurcation modules powers aromatic ring reduction",
       "author": "Lena Appel",
       "lab": "Matthias Boll",
+      "org": "University of Freiburg",
       "date": "2026-12-10"
     },
     {
@@ -119,6 +128,7 @@
       "title": "Uniformly strained stable phase-pure FAPbI_3_ perovskite photovoltaics",
       "author": "Mostafa Othman",
       "lab": "Christian M. Wolff",
+      "org": "EPFL",
       "date": "2026-12-10"
     },
     {
@@ -126,12 +136,14 @@
       "title": "Mechanically assisted symmetry reconstruction for extraordinary piezoelectricity",
       "author": "Jinhui Fan",
       "lab": "Hui Li",
+      "org": "Harbin Institute of Technology",
       "date": "2026-12-10"
     },
     {
       "doi": "10.1126/science.aej9101",
       "title": "Geometric-phase resonators",
       "author": "Daria Smirnova",
+      "org": "Australian National University",
       "date": "2026-12-10"
     }
   ]

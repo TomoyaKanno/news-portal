@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
 import {blockProblems, briefProblems, launchProblems, loadContent, logProblems, modelProblems, nowProblems, siteProblems} from "../src/content.mjs";
-import {journalOf, paperProblems, repeatedPapers, weekOf} from "../src/papers.mjs";
+import {journalOf, paperProblems, repeatedPapers, weekOf, peopleOf, placeOf, whoWrote} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
 import {current, currentBlocks} from "../src/current.mjs";
 import {ageOf} from "../src/site/cards.js";
@@ -173,6 +173,28 @@ test("a lab at another institution names it, and one at the same does not", () =
   assert.match(problems({lab: undefined, lab_org: "B University"}), /without a lab/);
 });
 
+test("names and places come from the PubMed record", () => {
+  const person = (fore_name, last_name, ...affiliations) => ({fore_name, last_name, affiliations});
+  const people = peopleOf({authors: [
+    person("Ada B", "First", "Department of Physics, University of California, San Diego, CA, USA."),
+    person("Cy", "Middle", "TetraMem Inc., San Jose, CA, USA. cy@example.com."),
+    person("Dee E", "O'Last", "Howard Hughes Medical Institute, Baylor College of Medicine, Houston, TX, USA. dee@example.edu.", "Another place."),
+  ]});
+  assert.deepEqual(people, {author: "Ada B. First", org: "University of California, San Diego", lab: "Dee E. O’Last", lab_org: "Baylor College of Medicine", corresponding: ["Cy Middle", "Dee E. O’Last"]});
+  assert.deepEqual(peopleOf({authors: [person("Al", "One", "GlobalFoundries, Malta, NY, USA.")]}), {author: "Al One", org: "GlobalFoundries"});
+  assert.deepEqual(["Department of Medicine, Stanford University School of Medicine, Stanford, CA, USA", "Laboratorium für Physikalische Chemie, ETH Zürich, Zürich, Switzerland; Elsewhere", "Division of Cell Biology, The Netherlands Cancer Institute, Amsterdam", undefined].map(placeOf), ["Stanford University", "ETH Zürich", "Netherlands Cancer Institute", ""]);
+});
+
+test("a line of names has the first author, the corresponding one and the lab", () => {
+  const line = (paper) => whoWrote(paper).map(({name, corresponding}) => name + (corresponding ? "*" : "")).join(", ");
+  assert.equal(line({author: "A", lab: "Z", corresponding: ["Z"], org: "Here"}), "A, Z*, Here");
+  assert.equal(line({author: "A", lab: "Z", corresponding: ["A", "Y", "Z"], org: "Here", lab_org: "There"}), "A*, Z and 1 other*, There");
+  assert.equal(line({author: "A", lab: "Z", corresponding: ["A"], org: "Here"}), "A*, Z lab, Here"); // the lab's head is not the one to write to
+  assert.equal(line({author: "A", lab: "Z", corresponding: ["X", "Y"], org: "Here"}), "A, Y and 1 other*, Z lab, Here");
+  assert.equal(line({author: "A", corresponding: ["A", "B", "C"], org: "Here"}), "A and 2 others*, Here");
+  assert.equal(line({author: "A", lab: "Z", org: "Here"}), "A, Z lab, Here"); // Science does not say
+});
+
 test("weeks run Monday to Sunday, and a paper sits in its own", () => {
   assert.equal(weekOf("2027-01-04"), "2027-01-04");
   assert.equal(weekOf("2027-01-10"), "2027-01-04");
@@ -196,7 +218,7 @@ test("five picks are on show even when a week has just begun", () => {
 
 test("a week shows five picks, or all of its papers when it has fewer", () => {
   const papers = [1, 2, 3, 4, 5, 6, 7].map((n) => paper({doi: `10.1038/s41586-026-0000${n}-1`}));
-  const problems = (picks, others) => paperProblems({...week(), picks, others: others.map(({doi, title, date}) => ({doi, title, date}))}, "2027-01-07").join();
+  const problems = (picks, others) => paperProblems({...week(), picks, others: others.map(({line, summary, ...rest}) => rest)}, "2027-01-07").join();
   assert.equal(problems(papers.slice(0, 5), papers.slice(5)), "");
   assert.equal(problems(papers.slice(0, 2), []), "");
   assert.match(problems([], papers), /needs 5 picks and has 0/); // a fresh draft

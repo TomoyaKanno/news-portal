@@ -6,7 +6,7 @@
 import {mkdir, readFile, writeFile} from "node:fs/promises";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import {allPapers, journalOf, loadPapers, weekOf} from "../src/papers.mjs";
+import {allPapers, journalOf, loadPapers, peopleOf, weekOf} from "../src/papers.mjs";
 
 const folder = fileURLToPath(new URL("../papers", import.meta.url));
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -18,7 +18,6 @@ const dayOf = ({electronic_publication_date: online, publication_date: printed})
   const number = MONTHS.indexOf(month) + 1 || Number(month);
   return `${year}-${String(number).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
 };
-const nameOf = (author) => author?.collective_name ?? [author?.fore_name, author?.last_name].filter(Boolean).join(" ").replace(/\b([A-Z])(?=[\s-])/g, "$1.");
 
 const weeks = (await loadPapers(folder)).flatMap((journal) => journal.weeks);
 const listed = new Set(weeks.flatMap(allPapers).map(({doi}) => doi));
@@ -30,11 +29,11 @@ for (const file of process.argv.slice(2)) {
     if (!journalOf(doi) || listed.has(doi) || abstract.length < SHORTEST_ABSTRACT) continue;
     if (/\b[Tt]his (Perspective|Review)\b/.test(abstract) || record.article_types.some((type) => NOT_RESEARCH.includes(type))) continue;
     listed.add(doi);
-    const [first, last] = [record.authors[0], record.authors.at(-1)];
+    const people = peopleOf(record);
     const date = dayOf(record);
     const key = `${journalOf(doi)} ${weekOf(date)}`;
-    added.set(key, [...added.get(key) ?? [], {doi, title: record.title.replace(/\.$/, ""), author: nameOf(first), lab: nameOf(last), date}]);
-    console.log(`${date} ${journalOf(doi)} ${doi}\n${record.title}\nFirst: ${nameOf(first)}, ${first?.affiliations?.[0] ?? "?"}\nLast: ${nameOf(last)}, ${last?.affiliations?.[0] ?? "?"}\n${abstract}\n`);
+    added.set(key, [...added.get(key) ?? [], {doi, title: record.title.replace(/\.$/, ""), ...people, date}]);
+    console.log(`${date} ${journalOf(doi)} ${doi}\n${record.title}\nFirst: ${people.author}, ${record.authors[0].affiliations?.[0] ?? "?"}\nLast: ${people.lab ?? "the same"}, ${record.authors.at(-1).affiliations?.[0] ?? "?"}\n${abstract}\n`);
   }
 }
 for (const [key, papers] of added) {

@@ -62,7 +62,7 @@ const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls ca
 const week = (journal, doi, monday, picks, others) => ({
   journal, week: monday,
   picks: Array.from({length: picks}, (_, i) => pick(doi(monday, i), monday)),
-  others: Array.from({length: others}, (_, i) => { const {author, lab, title, doi: id, date} = paper(doi(monday, 50 + i), monday); return {doi: id, title, author, lab, date}; }),
+  others: Array.from({length: others}, (_, i) => { const {author, lab, title, doi: id, date} = paper(doi(monday, 50 + i), monday); return {doi: id, title, author, corresponding: [lab, "Someone Else", "A Third"], lab, org: "Max Planck Institute for Evolutionary Anthropology", date}; }),
 });
 const nature = (monday, i) => `10.1038/s41586-027-${monday.slice(5).replace("-", "")}${i}-x`;
 const science = (monday, i) => `10.1126/science.b${monday.slice(5).replace("-", "")}${i}`;

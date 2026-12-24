@@ -8,19 +8,32 @@ const LETTERS = "0000000000 00005f0000 0007000700 147f147f14 242a7f2a12 23130864
   .map((hex) => hex.match(/../g).map((pair) => parseInt(pair, 16)));
 const MORE = {
   "α": [56, 68, 68, 40, 124], "β": [254, 37, 37, 37, 26], "γ": [12, 16, 224, 16, 12], "δ": [50, 77, 73, 73, 50], "µ": [252, 64, 64, 32, 124],
-  "°": [6, 9, 9, 6], "é": [56, 84, 86, 85, 24], "ö": [56, 69, 68, 69, 56], "ü": [60, 65, 64, 33, 124], "ä": [32, 85, 84, 85, 120],
+  "°": [6, 9, 9, 6], "✉": [127, 67, 69, 73, 81, 73, 69, 67, 127],
 };
-const SAME = {"–": "-", "—": "-", "‑": "-", "−": "-", "’": "'", "‘": "'", "“": '"', "”": '"', "μ": "µ", "×": "x"};
+// What stands over a small letter, or hangs under one: é, ñ, ü, ç and the like. Capitals
+// leave no room over them, so they go without.
+const MARKS = {
+  "\u0300": [0, 1, 2, 0, 0], "\u0301": [0, 0, 2, 1, 0], "\u0302": [0, 2, 1, 2, 0], "\u0303": [0, 1, 1, 1, 0], "\u0304": [0, 1, 1, 1, 0], "\u0306": [0, 1, 2, 1, 0],
+  "\u0307": [0, 0, 1, 0, 0], "\u0308": [0, 1, 0, 1, 0], "\u030a": [0, 0, 3, 0, 0], "\u030c": [0, 1, 2, 1, 0], "\u0327": [0, 0, 128, 0, 0], "\u0328": [0, 0, 0, 128, 0],
+};
+const marked = (letter) => {
+  const [base, ...marks] = letter.normalize("NFD");
+  const columns = LETTERS[base.charCodeAt(0) - 32] ?? LETTERS[31];
+  const small = base === base.toLowerCase();
+  const bare = small && base === "i" && marks.length > 0 ? [0, 68, 124, 64, 0] : columns; // the mark takes the place of the dot
+  return bare.map((bits, i) => marks.reduce((sum, mark) => sum | (MARKS[mark]?.[i] ?? 0) & (small ? 255 : 128), bits));
+};
+const SAME = {"ł": "l", "Ł": "L", "ø": "o", "Ø": "O", "đ": "d", "ı": "i", "ß": "β", "–": "-", "—": "-", "‑": "-", "−": "-", "’": "'", "‘": "'", "“": '"', "”": '"', "μ": "µ", "×": "x"};
 const lettersOf = (text) => [...text].flatMap((character) => {
   if (character === " ") return [0, 0, 0, 0];
   const letter = SAME[character] ?? character;
-  const columns = MORE[letter] ?? LETTERS[letter.charCodeAt(0) - 32] ?? LETTERS[31];
+  const columns = MORE[letter] ?? marked(letter);
   const lit = columns.map((column) => column > 0);
   return [...columns.slice(lit.indexOf(true), lit.lastIndexOf(true) + 1), 0];
 });
 const columnsOf = (parts) => parts.flatMap(([text, color]) => lettersOf(text).map((bits) => [bits, color]));
 
-const COLORS = {amber: "#ffb52e", green: "#74ff80"};
+const COLORS = {amber: "#ffb52e", green: "#74ff80", red: "#ff5f4a"}; // the three that such signs had
 const [UNLIT, PANEL] = ["#2d272b", "#110e12"];
 const [ABOVE, ROWS] = [5, 17]; // dark rows over the letters, and all of them
 const LEFT = 3; // where an entry begins

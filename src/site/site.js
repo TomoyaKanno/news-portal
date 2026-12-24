@@ -46,10 +46,14 @@ for (const count of $$("[data-since]")) {
 }
 pileCards($$(".cards"));
 
-// The papers that were not picked go by on a sign, each with its number.
+// The papers that were not picked go by on a sign, each with its number. Behind the title
+// come the names, in another color: the first author, whom to write to, and the lab.
 if (signsAllowed()) for (const others of $$("[data-sign]")) {
-  const titles = $$("li", others);
-  hangSign(others, titles.map((title, i) => ({number: `${i + 1}/${titles.length}`, parts: [[title.textContent, "amber"]]})));
+  const papers = $$("li", others);
+  hangSign(others, papers.map((paper, i) => {
+    const names = $$(".who span", paper).map((span) => span.textContent.replace(/ and (\d+) others?$/, " +$1") + (span.dataset.mail === undefined ? "" : " ✉"));
+    return {number: `${i + 1}/${papers.length}`, parts: [[paper.querySelector("a").textContent, "amber"], [`   ${names.join("   ")}`, "red"]]};
+  }));
 }
 
 // The next date that has not passed. None is better than an old one.

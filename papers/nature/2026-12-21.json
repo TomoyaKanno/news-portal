@@ -5,6 +5,9 @@
       "line": "AI put an estimated 100,000 fake citations into papers in 2025",
       "title": "Large language model use distorts the scientific record with hallucinated citations",
       "author": "Zhenyue Zhao",
+      "corresponding": [
+        "Yian Yin"
+      ],
       "lab": "Yian Yin",
       "org": "Cornell University",
       "date": "2026-12-23",
@@ -15,6 +18,9 @@
       "line": "Human cells with no HOX genes cannot form the body’s first segments",
       "title": "Defective human somitogenesis in the absence of HOX genes",
       "author": "Kongju Zhu",
+      "corresponding": [
+        "Olivier Pourquié"
+      ],
       "lab": "Olivier Pourquié",
       "org": "Harvard Medical School",
       "date": "2026-12-23",
@@ -25,6 +31,9 @@
       "line": "One electrical surge can rapidly retune a brain cell in mice",
       "title": "Dendritic plateau potentials drive rapid plasticity and learning in the neocortex",
       "author": "Courtney E. Yaeger",
+      "corresponding": [
+        "Mark T. Harnett"
+      ],
       "lab": "Mark T. Harnett",
       "org": "Massachusetts Institute of Technology",
       "date": "2026-12-23",
@@ -35,6 +44,9 @@
       "line": "Birds whose brains were cooled while learning sang a sped-up song",
       "title": "A neural clock underlying an auditory memory",
       "author": "Andrew H. Bahle",
+      "corresponding": [
+        "Michale S. Fee"
+      ],
       "lab": "Michale S. Fee",
       "org": "Massachusetts Institute of Technology",
       "date": "2026-12-23",
@@ -45,6 +57,12 @@
       "line": "A brain-inspired chip learns mazes and plans routes by itself",
       "title": "On-chip training and planning with cognitive maps on a memristive chip",
       "author": "Tong Wang",
+      "corresponding": [
+        "Qiangfei Xia",
+        "Miao Hu",
+        "Wolfgang Maass",
+        "J. Joshua Yang"
+      ],
       "lab": "J. Joshua Yang",
       "org": "University of Southern California",
       "date": "2026-12-23",
@@ -56,63 +74,105 @@
       "doi": "10.1038/s41586-026-11460-0",
       "title": "T cell responses distinguish oral dysplasia cases that progressed to cancer",
       "author": "Jingya Qiu",
+      "corresponding": [
+        "Gabriela K. Fragiadakis",
+        "Karin Pelka",
+        "Matthew H. Spitzer"
+      ],
       "lab": "Matthew H. Spitzer",
+      "org": "University of California, San Francisco",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11451-1",
       "title": "ZIP-3 links endosomal recycling to ATFS-1-driven extracellular proteostasis",
       "author": "Avijit Mallick",
+      "corresponding": [
+        "Cole M. Haynes"
+      ],
       "lab": "Cole M. Haynes",
+      "org": "University of Massachusetts Chan Medical School",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11435-1",
       "title": "Rapid neocortical network changes via dendritic plateau-induced plasticity",
       "author": "Kuo Xiao",
+      "corresponding": [
+        "Kuo Xiao"
+      ],
       "lab": "Jeffrey C. Magee",
+      "org": "Baylor College of Medicine",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11481-9",
       "title": "Creating spin-squeezed states of molecules trapped in optical tweezers",
       "author": "Connor M. Holland",
+      "corresponding": [
+        "Lawrence W. Cheuk"
+      ],
       "lab": "Lawrence W. Cheuk",
+      "org": "Princeton University",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11420-8",
       "title": "SARS-CoV-2 maturation driven by a mechano-active nucleocapsid-RNA condensate",
       "author": "Rini Ravindran",
+      "corresponding": [
+        "Stephen W. Michnick"
+      ],
       "lab": "Stephen W. Michnick",
+      "org": "Université de Montréal",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11487-3",
       "title": "Versatile photonic integration of modulation-free stabilized lasers",
       "author": "David A. S. Heim",
+      "corresponding": [
+        "Daniel J. Blumenthal"
+      ],
       "lab": "Daniel J. Blumenthal",
+      "org": "University of California, Santa Barbara",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11429-z",
       "title": "Bottromycin inhibits translation by trapping EF-Tu-Gly-tRNA on the ribosome",
       "author": "Dmitrii Y. Travin",
+      "corresponding": [
+        "Dmitrii Y. Travin",
+        "Ashok K. Chopra",
+        "Yury S. Polikanov",
+        "Matthieu G. Gagnon"
+      ],
       "lab": "Matthieu G. Gagnon",
+      "lab_org": "University of Texas Medical Branch",
+      "org": "University of Illinois Chicago",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11442-2",
       "title": "Structure of active methyl-CoM reductase, Earth's main methane producer",
       "author": "Christopher J. Ohmer",
+      "corresponding": [
+        "Stephen W. Ragsdale"
+      ],
       "lab": "Stephen W. Ragsdale",
+      "org": "University of Michigan",
       "date": "2026-12-23"
     },
     {
       "doi": "10.1038/s41586-026-11569-2",
       "title": "Stabilizing low work function by basic phenoxides for organic photovoltaics",
       "author": "Xin Lu",
+      "corresponding": [
+        "Yinhua Zhou"
+      ],
       "lab": "Yinhua Zhou",
+      "org": "Huazhong University of Science and Technology",
       "date": "2026-12-23"
     }
   ]

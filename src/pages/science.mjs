@@ -1,4 +1,4 @@
-import {issueOf} from "../papers.mjs";
+import {issueOf, whoWrote} from "../papers.mjs";
 import {blockList, checkedLine, esc, frame, shortDay, splitWeeks} from "./parts.mjs";
 
 // PubMed writes H_2_O and ^13^C for lowered and raised characters.
@@ -7,6 +7,8 @@ const paperLink = ({doi, title}) => `<a href="https://doi.org/${esc(doi)}">${sci
 const byline = ({author, lab, lab_org: labOrg, org}) => esc(labOrg
   ? `${author}, ${org}; ${lab} lab, ${labOrg}`
   : [author, lab && `${lab} lab`, org].filter(Boolean).join(", "));
+
+const names = (paper) => whoWrote(paper).map(({name, corresponding}) => (corresponding ? `<span data-mail>${esc(name)}</span> (corresponding)` : `<span>${esc(name)}</span>`)).join(", ");
 
 // One line says what was found. The paper itself is a tap away.
 const pickItem = (paper) => `          <li><details class="pick" data-mark="${esc(paper.doi)}">
@@ -26,7 +28,7 @@ ${picks.map(pickItem).join("\n")}
         <details class="others reveal"${signed ? " data-sign" : ""}>
           <summary><span>The other ${others.length === 1 ? "one" : others.length}, by title</span></summary>
           <ul>
-${others.map((paper) => `            <li>${paperLink(paper)}</li>`).join("\n")}
+${others.map((paper) => `            <li>${paperLink(paper)}<p class="who">${names(paper)}</p></li>`).join("\n")}
           </ul>
         </details>`}`;
 
@@ -66,7 +68,7 @@ export function sciencePage(site) {
     title: "Science",
     description: "The five papers most worth knowing about each week in Nature, Science and Cell.",
     footer: `${checkedLine(site.science.checkedAt)}
-    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author and the lab of the last author, with both institutions when they differ. News, comments, reviews and sister journals are left out.</p>
+    <p>Claude, an AI, finds the new papers through PubMed each morning, picks five from each week and sums them up from their abstracts, so a summary can miss something or be wrong. This week’s five can change as more papers come out. The picks lean toward what this site’s reader follows. Each entry names the first author and the lab of the last author, with both institutions when they differ. On the sign, an envelope marks the corresponding author. News, comments, reviews and sister journals are left out.</p>
     <p>The header pictures are this site’s own, with flowers from Köhler’s Medizinal-Pflanzen of 1887. The site has no connection to the journals.</p>
     <p><a href="../log/">Editor’s log</a></p>`,
     body: `    <h1 class="sr">Science</h1>

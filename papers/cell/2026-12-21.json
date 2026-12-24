@@ -5,6 +5,9 @@
       "line": "Genes that bacteria build from RNA shut cells down to stop viruses",
       "title": "RNA-templated gene synthesis converges on membrane depolarization for antiviral defense",
       "author": "Murat Buyukyoruk",
+      "corresponding": [
+        "Blake Wiedenheft"
+      ],
       "lab": "Blake Wiedenheft",
       "org": "Montana State University",
       "date": "2026-12-23",
@@ -15,6 +18,9 @@
       "line": "T cells keep antibodies in check by attacking the cells that make them",
       "title": "Synapse-seq reveals cytotoxic CD4^+^ T cell suppression of human antibody responses",
       "author": "Karan R. Kathuria",
+      "corresponding": [
+        "Mark M. Davis"
+      ],
       "lab": "Mark M. Davis",
       "org": "Stanford University",
       "date": "2026-12-23",
@@ -25,6 +31,12 @@
       "line": "One small change helps cancer-fighting T cells avoid wearing out",
       "title": "Exhaustion-proof TCR-T cells for solid tumors through recalibration of TCR signaling",
       "author": "Kun Wang",
+      "corresponding": [
+        "Chenqi Xu",
+        "Jian Chen",
+        "Changsong Qi",
+        "Haopeng Wang"
+      ],
       "lab": "Haopeng Wang",
       "org": "ShanghaiTech University",
       "date": "2026-12-23",
