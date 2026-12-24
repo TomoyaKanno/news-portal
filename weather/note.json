@@ -1,10 +1,12 @@
 {
-  "written_at": "2026-12-23T05:49:32-05:00",
-  "forecast_issued_at": "2026-12-23T04:07:41-05:00",
+  "written_at": "2026-12-24T05:47:17-05:00",
+  "forecast_issued_at": "2026-12-24T04:08:09-05:00",
   "official_warnings": [
-    "Coastal Flood Watch",
-    "Flood Watch"
+    "Coastal Flood Warning",
+    "Flood Warning",
+    "Flood Watch",
+    "Wind Advisory"
   ],
-  "level": "yellow",
-  "text": "Finish Christmas travel and errands by 5 PM Wednesday, before a day and a half of wind and often heavy rain. Low roads near the rivers could flood from Thursday morning. Christmas Day clears in the morning but is much colder."
+  "level": "red",
+  "text": "Avoid driving in Philadelphia on Thursday if you can, because flooding is expected. Streets near the Delaware are most at risk from 10 AM to 5 PM, and heavy rain returns Thursday night. Christmas Day clears. Another strong storm is likely from Sunday night."
 }

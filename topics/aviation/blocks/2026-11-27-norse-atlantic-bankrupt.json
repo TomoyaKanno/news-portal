@@ -1,0 +1,50 @@
+{
+  "happened_on": "2026-11-27",
+  "added_on": "2026-12-24",
+  "headline": "Norse Atlantic, which sold cheap flights from the US to Europe, goes bankrupt",
+  "body": [
+    {
+      "text": "The airline stopped all flights on November 26 and filed for bankruptcy in Norway the next day, after failing to find emergency funding. Some passengers were stranded partway through their trips. The parent company and the British arm followed within a week.",
+      "sources": [
+        "cnbc",
+        "norway",
+        "travel",
+        "aerotime"
+      ]
+    },
+    {
+      "text": "Norse began flying in 2022 and had 12 Boeing 787s. It offered low fares from New York, Los Angeles and Miami to cities such as London, Paris and Rome. It blamed its collapse mainly on the price of fuel, which the war with Iran has pushed up.",
+      "sources": [
+        "norway",
+        "travel",
+        "aerotime"
+      ]
+    }
+  ],
+  "sources": {
+    "cnbc": {
+      "publisher": "CNBC",
+      "title": "Budget airline Norse Atlantic files for bankruptcy in Europe after failing to secure funding",
+      "url": "https://www.cnbc.com/2026/11/27/norse-atlantic-bankruptcy-fuel-costs.html",
+      "date": "2026-11-27"
+    },
+    "norway": {
+      "publisher": "Life in Norway",
+      "title": "Norway’s Norse Atlantic Airways Goes Bankrupt, Cancels All Flights",
+      "url": "https://www.lifeinnorway.net/norse-atlantic-airways-goes-bankrupt/",
+      "date": "2026-11-28"
+    },
+    "travel": {
+      "publisher": "Travel + Leisure, via Yahoo",
+      "title": "This Low-cost Airline Just Filed for Bankruptcy and Canceled All Flights—Here’s What Travelers Should Know",
+      "url": "https://travel.yahoo.com/news/articles/low-cost-airline-just-filed-142000542.html",
+      "date": "2026-12-03"
+    },
+    "aerotime": {
+      "publisher": "AeroTime",
+      "title": "Norse Atlantic UK collapse leaves $171M creditor shortfall",
+      "url": "https://www.aerotime.aero/articles/norse-atlantic-uk-collapse-creditors-171-million",
+      "date": "2026-12-23"
+    }
+  }
+}

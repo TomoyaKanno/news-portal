@@ -1,0 +1,35 @@
+{
+  "picks": [
+    {
+      "doi": "10.1016/j.cell.2026.11.034",
+      "line": "Genes that bacteria build from RNA shut cells down to stop viruses",
+      "title": "RNA-templated gene synthesis converges on membrane depolarization for antiviral defense",
+      "author": "Murat Buyukyoruk",
+      "lab": "Blake Wiedenheft",
+      "org": "Montana State University",
+      "date": "2026-12-23",
+      "summary": "A search found nearly 2,000 such genes, which are missing from the bacteria’s DNA; all 29 tested killed E. coli, and the defense works by disrupting the cell membrane’s charge."
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.035",
+      "line": "T cells keep antibodies in check by attacking the cells that make them",
+      "title": "Synapse-seq reveals cytotoxic CD4^+^ T cell suppression of human antibody responses",
+      "author": "Karan R. Kathuria",
+      "lab": "Mark M. Davis",
+      "org": "Stanford University",
+      "date": "2026-12-23",
+      "summary": "A new method, Synapse-seq, sorts cells caught touching in lab-grown human spleen tissue; disabling the T cells’ killing genes raised antibody responses to viruses and to the body itself."
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.036",
+      "line": "One small change helps cancer-fighting T cells avoid wearing out",
+      "title": "Exhaustion-proof TCR-T cells for solid tumors through recalibration of TCR signaling",
+      "author": "Kun Wang",
+      "lab": "Haopeng Wang",
+      "org": "ShanghaiTech University",
+      "date": "2026-12-23",
+      "summary": "Switching off one signaling site in engineered T cells kept them multiplying and killing for longer, and they beat the standard version in several solid tumor models."
+    }
+  ],
+  "others": []
+}

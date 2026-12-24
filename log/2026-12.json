@@ -391,5 +391,96 @@
         ]
       }
     }
+  },
+  {
+    "checked_at": "2026-12-24T05:47:17-05:00",
+    "topics": {
+      "aviation": {
+        "outcome": "added",
+        "note": "Norse Atlantic’s bankruptcy in late November had been missed, and it ended the airline’s low fares between the US and Europe; the story so far now names it too.",
+        "set_aside": [
+          {
+            "title": "WestJet to cut flights over fuel costs",
+            "url": "https://www.bnnbloomberg.ca/business/company-news/2026/12/17/westjet-to-cut-flights-citing-fuel-costs-and-government-loans-to-rivals-reuters-exclusive/",
+            "reason": "One more effect of the fuel prices that the December 8 block already explains."
+          },
+          {
+            "title": "EVA Air orders 16 more Boeing 787-9s",
+            "url": "https://air-journal.fr/en/2026-12-23-boeing-787-9-eva-air-has-confirmed-orders-for-a-further-16-aircraft-worth-nearly-6-8-billion-dollars-and-is-preparing-for-the-post-777-300er-era-5285138.html",
+            "reason": "An ordinary order of a jet the airline already flies."
+          },
+          {
+            "title": "JetBlue’s sale talks with United and Southwest went nowhere",
+            "url": "https://nonrevtravelnews.com/2026/12/12/jetblues-sale-talks-with-southwest-and-united-went-nowhere-report-says/",
+            "reason": "Talks that led to nothing. A sale or a bankruptcy would be a block."
+          }
+        ]
+      },
+      "rapidus": {
+        "outcome": "nothing",
+        "note": "No loan, customer order or new production date was found, and the cabinet’s budget decision is due on December 25."
+      },
+      "dram": {
+        "outcome": "nothing",
+        "note": "No maker or research firm was found to have changed its outlook since the last check, and no decision on the China plant licenses was found.",
+        "set_aside": [
+          {
+            "title": "Samsung and SK hynix sign supply deals of up to seven years",
+            "url": "https://en.sedaily.com/business/2026/12/24/samsung-sk-hynix-extend-memory-supply-deals-to-seven-years",
+            "reason": "Decides who gets the memory, not how much of it there will be."
+          },
+          {
+            "title": "Trump does not say whether he will sign the chip export bill",
+            "url": "https://abcnews.com/Politics/trump-noncommittal-signing-chip-export-control-bill-congress/story?id=139132170",
+            "reason": "Not law yet. If it is signed and limits a DRAM maker’s growth, it would be a block."
+          }
+        ]
+      },
+      "cars": {
+        "outcome": "added",
+        "note": "Eight launches that the first list had missed, all from the makers’ own US newsrooms: seven new cars and one refresh.",
+        "set_aside": [
+          {
+            "title": "Volkswagen’s all-new Atlas",
+            "url": "https://media.vw.com/releases/1914",
+            "reason": "Shown in New York in the spring. It was not clear whether dealers had already been selling it for months."
+          },
+          {
+            "title": "Kia’s next-generation Telluride",
+            "url": "https://www.kiamedia.com/us/en/media/pressreleases/23998/introducing-the-all-new-2027-kia-telluride-first-ever-hybrid-increased-x-pro-capability-elevate-the",
+            "reason": "Dealers have been selling it for months."
+          },
+          {
+            "title": "Restyled Mercedes-Benz S-Class, GLE and GLS",
+            "url": "https://media.mbusa.com/news/2027-mercedes-benz-usa-model-line-updates",
+            "reason": "Already at dealers when Mercedes published this list in October."
+          }
+        ]
+      },
+      "ai": {
+        "outcome": "nothing",
+        "note": "No new public model and no new word on the next one was found for any of the three labs.",
+        "set_aside": [
+          {
+            "title": "Google launches Gemini Titanium",
+            "url": "https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/",
+            "reason": "A model for one job, computer security."
+          },
+          {
+            "title": "GPT-6.2 Cyber",
+            "url": "https://benchlm.ai/model-updates",
+            "reason": "Also a model for security work alone."
+          }
+        ]
+      },
+      "science": {
+        "outcome": "added",
+        "note": "17 new papers from December 23: 14 in Nature, with five picked, and three in Cell, all picked. None yet in Science."
+      }
+    },
+    "weather": {
+      "outcome": "written",
+      "note": "Red. The city is under a Flood Warning and a Coastal Flood Warning, with roads expected to become impassable near the river during Christmas Eve travel."
+    }
   }
 ]

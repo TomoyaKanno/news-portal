@@ -1,0 +1,119 @@
+{
+  "picks": [
+    {
+      "doi": "10.1038/s41586-026-11457-9",
+      "line": "AI put an estimated 100,000 fake citations into papers in 2025",
+      "title": "Large language model use distorts the scientific record with hallucinated citations",
+      "author": "Zhenyue Zhao",
+      "lab": "Yian Yin",
+      "org": "Cornell University",
+      "date": "2026-12-23",
+      "summary": "A check of 5.5 million papers found that references to work that does not exist rose sharply as chatbots spread, and that journals and reviewers catch only some of them."
+    },
+    {
+      "doi": "10.1038/s41586-026-11564-7",
+      "line": "Human cells with no HOX genes cannot form the body’s first segments",
+      "title": "Defective human somitogenesis in the absence of HOX genes",
+      "author": "Kongju Zhu",
+      "lab": "Olivier Pourquié",
+      "org": "Harvard Medical School",
+      "date": "2026-12-23",
+      "summary": "With all 39 genes deleted, stem cells grown in the lab kept their segment-timing clock but built no segments, until one HOX gene or retinoic acid was added back."
+    },
+    {
+      "doi": "10.1038/s41586-026-11327-4",
+      "line": "One electrical surge can rapidly retune a brain cell in mice",
+      "title": "Dendritic plateau potentials drive rapid plasticity and learning in the neocortex",
+      "author": "Courtney E. Yaeger",
+      "lab": "Mark T. Harnett",
+      "org": "Massachusetts Institute of Technology",
+      "date": "2026-12-23",
+      "summary": "The outer brain was thought to learn slowly, by repetition; disrupting these surges impaired fast learning of a new reward cue, and a second paper out the same day agrees."
+    },
+    {
+      "doi": "10.1038/s41586-026-11469-5",
+      "line": "Birds whose brains were cooled while learning sang a sped-up song",
+      "title": "A neural clock underlying an auditory memory",
+      "author": "Andrew H. Bahle",
+      "lab": "Michale S. Fee",
+      "org": "Massachusetts Institute of Technology",
+      "date": "2026-12-23",
+      "summary": "Cooling one area while young songbirds heard a tutor suggests that it acts as a clock for the memory of a song, as it does for singing."
+    },
+    {
+      "doi": "10.1038/s41586-026-11456-w",
+      "line": "A brain-inspired chip learns mazes and plans routes by itself",
+      "title": "On-chip training and planning with cognitive maps on a memristive chip",
+      "author": "Tong Wang",
+      "lab": "J. Joshua Yang",
+      "org": "University of Southern California",
+      "date": "2026-12-23",
+      "summary": "The chip does its math inside its memory, so it can train without outside help, at 36.7 times the peak energy efficiency of a leading graphics processor."
+    }
+  ],
+  "others": [
+    {
+      "doi": "10.1038/s41586-026-11460-0",
+      "title": "T cell responses distinguish oral dysplasia cases that progressed to cancer",
+      "author": "Jingya Qiu",
+      "lab": "Matthew H. Spitzer",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11451-1",
+      "title": "ZIP-3 links endosomal recycling to ATFS-1-driven extracellular proteostasis",
+      "author": "Avijit Mallick",
+      "lab": "Cole M. Haynes",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11435-1",
+      "title": "Rapid neocortical network changes via dendritic plateau-induced plasticity",
+      "author": "Kuo Xiao",
+      "lab": "Jeffrey C. Magee",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11481-9",
+      "title": "Creating spin-squeezed states of molecules trapped in optical tweezers",
+      "author": "Connor M. Holland",
+      "lab": "Lawrence W. Cheuk",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11420-8",
+      "title": "SARS-CoV-2 maturation driven by a mechano-active nucleocapsid-RNA condensate",
+      "author": "Rini Ravindran",
+      "lab": "Stephen W. Michnick",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11487-3",
+      "title": "Versatile photonic integration of modulation-free stabilized lasers",
+      "author": "David A. S. Heim",
+      "lab": "Daniel J. Blumenthal",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11429-z",
+      "title": "Bottromycin inhibits translation by trapping EF-Tu-Gly-tRNA on the ribosome",
+      "author": "Dmitrii Y. Travin",
+      "lab": "Matthieu G. Gagnon",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11442-2",
+      "title": "Structure of active methyl-CoM reductase, Earth's main methane producer",
+      "author": "Christopher J. Ohmer",
+      "lab": "Stephen W. Ragsdale",
+      "date": "2026-12-23"
+    },
+    {
+      "doi": "10.1038/s41586-026-11569-2",
+      "title": "Stabilizing low work function by basic phenoxides for organic photovoltaics",
+      "author": "Xin Lu",
+      "lab": "Yinhua Zhou",
+      "date": "2026-12-23"
+    }
+  ]
+}
