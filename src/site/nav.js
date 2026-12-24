@@ -22,6 +22,11 @@ export const SHOWN = "stet-shown"; // stories whose headline was on show, with t
 export const DAY = 86_400_000;
 export const today = new Date().toLocaleDateString("en-CA"); // 2027-01-15, where the reader is
 export const daysSince = (date) => Math.round((Date.parse(today) - Date.parse(date)) / DAY);
+// "3 days ago", for as long as that is worth knowing. After that a date says more.
+export function ago(date) {
+  const days = daysSince(date);
+  return days < 0 || days >= 14 ? null : ["today", "yesterday"][days] ?? `${days} days ago`;
+}
 
 // Runs `action` when the reader comes back to a page that stood for so many minutes, or
 // for less if it is `urgent`.

@@ -1,6 +1,6 @@
 // The front page: how old each story is, the lamps on the boards, and the weather now.
 import {light} from "./board.js";
-import {daysSince, onReturn} from "./nav.js";
+import {ago, daysSince, onReturn} from "./nav.js";
 import {STALE, getForecasts, getWarnings} from "./service.js";
 import {lampsAllowed} from "./sign.js";
 import {current, unknownTo, warnings} from "./weather.js";
@@ -16,10 +16,10 @@ const $$ = (selector, within = document) => [...within.querySelectorAll(selector
 const freshness = (date) => (daysSince(date) <= 0 ? "New: Today" : daysSince(date) === 1 ? "New: Yesterday" : null);
 
 for (const age of $$(".latest .age")) {
-  const {dateTime: date} = age.firstElementChild;
-  const fresh = freshness(date);
-  age.classList.toggle("just", fresh !== null);
-  age.firstElementChild.textContent = fresh ?? `${daysSince(date)} days ago`;
+  const time = age.firstElementChild;
+  const fresh = freshness(time.dateTime);
+  if (fresh) age.classList.add("just");
+  time.textContent = fresh ?? ago(time.dateTime) ?? time.textContent;
 }
 
 // The name on a frame is lit while the journal has something new.

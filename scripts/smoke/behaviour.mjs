@@ -204,11 +204,11 @@ export const behaviourChecks = (site) => {
 
     async function agesToday() {
       const session = await visit("ages today");
-      for (const [days, label] of [[0, "New: Today"], [1, "New: Yesterday"], [2, "2 days ago"]]) {
+      for (const [days, label] of [[0, "New: Today"], [1, "New: Yesterday"], [2, "2 days ago"], [13, "13 days ago"], [14, "March 10"]] /* with the year, until it is this one */) {
         await session.at(now + days * DAY);
         await session.open("");
         const age = session.page.locator(`.latest li:has([href="news/#${newest}"]) .age`);
-        expect(await age.textContent() === label && await age.evaluate((element) => element.classList.contains("just")) === days < 2, `today: a story from ${days} days ago is "${await age.textContent()}", not "${label}"`);
+        expect((await age.textContent()).startsWith(label) && await age.evaluate((element) => element.classList.contains("just")) === days < 2, `today: a story from ${days} days ago is "${await age.textContent()}", not "${label}"`);
       }
       await session.close();
     },

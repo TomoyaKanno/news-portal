@@ -1,18 +1,14 @@
 // The news, science and log pages. All of them read fine without any of this.
-import {SEEN, SHOWN, daysSince, store, today} from "./nav.js";
+import {SEEN, SHOWN, ago, daysSince, store, today} from "./nav.js";
 import {hangSign, signsAllowed} from "./sign.js";
 import {ageOf, pileCards} from "./cards.js";
 
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
 
-// How long ago a story happened, for as long as that is worth knowing.
+// How long ago a story happened, behind its date.
 for (const date of $$(".block:not(.past) .when time")) {
-  const days = daysSince(date.dateTime);
-  if (days < 0 || days >= 14) continue;
-  const ago = document.createElement("span");
-  ago.className = "ago";
-  ago.textContent = ["today", "yesterday"][days] ?? `${days} days ago`;
-  date.after(ago);
+  const words = ago(date.dateTime);
+  if (words) date.after(Object.assign(document.createElement("span"), {className: "ago", textContent: words}));
 }
 
 for (const count of $$("[data-since]")) {
