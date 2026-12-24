@@ -103,11 +103,14 @@ export function hang(box, program, {size, together = false, still = false, runs 
     Object.assign(canvas, {width, height});
     canvas.style.width = `${width / fine()}px`;
     box.style.height = `${height / fine()}px`;
-    const dark = lamp(dot, UNLIT, [[.4, 1]]);
+    const dark = surface(dot, dot, (pen) => { // one lamp that is off, on its bit of the panel
+      pen.fillStyle = PANEL;
+      pen.fillRect(0, 0, dot, dot);
+      pen.drawImage(lamp(dot, UNLIT, [[.4, 1]]), -dot, -dot);
+    });
     board = surface(width, height, (under) => {
-      under.fillStyle = PANEL;
+      under.fillStyle = under.createPattern(dark, "repeat");
       under.fillRect(0, 0, width, height);
-      for (let i = 0; i < show.rows * across; i++) under.drawImage(dark, (i % across - 1) * dot, (Math.floor(i / across) - 1) * dot);
     });
     lamps = Object.fromEntries(Object.entries(COLORS).map(([name, color]) => [name, lamp(dot, color, [[1.35, .1], [.85, .24], [.56, 1]])]));
     paint(true);

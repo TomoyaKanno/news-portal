@@ -19,7 +19,7 @@ const byDay = (a, b) => b.day.localeCompare(a.day);
 
 // The newest thing in a topic. Products shown in the same week stand together, and so do
 // the models a lab released on one day.
-function newest({id, brief, blocks}, weekAgo) {
+function newest({brief, blocks}, weekAgo) {
   if (isList({brief})) {
     const shown = blocks.filter(({shown_on: date}) => date >= weekAgo);
     return {id: blocks[0].id, day: blocks[0].shown_on, headline: andMore((shown.length > 0 ? shown : blocks.slice(0, 1)).map(launchName)), last: true};
@@ -48,7 +48,7 @@ export const topFive = ({weeks}) => splitWeeks(weeks)[0].flatMap(({picks}) => pi
 const board = (journal) => {
   const papers = topFive(journal);
   return `        <article class="board">
-          <header><h3><a href="science/#${journal.journal.toLowerCase()}-${journal.weeks[0].week}">${journal.journal}</a></h3> <p class="age"><span>${day(papers.map(({date}) => date).sort().at(-1))}</span></p></header>
+          <header><h3><a href="science/#${journal.journal.toLowerCase()}">${journal.journal}</a></h3> <p class="age"><span>${day(papers.map(({date}) => date).sort().at(-1))}</span></p></header>
           <div class="rows"><ol>
 ${papers.map(({line, short}) => `            <li data-short="${esc(short)}">${esc(line)}</li>`).join("\n")}
           </ol></div>
@@ -57,7 +57,7 @@ ${papers.map(({line, short}) => `            <li data-short="${esc(short)}">${es
 
 export const frontPage = (site) => frame(site, "", {
   description: TAGLINE,
-  scripts: ["site.js", "front.js"],
+  scripts: ["front.js"],
   ahead: `  <link rel="preconnect" href="https://api.weather.gov" crossorigin>\n`,
   footer: newsFooter("", site.checkedAt),
   body: `    <h1 class="sr">${SITE}: ${TAGLINE}</h1>

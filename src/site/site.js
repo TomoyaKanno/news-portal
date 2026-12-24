@@ -1,23 +1,9 @@
-// Every page but the weather. All of them read fine without any of this.
-import {DAY, SEEN, SHOWN, daysSince, store, today} from "./nav.js";
+// The news, science and log pages. All of them read fine without any of this.
+import {SEEN, SHOWN, daysSince, store, today} from "./nav.js";
 import {hangSign, signsAllowed} from "./sign.js";
 import {ageOf, pileCards} from "./cards.js";
 
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
-
-// Say how long ago the last check was, and warn when the mornings have stopped:
-// otherwise a broken check and a quiet week would look the same.
-for (const line of $$("[data-checked]")) {
-  const checked = new Date(line.dataset.checked);
-  const age = Date.now() - checked;
-  const days = daysSince(checked.toLocaleDateString("en-CA"));
-  const clock = checked.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
-  if (age > 2 * DAY) {
-    line.classList.add("late");
-    line.textContent = `The morning check has not worked for ${Math.floor(age / DAY)} days, so something may be missing here. ${line.textContent}`;
-    document.querySelector("main").prepend(line); // the footer is too easy to miss
-  } else if (days < 2) line.textContent = `Last checked ${days === 0 ? "today" : "yesterday"} at ${clock}.`;
-}
 
 // How long ago a story happened, for as long as that is worth knowing.
 for (const date of $$(".block:not(.past) .when time")) {

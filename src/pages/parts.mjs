@@ -90,6 +90,8 @@ const POLICY = "default-src 'none'; script-src 'self'; style-src 'self'; img-src
 // `page` is the page's own folder, such as "science/", or "" for the front page.
 export function frame(site, page, {title, description, body, footer, scripts = ["site.js"], ahead = ""}) {
   const root = page === "" ? "" : "../";
+  const own = ["nav.js", ...scripts];
+  const needed = [...new Set(own.flatMap(site.imports))].filter((file) => !own.includes(file)); // announced at once, so a slow phone does not find them one by one
   const others = page !== "" && TABS.some(([href]) => href === page) ? TABS.filter(([href]) => href !== page) : []; // the front page is a way on by itself
   return `<!doctype html>
 <html lang="en">
@@ -111,9 +113,8 @@ export function frame(site, page, {title, description, body, footer, scripts = [
   <link rel="manifest" href="${root}app.webmanifest">
   <link rel="alternate" type="application/rss+xml" title="${SITE}" href="${root}feed.xml">
   <link rel="preload" href="${root}fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">
-  <link rel="stylesheet" href="${root}site.css">
-${ahead}${["nav.js", ...scripts].map((file) => `  <script type="module" src="${root}${file}" blocking="render"></script>`).join("\n")}
+${page === "" ? "" : `  <link rel="preload" href="${root}fonts/literata.woff2" as="font" type="font/woff2" crossorigin fetchpriority="low">\n`}  <link rel="stylesheet" href="${root}site.css">
+${ahead}${needed.map((file) => `  <link rel="modulepreload" href="${root}${file}">\n`).join("")}${own.map((file) => `  <script type="module" src="${root}${file}" blocking="render"></script>`).join("\n")}
 </head>
 <body>
   <header class="masthead">

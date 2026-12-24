@@ -279,6 +279,10 @@ export const behaviourChecks = (site) => {
       expect(!await wakes(now + HOUR), "news: a page that wakes up loads again although nothing was published");
       site.publish();
       expect(await wakes(now + 2 * HOUR), "news: a page that wakes up stays old after a new one was published");
+      await session.at(now + 15 * HOUR); // 11 at night
+      await session.open("");
+      expect(!await wakes(now + 15 * HOUR + 60_000), "today: a page that wakes up a minute later loads again");
+      expect(await wakes(now + 16 * HOUR + 60_000), 'today: a page that wakes up after midnight still says "Today" about yesterday');
       await session.close();
     },
 

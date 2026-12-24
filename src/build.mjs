@@ -58,9 +58,11 @@ export async function buildSite(content, out, logoFolder = own("site/logos")) {
   }
   // The news page is only as fresh as the topic that was checked longest ago.
   const checkedAt = topics.map((topic) => topic.checkedAt).sort((a, b) => Date.parse(a) - Date.parse(b))[0];
-  const site = {topics, science, log, note, checkedAt, art, logos};
-
   const assets = await Promise.all(ASSETS.map((file) => readFile(own(`site/${file}`), "utf8")));
+  // The scripts that a script needs, and the ones that those need.
+  const imports = (file) => [...assets[ASSETS.indexOf(file)].matchAll(/^import .* from "\.\/(.+)";$/gm)].flatMap(([, name]) => [name, ...imports(name)]);
+  const site = {topics, science, log, note, checkedAt, art, logos, imports};
+
   const version = stamp(...assets);
   const versioned = (text) => ASSETS.reduce((result, file) => result.replaceAll(`${file}"`, `${file}?v=${version}"`), text);
 

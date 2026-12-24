@@ -67,7 +67,7 @@ footer a + a { margin-left: 1rem; }
 /* 4 Each section is a box, and a picture fills the top of it. */
 .topics { margin-top: .75rem; }
 .topic, .weather { --pad: 1rem; border: 1px solid var(--edge); border-radius: var(--round); }
-.topic { container: section / inline-size; padding: 0 var(--pad) .25rem; }
+.topic { container: section / inline-size; padding: 0 var(--pad) .25rem; scroll-margin-top: .5rem; }
 .topic + .topic { margin-top: 1.25rem; }
 .banner { display: block; width: 100%; height: auto; border-radius: calc(var(--round) - 1px) calc(var(--round) - 1px) 0 0; }
 @media (prefers-color-scheme: dark) { .banner { filter: brightness(.88); } }

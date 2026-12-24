@@ -1,5 +1,5 @@
-// On every page: what this browser remembers, what day it is, the dots on the tabs, and a
-// fresh copy for a page that wakes up old.
+// On every page: what this browser remembers, what day it is, the dots on the tabs, when the
+// last check was, and a fresh copy for a page that wakes up old.
 export const store = {
   get(key, fallback) {
     let saved = null;
@@ -34,14 +34,30 @@ for (const tab of document.querySelectorAll("a[data-holds]")) {
   tab.querySelector(".dot").hidden = !visited || holds.every((id) => met.has(id));
 }
 
+// Say how long ago the last check was, and warn when the mornings have stopped:
+// otherwise a broken check and a quiet week would look the same.
+for (const line of document.querySelectorAll("[data-checked]")) {
+  const checked = new Date(line.dataset.checked);
+  const age = Date.now() - checked;
+  const days = daysSince(checked.toLocaleDateString("en-CA"));
+  const clock = checked.toLocaleTimeString([], {hour: "numeric", minute: "2-digit"});
+  if (age > 2 * DAY) {
+    line.classList.add("late");
+    line.textContent = `The morning check has not worked for ${Math.floor(age / DAY)} days, so something may be missing here. ${line.textContent}`;
+    document.querySelector("main").prepend(line); // the footer is too easy to miss
+  } else if (days < 2) line.textContent = `Last checked ${days === 0 ? "today" : "yesterday"} at ${clock}.`;
+}
+
 // A tab left open overnight, or an app opened from the home screen, can wake up with
-// yesterday's page. It loads again if a newer one has been published since.
+// yesterday's page. It loads again if a newer one has been published since, or if the day
+// has changed: "today" and "3 days ago" were worked out when it opened.
 let looked = Date.now();
 document.addEventListener("visibilitychange", async () => {
-  if (document.hidden || Date.now() - looked < 600_000) return;
+  const dayIsOver = daysSince(new Date().toLocaleDateString("en-CA")) < 0;
+  if (document.hidden || (!dayIsOver && Date.now() - looked < 600_000)) return;
   looked = Date.now();
   try {
     const answer = await fetch(location.pathname, {cache: "no-cache"});
-    if (answer.ok && !(await answer.text()).includes(`data-edition="${document.documentElement.dataset.edition}"`)) location.reload();
+    if (answer.ok && (dayIsOver || !(await answer.text()).includes(`data-edition="${document.documentElement.dataset.edition}"`))) location.reload();
   } catch { /* offline: the old page is better than none */ }
 });

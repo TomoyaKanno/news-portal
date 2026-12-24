@@ -15,10 +15,10 @@ const sentence = (text) => sentenceStart(text.toLowerCase());
 const dayKey = new Intl.DateTimeFormat("en-CA", {timeZone: TIME_ZONE, year: "numeric", month: "2-digit", day: "2-digit"});
 const weekday = new Intl.DateTimeFormat("en-US", {timeZone: "UTC", weekday: "long"});
 const hour = new Intl.DateTimeFormat("en-US", {timeZone: TIME_ZONE, hour: "numeric"});
-export const dateOf = (time) => dayKey.format(new Date(time));
+const dateOf = (time) => dayKey.format(new Date(time));
 const addDays = (date, days) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 
-export function dayName(date, today) {
+function dayName(date, today) {
   if (date === today) return "Today";
   if (date === addDays(today, 1)) return "Tomorrow";
   return weekday.format(new Date(`${date}T00:00:00Z`));
