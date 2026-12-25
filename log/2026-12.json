@@ -491,5 +491,83 @@
         "note": "The list holds only launches that have just happened again. A car now has to be added within 14 days of the day its maker showed it, so 15 that had been added months late were taken off."
       }
     }
+  },
+  {
+    "checked_at": "2026-12-25T05:46:48-05:00",
+    "topics": {
+      "aviation": {
+        "outcome": "nothing",
+        "note": "No merger, large order, approval, delivery date or production rate was found to have changed since the last check.",
+        "set_aside": [
+          {
+            "title": "American Airlines weighs a split order of Airbus A350s and Boeing 787s",
+            "url": "https://www.air-journal.fr/en/2026-12-15-american-airlines-is-considering-a-mixed-order-of-a350s-and-787s-to-replace-its-47-boeing-777-200ers-5281448.html",
+            "reason": "Not ordered yet. A firm order that replaces its 777s would be a block."
+          },
+          {
+            "title": "India’s Supreme Court asks to see the final Air India 171 report before it is published",
+            "url": "https://www.air-journal.fr/en/2026-12-17-air-india-flight-171-crash-indias-supreme-court-demands-that-the-aaibs-final-report-be-submitted-in-a-sealed-envelope-before-any-publication-5282024.html",
+            "reason": "A step in the procedure, with no finding about the aircraft."
+          }
+        ]
+      },
+      "rapidus": {
+        "outcome": "nothing",
+        "note": "Japan’s cabinet approved the budget on December 25, so that date left “Coming up”, but the Japan Times and Jiji pages could not be opened and no other gave a new amount for Rapidus.",
+        "set_aside": [
+          {
+            "title": "The state investment plan for the year from April 2027 has ¥150 billion more for Rapidus",
+            "url": "https://www.nippon.com/ja/articles/-/59542",
+            "reason": "The finance ministry now confirms the share purchase that the December 19 block already gives."
+          }
+        ]
+      },
+      "dram": {
+        "outcome": "nothing",
+        "note": "No maker or research firm was found to have changed its outlook, and no decision on the China plant licenses that end on December 31 was found.",
+        "set_aside": [
+          {
+            "title": "Trump says he will sign the chip export bill",
+            "url": "https://abcnews.com/Politics/trump-hell-sign-chip-export-control-bill-congress/story?id=139175009",
+            "reason": "Not signed yet. It includes limits on chipmaking machines for China, so it could be a block once it is law."
+          }
+        ]
+      },
+      "cars": {
+        "outcome": "nothing",
+        "note": "No car that was shown in the last 14 days and is confirmed for the US was found.",
+        "set_aside": [
+          {
+            "title": "Restyled Genesis G90",
+            "url": "https://particle.news/story/genesis-unveils-2027-g90-facelift-with-retractable-screen-and-fullwidth-lighting",
+            "reason": "Shown on December 10, more than 14 days ago, and no word from Genesis on US sales was found."
+          }
+        ]
+      },
+      "ai": {
+        "outcome": "nothing",
+        "note": "No new public model and no new word on the next one was found for any of the three labs, and no model earned the release day.",
+        "set_aside": [
+          {
+            "title": "OpenAI pauses and restarts EIM-1, an experimental model",
+            "url": "https://thenextweb.com/news/openai-resumes-eim-1-goal-drift-report",
+            "reason": "Used only inside OpenAI, and the report says nothing about what the public gets next."
+          },
+          {
+            "title": "Z.ai releases GLM-5.4",
+            "url": "https://mediaheavy.com/top-ai-news-2026.php",
+            "reason": "From another lab and dated December 23, too late for the release day."
+          }
+        ]
+      },
+      "science": {
+        "outcome": "added",
+        "note": "10 new papers from December 24: nine in Science, with five picked, and one in Cell, picked. None in Nature."
+      }
+    },
+    "weather": {
+      "outcome": "written",
+      "note": "Yellow. The Christmas Eve storm is leaving, but a Flood Watch runs until 7 AM and another strong storm is likely from Sunday night into Monday, on ground that is already soaked."
+    }
   }
 ]

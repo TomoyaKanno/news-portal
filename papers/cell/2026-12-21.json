@@ -44,6 +44,21 @@
       "org": "ShanghaiTech University",
       "date": "2026-12-23",
       "summary": "Switching off one signaling site in engineered T cells kept them multiplying and killing for longer, and they beat the standard version in several solid tumor models."
+    },
+    {
+      "doi": "10.1016/j.cell.2026.11.037",
+      "line": "Brain proteins can now be weighed intact, straight from a thin slice",
+      "short": "Brain proteins caught intact",
+      "title": "Molecular dissection of protein complexes isolated from sections of human brain",
+      "author": "Tarick J. El-Baba",
+      "org": "University of Oxford",
+      "lab": "Carol V. Robinson",
+      "corresponding": [
+        "Tarick J. El-Baba",
+        "Carol V. Robinson"
+      ],
+      "date": "2026-12-24",
+      "summary": "The method showed that two glutamate receptors often pair up in human brains, and a small set of samples linked to depression had slightly more of them."
     }
   ],
   "others": []

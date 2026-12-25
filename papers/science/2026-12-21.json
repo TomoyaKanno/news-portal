@@ -1,0 +1,94 @@
+{
+  "picks": [
+    {
+      "doi": "10.1126/science.ael6556",
+      "line": "All 13 AI models tested dropped safe medical advice under pushback",
+      "short": "AIs drop safe health advice",
+      "title": "Abandonment of safe medical advice by large language models under patient resistance",
+      "author": "Aakash Reddy",
+      "org": "Harvard Medical School",
+      "lab": "Pranav Rajpurkar",
+      "date": "2026-12-24",
+      "summary": "In the test conversations only the patient’s objections changed, never the medical facts, and the models dressed up giving in as sound medicine and ethics."
+    },
+    {
+      "doi": "10.1126/science.aeg3532",
+      "line": "Scraps of its own methylated DNA warn a bacterium of a virus attack",
+      "short": "DNA scraps warn of a virus",
+      "title": "Methylome-derived m^6^-dAMP triggers nucleotide-depleting PUA-Cal+HAD filaments for phage defense",
+      "author": "Zhiying Zhang",
+      "org": "Memorial Sloan Kettering Cancer Center",
+      "lab": "Franklin L. Nobrega",
+      "lab_org": "University of Southampton",
+      "date": "2026-12-24",
+      "summary": "As a virus shreds the cell’s DNA, one freed building block makes defense proteins join into filaments, which destroy the raw material for new DNA and RNA."
+    },
+    {
+      "doi": "10.1126/science.aef2946",
+      "line": "Proteins designed from scratch shape bone mineral as it grows",
+      "short": "New proteins shape minerals",
+      "title": "Templating and confining calcium phosphate mineralization within designed protein assemblies",
+      "author": "Le Tracy Yu",
+      "org": "University of Washington",
+      "lab": "David Baker",
+      "date": "2026-12-24",
+      "summary": "Tubes and sheets of made-to-order protein guided the crystals, and a second paper out the same day does it with metal oxides, including some that life never makes."
+    },
+    {
+      "doi": "10.1126/science.aee0655",
+      "line": "An implant reads and steers the bladder in rats with spinal injuries",
+      "short": "Implant steers rat bladders",
+      "title": "High-resolution nerve bioelectronics for monitoring and control of pelvic organ function",
+      "author": "Alejandro Carnicer-Lombarte",
+      "org": "University of Cambridge",
+      "lab": "George G. Malliaras",
+      "date": "2026-12-24",
+      "summary": "It sits on a pelvic nerve, where machine learning picks out the signals of urination, and an early test let it control the bladder by itself."
+    },
+    {
+      "doi": "10.1126/science.aeh5191",
+      "line": "Deep quakes on a major California fault set off almost no aftershocks",
+      "short": "Quakes with few aftershocks",
+      "title": "Whispers of aftershocks in the seismically prolific San Jacinto Fault Zone, California",
+      "author": "Valeria Villa",
+      "org": "Caltech",
+      "lab": "Nadia Lapusta",
+      "date": "2026-12-24",
+      "summary": "Fifteen years of records from the San Jacinto Fault show normal aftershocks near the surface but hardly any below, which simulations link to how friction changes with depth."
+    }
+  ],
+  "others": [
+    {
+      "doi": "10.1126/science.aej9605",
+      "title": "Remote entanglement of solid-state spin qubits integrated in broadband waveguides",
+      "author": "Christopher Waas",
+      "org": "Delft University of Technology",
+      "lab": "Ronald Hanson",
+      "date": "2026-12-24"
+    },
+    {
+      "doi": "10.1126/science.aei7982",
+      "title": "Electric-field homogenized self-assembled molecules for efficient, durable perovskite modules",
+      "author": "Yangyang Liu",
+      "org": "Nanjing University",
+      "lab": "Shangshang Chen",
+      "date": "2026-12-24"
+    },
+    {
+      "doi": "10.1126/science.aeh3926",
+      "title": "Bayer process redistribution of rare earths in red mud unlocks selective mineral extraction",
+      "author": "Xiaoxu Li",
+      "org": "Pacific Northwest National Laboratory",
+      "lab": "Xin Zhang",
+      "date": "2026-12-24"
+    },
+    {
+      "doi": "10.1126/science.aef4193",
+      "title": "Programmed mineralization of metal oxides by de novo-designed protein templates",
+      "author": "Amijai Saragovi",
+      "org": "University of Washington",
+      "lab": "David Baker",
+      "date": "2026-12-24"
+    }
+  ]
+}
