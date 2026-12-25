@@ -78,9 +78,11 @@ const TABS = [["", "Today"], ["news/", "News"], ["science/", "Science"], ["weath
 
 function tab(site, page, root, [href, label]) {
   const address = `${root}${href}` || "./";
-  if (href === page) return `<a href="${address}" aria-current="page">${label}</a>`;
+  const release = href === "news/" ? site.topics.find((topic) => topic.release)?.release.released_on : null; // for the dot that the plane brings
+  const more = release ? ` data-release="${release}"` : "";
+  if (href === page) return `<a href="${address}" aria-current="page"${more}>${label}</a>`;
   if (!HOLDS[href]) return `<a href="${address}">${label}</a>`;
-  return `<a href="${address}" data-holds="${esc(HOLDS[href](site).join(" "))}">${label}<span class="dot" hidden><span class="sr"> (new)</span></span></a>`;
+  return `<a href="${address}" data-holds="${esc(HOLDS[href](site).join(" "))}"${more}>${label}<span class="dot" hidden><span class="sr"> (new)</span></span></a>`;
 }
 
 // Nothing on a page comes from anywhere else, except the forecast. Links do not

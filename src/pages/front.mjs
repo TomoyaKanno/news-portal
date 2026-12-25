@@ -1,4 +1,5 @@
 import {isList, isModels} from "../content.mjs";
+import {guest} from "../current.mjs";
 import {PICKS} from "../papers.mjs";
 import {launchName} from "./news.mjs";
 import {day, esc, firstSentence, frame, newsFooter, SITE, splitWeeks, TAGLINE} from "./parts.mjs";
@@ -19,7 +20,7 @@ const byDay = (a, b) => b.day.localeCompare(a.day);
 
 // The newest thing in a topic. Products shown in the same week stand together, and so do
 // the models a lab released on one day.
-function newest({brief, blocks}, weekAgo) {
+function newest({id, brief, blocks, release, checkedAt}, weekAgo) {
   if (isList({brief})) {
     const shown = blocks.filter(({shown_on: date}) => date >= weekAgo);
     return {id: blocks[0].id, day: blocks[0].shown_on, headline: andMore((shown.length > 0 ? shown : blocks.slice(0, 1)).map(launchName)), last: true};
@@ -31,6 +32,8 @@ function newest({brief, blocks}, weekAgo) {
     const family = `${names[0].split(" ")[0]} `;
     return {id: row, day: date, headline: `${lab} releases ${andMore(names.map((name, i) => (i > 0 && name.startsWith(family) ? name.slice(family.length) : name)))}`};
   });
+  const other = guest({release, blocks, checkedAt});
+  if (other) releases.push({id, day: other.released_on, headline: `${other.lab} releases ${other.model}`});
   return releases.sort(byDay)[0];
 }
 

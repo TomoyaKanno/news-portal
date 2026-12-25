@@ -21,7 +21,7 @@ function block(days, name, changes = {}) {
 const ahead = (days, what) => ({when: `In ${days} days`, until: daysAgo(-days), what, source: source(daysAgo(30))});
 const now = (blocks, coming_up = [], words = 40) => ({story: {text: sentence(words), written_on: TODAY, rests_on: [blocks[0].id]}, coming_up});
 const topic = (id, name, blocks, more = {}) => ({
-  id, blocks, checkedAt: written(6), now: more.format ? null : more.now ?? now(blocks),
+  id, blocks, checkedAt: written(6), now: more.format ? null : more.now ?? now(blocks), ...(more.release && {release: more.release}),
   brief: {id, name, about: "A made-up topic.", adds_a_block: ["Something large"], leaves_it_alone: ["Something small"], searches: ["example"], ...(more.picture && {picture: more.picture}), ...(more.format && {format: more.format})},
 });
 
@@ -57,6 +57,8 @@ const labs = [
   {lab: "OpenAI", expected: "around mid-2027", models: [model(48, "GPT-6.3 Astra"), model(48, "GPT-6.3 Sol")], next: [rumor(30, "Around mid-2027")]},
 ].map((row) => ({...row, id: row.lab.toLowerCase().replace(" ", "-")}));
 
+const release = {lab: "Example Labs Ltd", model: "Behemoth 12.5 Ultra XL", released_on: daysAgo(1), source: source(daysAgo(1))}; // big enough for the plane, and from a lab without a row
+
 const paper = (doi, date, more = {}) => ({doi, title: "Trapping CO_2_ with ^13^C-labelled frameworks in unusually long and hyphenated-everything conditions", author: "Maximiliane Schwarzenegger-Leutheusser", lab: "Aikaterini Papadopoulou-Konstantinidis", date, ...more});
 const pick = (doi, date) => paper(doi, date, {line: cut("A new material pulls carbon dioxide from the air ", 70), short: "Mammoths swim across swamps", /* 154 lamps, where 155 have room */ org: "The University of Texas MD Anderson Cancer Center", lab_org: "Max Planck Institute for Evolutionary Anthropology", summary: sentence(30)});
 const week = (journal, doi, monday, picks, others) => ({
@@ -81,7 +83,7 @@ export const busySite = () => ({
     topic("two-stories", "Rail", [block(15, "second"), block(40, "earlier")], {now: now([block(15, "second")], [ahead(1, "A decision")])}),
     topic("four-stories", "Fusion", [4, 30, 31, 32].map((days) => block(days, `fusion-${days}`))),
     topic("launches", "New products", launches, {format: "launches"}),
-    topic("models", "Frontier models", labs, {format: "models"}),
+    topic("models", "Frontier models", labs, {format: "models", release}),
     topic("quiet", "Tidal power", [100, 130, 200, 300].map((days) => block(days, `tidal-${days}`))),
   ],
   science: {

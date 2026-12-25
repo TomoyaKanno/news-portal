@@ -195,6 +195,50 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
+    // The day after a big model came out, a plane brings a purple dot to the News tab, once.
+    async function releaseDay() {
+      const session = await visit("release day", PHONE);
+      const [plane, purple] = [".flight", "header .dot.release:not(.waiting)"];
+      const {page} = session;
+      const flies = () => page.waitForSelector(plane, {state: "attached", timeout: 2500}).then(() => true, () => false);
+      const look = () => page.evaluate(() => {
+        const tabs = [...document.querySelectorAll("header nav a")];
+        const reach = (tab) => { const box = tab.getBoundingClientRect(); return document.elementFromPoint(box.left + 5, box.top + box.height / 2) === tab; };
+        return {places: [...tabs, ...document.querySelectorAll(".sky, .latest, .board")].map((element) => { const {left, top} = element.getBoundingClientRect(); return `${Math.round(left)},${Math.round(top)}`; }).join(" "), reach: tabs.every(reach), wide: document.documentElement.scrollWidth > innerWidth};
+      });
+      for (const [day, label] of [[-1, "on the day itself"], [1, "two days later"]]) {
+        await session.at(now + day * DAY);
+        await session.open("");
+        expect(!await flies() && await session.count(purple) === 0, `today: the plane of the release day flies ${label}`);
+      }
+      await session.at(now);
+      await session.open("");
+      await page.waitForSelector("#degrees span");
+      const before = await look();
+      expect(await flies(), "today: no plane the day after a big model came out");
+      await page.waitForTimeout(2500);
+      await shot(page, "release-day");
+      const during = await look();
+      expect(during.reach && !during.wide, "today: the plane is in the way of the tabs, or makes the page wider");
+      await page.waitForSelector(plane, {state: "detached", timeout: 15_000}).catch(() => expect(false, "today: the plane does not leave"));
+      expect(await session.count(purple) === 1, "today: the plane leaves no dot beside News");
+      expect(before.places === during.places && before.places === (await look()).places, "today: the page moves for the plane");
+      await session.open("science/");
+      expect(await session.count(purple) === 1, "science: the News tab does not have the dot of the release day");
+      await session.open("");
+      expect(!await flies() && await session.count(purple) === 1, "today: the plane flies twice, or its dot is gone before the news was opened");
+      await session.open("news/");
+      expect(await session.count(".guest a") === 1, "news: does not name the big model from a lab without a row");
+      await session.open("");
+      expect(!await flies() && await session.count(purple) === 0, "today: the dot of the release day stays after the news was opened");
+      await session.close();
+      const calm = await visit("release day, less motion", {...PHONE, reducedMotion: "reduce"});
+      await calm.open("");
+      await calm.page.waitForSelector(purple, {timeout: 5000}).catch(() => expect(false, "today: no dot on a release day for a reader who wants less motion"));
+      expect(await calm.page.locator(plane).count() === 0, "today: the plane flies for a reader who wants less motion");
+      await calm.close();
+    },
+
     // The news used to be on the front page, and old links still point there.
     async function oldLinks() {
       const session = await visit("old links");

@@ -1,5 +1,6 @@
 // Reads every topic, block and log entry, and refuses anything that breaks the
 // rules in EDITOR.md. The site is only ever built from content that passed.
+import {existsSync} from "node:fs";
 import {readdir, readFile} from "node:fs/promises";
 import path from "node:path";
 import {allPapers, loadPapers, paperProblems, repeatedPapers} from "./papers.mjs";
@@ -136,6 +137,21 @@ export function modelProblems({lab, expected, models, next}, today, earlier = []
   return problems;
 }
 
+// `release-day.json` holds the last model that was big enough for the plane on the front
+// page (src/site/plane.js). It can come from a lab without a row.
+export function releaseProblems({lab, model, released_on: day, source}, rows, today) {
+  const problems = [];
+  const need = (ok, message) => ok || problems.push(message);
+  need(isText(lab) && lab.length <= 16, "needs a lab, 16 characters at most");
+  need(isText(model) && model.length <= 22, "needs a model, 22 characters at most");
+  need(isDate(day) && day <= today, "needs a real released_on date, not in the future");
+  need(isSource(source), "needs a source with publisher, title and https link");
+  const row = rows.find((one) => one.lab === lab);
+  const recent = Date.parse(today) - Date.parse(day) <= 2 * 86_400_000; // later on, a newer model may have taken its place there
+  need(!row || !recent || row.models.some((one) => one.name === model && one.released_on === day), `${model} must stand in models.json too, with the same released_on`);
+  return problems;
+}
+
 const LONGEST_NOTE = 45; // words: one glance
 
 export function noteProblems(note, now = Date.now()) {
@@ -240,6 +256,7 @@ export function siteProblems({topics, science, log, note}, time = Date.now()) {
       if (names.has(block.id)) add(`${id}/${block.id}`, [`${names.get(block.id)} has a block of this name too; give one a more specific name`]);
       names.set(block.id, id);
     });
+    if (topic.release) add(`${id}/release-day`, releaseProblems(topic.release, blocks, today));
     if (!isList(topic) && !isModels(topic)) add(`${id}/now`, nowProblems(now, blocks, today));
   }
   const weeks = science.journals.flatMap((journal) => journal.weeks);
@@ -269,7 +286,8 @@ export async function loadContent(root) {
     if (isModels({brief})) {
       const rows = await readJson(path.join(folder, "models.json")); // the labs keep their order
       const named = ({lab, models, ...row}) => ({lab, ...row, id: slug(lab), models: models.map((model) => ({...model, id: `${model.released_on}-${slug(model.name)}`}))});
-      return {id, brief, now: null, blocks: rows.map(named), checkedAt: checkedAt(id)};
+      const release = existsSync(path.join(folder, "release-day.json")) ? await readJson(path.join(folder, "release-day.json")) : null;
+      return {id, brief, now: null, blocks: rows.map(named), release, checkedAt: checkedAt(id)};
     }
     const blocks = (await jsonIn(path.join(folder, "blocks"))).map(([name, block]) => ({...block, id: name})).reverse(); // newest first, as readers see them
     if (isList({brief})) blocks.sort((a, b) => b.shown_on.localeCompare(a.shown_on) || a.id.localeCompare(b.id)); // by name within a day

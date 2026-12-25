@@ -18,6 +18,7 @@ export const store = {
 };
 export const SEEN = "stet-seen-blocks"; // stories opened, and papers that were on show
 export const SHOWN = "stet-shown"; // stories whose headline was on show, with the day
+export const PLANE = "stet-plane"; // the last release day whose plane flew here, and if the news was opened since
 
 export const DAY = 86_400_000;
 export const today = new Date().toLocaleDateString("en-CA"); // 2027-01-15, where the reader is
@@ -41,14 +42,29 @@ export function onReturn(minutes, action, urgent = () => false) {
 
 // A dot says that something new is waiting on that page. Each tab lists what its
 // page holds now. A page that was never opened gets no dot: all of it would be new.
+// The day after a big model came out, a plane brings a purple one to the News tab
+// (plane.js), which stays until the news is opened.
 const isPaper = (id) => id.startsWith("10.");
-const seen = store.get(SEEN, []);
-const met = new Set([...seen, ...Object.keys(store.get(SHOWN, {}))]);
-for (const tab of document.querySelectorAll("a[data-holds]")) {
-  const holds = tab.dataset.holds.split(" ");
-  const visited = seen.some((id) => isPaper(id) === isPaper(holds[0]));
-  tab.querySelector(".dot").hidden = !visited || holds.every((id) => met.has(id));
+const newsTab = document.querySelector("a[data-release]");
+export const releaseDay = daysSince(newsTab?.dataset.release) === 1 ? newsTab.dataset.release : null;
+const plane = () => store.get(PLANE, {});
+export const hasFlown = () => plane().day === releaseDay;
+export function showDots() {
+  const seen = store.get(SEEN, []);
+  const met = new Set([...seen, ...Object.keys(store.get(SHOWN, {}))]);
+  const unread = releaseDay !== null && hasFlown() && !plane().read;
+  for (const tab of document.querySelectorAll("a[data-holds]")) {
+    const holds = tab.dataset.holds.split(" ");
+    const visited = seen.some((id) => isPaper(id) === isPaper(holds[0]));
+    const dot = tab.querySelector(".dot");
+    const purple = unread && "release" in tab.dataset;
+    dot.className = purple ? "dot release" : "dot";
+    dot.hidden = !purple && (!visited || holds.every((id) => met.has(id)));
+  }
 }
+if (releaseDay !== null && hasFlown() && newsTab.hasAttribute("aria-current")) store.set(PLANE, {day: releaseDay, read: true});
+showDots();
+addEventListener("pageshow", ({persisted}) => { if (persisted) showDots(); }); // the way back to a page that was kept as it was
 
 // Say how long ago the last check was, and warn when the mornings have stopped:
 // otherwise a broken check and a quiet week would look the same.

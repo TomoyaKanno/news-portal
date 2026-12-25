@@ -1,8 +1,8 @@
 // The front page: how old each story is, the lamps on the boards, and the weather now.
 import {light} from "./board.js";
-import {ago, daysSince, onReturn} from "./nav.js";
+import {PLANE, ago, daysSince, hasFlown, onReturn, releaseDay, showDots, store} from "./nav.js";
 import {STALE, getForecasts, getWarnings} from "./service.js";
-import {lampsAllowed} from "./sign.js";
+import {calm, lampsAllowed} from "./sign.js";
 import {current, unknownTo, warnings} from "./weather.js";
 
 // The news used to be here, so an old link to a story goes on to where it is now.
@@ -76,3 +76,18 @@ async function readSky() {
 }
 readSky();
 onReturn(30, readSky);
+
+// A big model came out yesterday, and this reader has not heard: a plane says so, once. The
+// tabs make room for its dot at once, so they do not move when it lands.
+if (releaseDay !== null && !hasFlown()) {
+  const dot = document.querySelector(".masthead a[data-release] .dot");
+  dot.className = "dot release waiting";
+  dot.hidden = false;
+  const takeOff = () => {
+    store.set(PLANE, {day: releaseDay});
+    if (calm()) showDots();
+    else import("./plane.js").then(({fly}) => fly(dot, showDots)).catch(showDots);
+  };
+  const soon = () => setTimeout(takeOff, 900); // the weather first
+  if (document.hidden) document.addEventListener("visibilitychange", soon, {once: true}); else soon();
+}

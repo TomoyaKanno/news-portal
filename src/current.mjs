@@ -17,6 +17,10 @@ export function currentBlocks({brief, blocks, checkedAt}) {
   return blocks.filter(({shown_on: shown, happened_on: day = shown}, i) => i < always || (i < most && day >= oldest));
 }
 
+// A big model from a lab that has no row of its own is there for one day, the one after it
+// came out, so that the dot of the release day leads to something.
+export const guest = ({release, blocks, checkedAt}) => (release && !blocks.some(({lab}) => lab === release.lab) && Date.parse(checkedAt.slice(0, 10)) - Date.parse(release.released_on) <= 86_400_000 ? release : null);
+
 export const current = ({topics, science, ...rest}) => ({
   ...rest,
   topics: topics.map((topic) => ({...topic, blocks: currentBlocks(topic)})),

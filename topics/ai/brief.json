@@ -19,7 +19,7 @@
     "Forecasts from betting markets, or from the usual gap between releases",
     "Anonymous accounts, names found in code, and what “the community expects”",
     "Benchmarks, prices and new features",
-    "Labs other than Anthropic, OpenAI and Google"
+    "Labs other than Anthropic, OpenAI and Google, except for a model big enough for the release day"
   ],
   "searches": [
     "new AI model released this week Anthropic OpenAI Google",
@@ -28,6 +28,7 @@
     "OpenAI new GPT Astra Sol Terra Luna release",
     "OpenAI Altman next model timing report",
     "Google new Gemini model release",
-    "Google Pichai Kavukcuoglu Gemini 5 timing"
+    "Google Pichai Kavukcuoglu Gemini 5 timing",
+    "new frontier model benchmarks rivals Opus Astra xAI Meta DeepSeek Alibaba Mistral Moonshot"
   ]
 }

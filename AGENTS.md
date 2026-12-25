@@ -30,6 +30,7 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - "New" here means that it happened today or yesterday, the same for every reader. The blue mark on the other pages means new to this reader. Keep the two apart.
 - A board shows a pick's `line` where it fits and its `short` headline elsewhere. The text stays under the lamps for a screen reader, and takes their place for a reader who set large letters or high contrast.
 - The weather there is the note's first sentence, with the temperature and any warning read live. A newer warning takes the note's place, and an old note gives way to the forecast.
+- The day after a big AI model came out, a small plane pulls "Happy Frontier Model Release Day" across the page, once for each browser, and the balloon on its banner becomes a purple dot beside News until the news is opened (`src/site/plane.js`). The owner's joke and his design: brief, over the page and not part of it, nothing hidden, no names. A strip, a lamp sign over the tabs and sad fireworks were tried and dropped. Which models count is in `EDITOR.md`, and the last one is in `topics/ai/release-day.json`. Purple is for this alone. A reader who wants less motion gets the dot only.
 - The news was on the front page until December 2026. `src/site/front.js` sends old links to a story on to `/news/`, so keep that.
 
 ## How it should look and behave

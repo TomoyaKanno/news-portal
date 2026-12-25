@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import {test} from "node:test";
-import {blockProblems, briefProblems, launchProblems, loadContent, logProblems, modelProblems, nowProblems, siteProblems} from "../src/content.mjs";
+import {blockProblems, briefProblems, launchProblems, loadContent, logProblems, modelProblems, nowProblems, releaseProblems, siteProblems} from "../src/content.mjs";
 import {journalOf, paperProblems, repeatedPapers, weekOf, peopleOf, placeOf, whoWrote} from "../src/papers.mjs";
 import {esc, splitWeeks} from "../src/pages/parts.mjs";
 import {latest, topFive} from "../src/pages/front.mjs";
@@ -114,6 +114,20 @@ test("a lab has one row: its current models, and at most three rumors with a nam
   assert.equal(current(busySite()).topics.find(({id}) => id === "models").blocks.length, 3, "a lab stays, however old its models are");
 });
 
+test("the release day holds one big model, from a lab with a row or without one", () => {
+  const release = {lab: "OpenAI", model: "GPT-6.3 Astra", released_on: "2027-01-14", source: source("https://example.com/release")};
+  const rows = [{lab: "OpenAI", models: [{name: "GPT-6.3 Astra", released_on: "2027-01-14"}]}];
+  const problems = (changes, today = "2027-01-15") => releaseProblems({...release, ...changes}, rows, today).join();
+  assert.equal(problems(), "");
+  assert.equal(problems({lab: "Another Lab"}), "");
+  assert.match(problems({lab: ""}), /needs a lab/);
+  assert.match(problems({model: "A name that is far too long for it"}), /22 characters/);
+  assert.match(problems({released_on: "2027-01-16"}), /not in the future/);
+  assert.match(problems({source: undefined}), /needs a source/);
+  assert.match(problems({model: "GPT-6.4 Astra"}), /must stand in models.json/);
+  assert.equal(problems({model: "GPT-6.4 Astra"}, "2027-03-15"), "", "a newer model may have taken its place since");
+});
+
 test("the stories come first, then the models, then the launches", async () => {
   const {topics} = await loadContent(process.cwd());
   const formats = topics.map(({brief}) => brief.format).filter((format, i) => i >= topics.findIndex(({brief}) => brief.format));
@@ -223,6 +237,14 @@ test("the front page has one line for each topic that moved this week, and three
   assert.deepEqual(lines(topics.filter(({id}) => id === "launches")), ["New products: Example Roadster 0 and Mercedes-Benz AMG GT 4-"]);
   assert.deepEqual(lines(topics.filter(({id}) => id === "models")), ["Frontier models: Example AI releases Model 7.7 Colossus-XXL"]);
   assert.deepEqual(latest(topics.filter(({id}) => ["quiet", "two-stories"].includes(id)), topics[0].checkedAt).map(({topic}) => topic), ["Rail", "Tidal power"]); // both older than a week
+});
+
+test("a big model from a lab without a row has a line for one day", () => {
+  const models = busySite().topics.find(({id}) => id === "models");
+  const line = (checkedAt, blocks = models.blocks.slice(2)) => latest([{...models, blocks, checkedAt}], checkedAt).map(({id, headline}) => `${id}: ${headline}`).join();
+  assert.equal(line("2027-03-10T06:00:00-05:00"), "models: Example Labs Ltd releases Behemoth 12.5 Ultra XL");
+  assert.match(line("2027-03-11T06:00:00-05:00"), /^openai: OpenAI releases GPT-6.3 Astra/);
+  assert.match(line("2027-03-10T06:00:00-05:00", models.blocks), /^example-ai: /, "the newest one has the line");
 });
 
 test("a board has five papers, from the week before too when a week has just begun", () => {

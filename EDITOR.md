@@ -76,7 +76,20 @@ How to write a rumor:
 - `said_on` is the day it was said or reported, not the day you found it.
 - An empty `next` is a good answer. The page then says that there is nothing credible yet. Never fill it to avoid that.
 
-Treat the three labs alike, Anthropic included, although it makes the model that writes this page. Do not add a lab unless the owner asks. In the log, `added` means that a model, a rumor or an expected date changed.
+Treat the three labs alike, Anthropic included, although it makes the model that writes this page. Do not add a lab unless the owner asks. In the log, `added` means that a model, a rumor, an expected date or the release day changed.
+
+### The release day
+
+The morning after a big model comes out, a small plane pulls "Happy Frontier Model Release Day" across the front page, once, and leaves a purple dot beside News. `topics/ai/release-day.json` holds the last model that earned it: `lab`, `model`, `released_on` and `source`. The page does the rest by itself. When a newer model passes all three of these, put it there in place of the old one:
+
+1. **It is big enough.** The owner's rule: "Sol or better, Opus or better, Neon or better. Or some challenger at this tier."
+   - At the time of writing, that is Sol and Astra from OpenAI, Opus and Fable from Anthropic, and Neon and Carbon from Google. Terra, Luna, Sonnet, Haiku, Helium and Hydrogen are below it.
+   - Go by the tier and not by the name, because the labs keep changing the names. For a new name, look at which model the lab says it replaces, which models it is compared with, and the price.
+   - A challenger is a model from any other lab whose full set of benchmarks puts it level with those. Leading on one test is not enough, and neither is "close to Opus" in a headline.
+2. **It was announced in full.** The lab has published its own announcement with a complete table of benchmarks. Leaks, teasers and a name in a menu do not count.
+3. **Everyone can use it.** `released_on` is the first day that was so, as in `models.json`. Previews and models for invited customers wait until they open.
+
+If two came out on one day, take the stronger one. A model from one of the three labs must stand in `models.json` as well. A challenger gets no row there: the page gives it one line for that one day. Only a release from today or yesterday matters, so never fill in one that was missed, and when in doubt leave the file as it is. A plane that flies for a small model spoils the joke. Say in the log note which model earned it, or which one came close and why it did not.
 
 ## What is next, and the story so far
 

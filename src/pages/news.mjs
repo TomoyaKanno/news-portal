@@ -1,5 +1,5 @@
 import {isList, isModels} from "../content.mjs";
-import {NEWEST, NEWEST_LISTED} from "../current.mjs";
+import {NEWEST, NEWEST_LISTED, guest} from "../current.mjs";
 import {blockList, day, esc, frame, marksOf, newsFooter, pictureCredits, SITE, TAGLINE, titled, today} from "./parts.mjs";
 import {ageOf} from "../site/cards.js";
 
@@ -70,9 +70,11 @@ ${row.next.map(({when, what, said_on: said, source}) => `              <li><stro
           </div>
         </details>`;
 };
-const labTable = (rows, today, logos) => `      <div class="labs">
-${rows.map((row) => renderLab(row, today, logos[row.lab])).join("\n")}
-      </div>`;
+const renderGuest = ({lab, model, released_on: date, source}) => `
+      <p class="guest">Also new: ${from(source, esc(`${lab} releases ${model}`))}, ${day(date)}</p>`;
+const labTable = (topic, today, logos) => `      <div class="labs">
+${topic.blocks.map((row) => renderLab(row, today, logos[row.lab])).join("\n")}
+      </div>${guest(topic) ? renderGuest(guest(topic)) : ""}`;
 
 // The next known date stands where the future belongs, above the newest story. The
 // later ones wait their turn: the script moves on when a date has passed, so the
@@ -91,9 +93,9 @@ export const newsPage = (site) => frame(site, "news/", {
   footer: newsFooter("../", site.checkedAt) + pictureCredits(site.topics.map(({brief}) => brief.picture)),
   body: `    <h1 class="sr">News</h1>
     <div class="topics">
-${site.topics.map(({id, brief, now, blocks}) => `    <section class="topic${isModels({brief}) ? " soft" : ""}" id="${id}">
+${site.topics.map(({id, brief, now, blocks, release, checkedAt}) => `    <section class="topic${isModels({brief}) ? " soft" : ""}" id="${id}">
       ${brief.picture ? titled(2, brief.name, brief.picture, `../${site.art[id]}`) : `<h2 class="plain">${esc(brief.name)}</h2>`}
-${isModels({brief}) ? labTable(blocks, today(), site.logos) : isList({brief})
+${isModels({brief}) ? labTable({blocks, release, checkedAt}, today(), site.logos) : isList({brief})
     ? blockList(blocks.map(renderLaunch), NEWEST_LISTED)
     : comingUp(now) + blockList(blocks.map((block) => renderBlock(block, blocks)), NEWEST, storySoFar(now))}
     </section>`).join("\n")}
