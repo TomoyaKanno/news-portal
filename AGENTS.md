@@ -50,13 +50,13 @@ Stet is a small public news site. Each topic is one running list of collapsed bl
 - Drafts come from `npm run papers`, so titles and links are never typed by hand.
 
 - Each pick also has a `short` headline for the front page. `ROOM` in `src/site/board.js` is how many lamps it may take on the narrowest phone, and the content check measures it.
-- The titles that were not picked for Nature go by on a lamp sign like the ones in old bullet trains (`src/site/sign.js`), on the line that opens their list. The owner is fond of it and chose how it moves: the green number stands still at the left, its title goes by twice, and then the sign rolls up to the next one. Behind the title, in red, come the first author, the corresponding author with an envelope, and the lab, which he asked for too. It runs only while it is in sight and the list is closed, and it is always a picture of text that stands beside it.
+- The titles that were not picked stand in a closed list under the five, with the first author, the corresponding author and the lab, which the owner asked for. In December 2026 Nature's went by on a lamp sign on that line for a short while. The owner had it taken off, so leave this page without lamps.
 
 ## Weather
 
 - Today's forecast and the warnings are read from the National Weather Service in the visitor's browser, so they are never stale. Warnings are shown exactly as issued.
 - The colored note is the morning run's own judgement, in `weather/note.json`. Do not turn it back into rules. The page takes it down after 30 hours and greys it out when a warning appears that the note did not know about. Keep both: old or overtaken advice must never look current.
-- The same sign at the end of the page tells the weather in five other cities, which the owner chose (`src/site/elsewhere.js`). It comes from Open-Meteo, because the National Weather Service covers the United States only. It is an extra: when that service does not answer, the page says nothing about it.
+- A lamp sign at the end of the page, like the ones in old bullet trains (`hangSign` in `src/site/sign.js`), tells the weather in five other cities, which the owner chose (`src/site/elsewhere.js`). It runs only while it is in sight and its list is closed, and it is a picture of the text in that list. It comes from Open-Meteo, because the National Weather Service covers the United States only. It is an extra: when that service does not answer, the page says nothing about it.
 - Green, yellow and red papers belong to that note only, and always come with words.
 
 ## Pictures

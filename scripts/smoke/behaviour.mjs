@@ -106,28 +106,6 @@ export const behaviourChecks = (site) => {
       await session.close();
     },
 
-    // On the sign a number stands still while its title goes by twice, and then gives way.
-    async function paperSign() {
-      const session = await visit("paper sign", PHONE);
-      await session.open("science/");
-      const others = session.page.locator("#nature [data-sign]").first();
-      const says = (what, timeout = 60_000) => session.page.waitForFunction((wanted) => document.querySelector("#nature .sign").dataset.shows === wanted, what, {timeout}).catch(() => expect(false, `science: the sign never shows "${what}"`));
-      expect(await session.count(".sign") === await session.count("#nature [data-sign]"), "science: a sign is missing, or stands outside Nature");
-      expect(await others.locator("li:has(a):has([data-mail])").count() === await others.locator("li").count(), "science: a paper behind the sign has no corresponding author");
-      await others.locator("summary").scrollIntoViewIfNeeded();
-      const total = await others.locator("li").count();
-      await says(`1/${total} pass`);
-      await shot(session.page, "sign");
-      await says(`2/${total} rest`);
-      await others.locator("summary").click();
-      const before = await others.locator(".sign").getAttribute("data-shows");
-      await session.page.waitForTimeout(1500);
-      expect(await others.locator("li").first().isVisible() && await others.locator(".sign").getAttribute("data-shows") === before, "science: the sign does not stop while its list is open");
-      await others.locator("summary").click();
-      await says(`2/${total} pass`);
-      await session.close();
-    },
-
     async function newPapers() {
       const session = await visit("new papers");
       await session.open("science/");
@@ -330,8 +308,17 @@ export const behaviourChecks = (site) => {
       const session = await visit("weather elsewhere", PHONE);
       await session.open("weather/");
       await session.page.locator("#elsewhere .sign").waitFor({timeout: 10_000}).catch(() => expect(false, "weather: no sign with the other cities"));
-      await session.page.locator("#elsewhere > summary").click();
-      await session.page.waitForTimeout(500);
+      const line = session.page.locator("#elsewhere > summary");
+      const picture = () => session.page.locator("#elsewhere canvas").evaluate((canvas) => canvas.toDataURL());
+      const changes = async () => { // a city stands for three and a half seconds
+        const before = await picture();
+        await session.page.waitForTimeout(4800);
+        return await picture() !== before;
+      };
+      await line.scrollIntoViewIfNeeded();
+      expect(await changes(), "weather: the sign stays on one city");
+      await line.click();
+      expect(!await changes(), "weather: the sign does not stop while its list is open");
       expect(await session.page.locator("#elsewhere table").evaluate((table) => table.scrollWidth <= table.parentElement.clientWidth && table.getBoundingClientRect().right <= table.closest(".weather").getBoundingClientRect().right), "weather: the list of cities is cut off");
       expect(await session.count("#cities tr") === 5, "weather: not five cities in the list");
       await shot(session.page, "weather-elsewhere");

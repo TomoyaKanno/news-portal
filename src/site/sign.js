@@ -9,7 +9,7 @@ const LETTERS = "0000000000 00005f0000 0007000700 147f147f14 242a7f2a12 23130864
   .map((hex) => hex.match(/../g).map((pair) => parseInt(pair, 16)));
 const MORE = {
   "α": [56, 68, 68, 40, 124], "β": [254, 37, 37, 37, 26], "γ": [12, 16, 224, 16, 12], "δ": [50, 77, 73, 73, 50], "µ": [252, 64, 64, 32, 124],
-  "°": [6, 9, 9, 6], "✉": [127, 67, 69, 73, 81, 73, 69, 67, 127],
+  "°": [6, 9, 9, 6],
 };
 // What stands over a small letter, or hangs under one: é, ñ, ü, ç and the like. Capitals
 // leave no room over them, so they go without.
@@ -36,7 +36,7 @@ export const columnsOf = (parts) => parts.flatMap(([text, color]) => lettersOf(t
 
 export const lampsWide = (text) => columnsOf([[text, "amber"]]).length - 1; // the last column is the space after it
 
-const COLORS = {amber: "#ffb52e", green: "#74ff80", red: "#ff5f4a", soft: "#b98537"}; // the three that such signs had, and amber turned down
+const COLORS = {amber: "#ffb52e", green: "#74ff80", soft: "#b98537"}; // two that such signs had, and amber turned down
 const [UNLIT, PANEL] = ["#2d272b", "#110e12"];
 export const STEPS = 60; // a second: one in every frame, because an uneven step stutters
 export const LEFT = 3; // where an entry begins
@@ -72,7 +72,7 @@ export const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches
 // `draw(entry, step)`, the columns that are lit then and where they are. With `ends` it comes
 // to rest at that step. Signs with `together` keep the page's time, so they change in the
 // same moment. A `still` one shows its last step, or its first if it has no end.
-export function hang(box, program, {size, together = false, still = false, runs = () => true, tell = () => {}}) {
+export function hang(box, program, {size, together = false, still = false, runs = () => true}) {
   const canvas = document.createElement("canvas");
   canvas.width = 0; // a new one is 300 wide, and a sign can really be that wide
   canvas.setAttribute("aria-hidden", "true");
@@ -134,7 +134,6 @@ export function hang(box, program, {size, together = false, still = false, runs 
   const tick = (now) => {
     if (together) keepTime(); else advance(now);
     paint();
-    tell(show, entry, step);
     if (!(step >= show.ends)) frame = requestAnimationFrame(tick); // at rest it costs nothing
   };
   function run() {
@@ -160,37 +159,33 @@ const LAMP = 2.2; // the width of a lamp, in the page's pixels
 const [PAUSE, READ] = [60, 210]; // steps of rest before a text moves off, and for one that fits
 const ROLL = ROWS * 2; // steps in which one entry gives way to the next
 
-// As on the trains, a number stands still at the left while its text goes by, twice. Then
-// the sign rolls up to the next entry. A text that fits just stands there for a while.
+// A text that fits stands there for a while. A longer one goes by twice, as on the trains.
+// Then the sign rolls up to the next entry.
 const oneLine = (entries) => (across) => {
-  const items = entries.map(({number = "", parts}) => {
-    const tag = columnsOf([[number, "green"]]);
+  const items = entries.map((parts) => {
     const text = columnsOf(parts);
-    const home = LEFT + (tag.length > 0 ? tag.length + SPACE : 0);
-    const fits = home + text.length <= across;
-    return {number, tag, text, home, fits, rests: fits ? READ : PAUSE, passes: fits ? 0 : 2 * text.length + GAP};
+    const fits = LEFT + text.length <= across;
+    return {text, fits, rests: fits ? READ : PAUSE, passes: fits ? 0 : 2 * text.length + GAP};
   });
-  const write = ({tag, text, home}, up, gone = 0) => [
-    at(tag, LEFT, ABOVE - up),
-    at(text, home - gone, ABOVE - up, {left: home}),
-    ...(gone > 0 ? [at(text, home - gone + text.length + GAP, ABOVE - up, {left: home})] : []), // the second time follows the first
+  const write = ({text}, up, gone = 0) => [
+    at(text, LEFT - gone, ABOVE - up, {left: LEFT}),
+    ...(gone > 0 ? [at(text, LEFT - gone + text.length + GAP, ABOVE - up, {left: LEFT})] : []), // the second time follows the first
   ];
   return {
     rows: ROWS,
     steps: items.map(({rests, passes}) => rests + passes + ROLL),
-    says: (i, step) => `${items[i].number} ${step < items[i].rests ? "rest" : step < items[i].rests + items[i].passes ? "pass" : "roll"}`,
     draw(i, step) {
       const item = items[i];
       const rolled = step - item.rests - item.passes;
       if (rolled < 0) return write(item, 0, Math.max(0, step - item.rests));
       const up = Math.floor(rolled / 2);
-      return [...write(item.fits ? item : {...item, text: []}, up), ...write(items[(i + 1) % items.length], up - ROWS)];
+      return [...(item.fits ? write(item, up) : []), ...write(items[(i + 1) % items.length], up - ROWS)];
     },
   };
 };
 
-// Puts a sign on the line that opens `details`. Each entry has `parts`, a list of texts with
-// their colors, and it may have a `number`. The sign runs while the list is closed.
+// Puts a sign on the line that opens `details`. Each entry is a list of texts with
+// their colors. The sign runs while the list is closed.
 export function hangSign(details, entries) {
   const summary = details.querySelector("summary");
   summary.firstElementChild.classList.add("sr");
@@ -198,7 +193,7 @@ export function hangSign(details, entries) {
   const box = Object.assign(document.createElement("span"), {className: "sign"});
   summary.append(box);
   let held = false;
-  const run = hang(box, oneLine(entries), {size: LAMP, runs: () => !held && !details.open, tell: (show, entry, step) => { box.dataset.shows = show.says(entry, step); }});
+  const run = hang(box, oneLine(entries), {size: LAMP, runs: () => !held && !details.open});
   details.addEventListener("toggle", run);
   if (matchMedia("(hover: hover)").matches) for (const [event, holds] of [["mouseenter", true], ["mouseleave", false]]) box.addEventListener(event, () => { held = holds; run(); });
 }

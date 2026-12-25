@@ -128,7 +128,7 @@ async function loadElsewhere() {
     $("cities").replaceChildren(...cities.map(({name, clock, now, sky, high, low}) => make("tr", "",
       make("th", "", name, make("span", "", clock)), make("td", "now", now), make("td", "", sky), make("td", "range", `${high}/${low}`))));
     $("elsewhere").hidden = false;
-    if (signsAllowed()) hangSign($("elsewhere"), cities.map(({name, now, sky}) => ({parts: [[`${name} `, "amber"], [`${now} `, "green"], [sky, "amber"]]})));
+    if (signsAllowed()) hangSign($("elsewhere"), cities.map(({name, now, sky}) => [[`${name} `, "amber"], [`${now} `, "green"], [sky, "amber"]]));
   } catch (error) {
     console.warn("No weather from elsewhere:", error);
     $("elsewhere").hidden = true;

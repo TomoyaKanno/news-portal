@@ -64,7 +64,6 @@ const week = (journal, doi, monday, picks, others) => ({
   picks: Array.from({length: picks}, (_, i) => pick(doi(monday, i), monday)),
   others: Array.from({length: others}, (_, i) => {
     const {author, lab, title, doi: id, date} = paper(doi(monday, 50 + i), monday);
-    if (i === 0) return {doi: id, title: "A title that only just has to go by on the sign", author: "A Name", corresponding: ["A Name"], org: "MIT", date}; // the first, so that no check waits long for it
     return {doi: id, title, author, corresponding: [lab, "Someone Else", "A Third"], lab, org: "Max Planck Institute for Evolutionary Anthropology", date};
   }),
 });

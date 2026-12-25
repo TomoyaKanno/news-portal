@@ -117,7 +117,7 @@ The Science page has a section for each of three journals, the main *Nature*, *S
 2. **Look them up.** Fetch the records with their results saved to files. Ask for 20 at a time, one request after another: more than 20 are dropped without an error, and requests sent together are refused.
 3. **Draft.** Run `npm run papers -- <saved files>`. It drops what is already listed and everything that is not research, adds the rest to `others` in `papers/<journal>/<Monday>.json`, and prints each abstract. Never retype a title, a name or a link. If results cannot be saved to files, write them to one yourself in the same shape.
 4. **Choose.** Read every new abstract. Then rank the week's five again, best first, from the new papers and the picks already there. The first one is the lead story, so make it the one worth opening. A paper that loses its place goes back to `others`, without its `line`, `short` and `summary`. Leave a finished week alone unless a late paper clearly beats one of its five.
-5. **Look over the names of every new paper**, picked or not, because the names of the others go by behind their titles.
+5. **Look over the names of every new paper**, picked or not, because the names of the others stand under their titles.
    - `author` is the first author, and `org` is the first author's institution.
    - `corresponding` lists the authors to write to. The draft copies them from the record, which has them for *Nature* and *Cell* but not for *Science*. Never add one from a guess.
    - `lab` is the last author, who usually runs the lab. If they work at a different institution from the first author, that is `lab_org`. Remove both when the first author leads the work.

@@ -1,6 +1,5 @@
 // The news, science and log pages. All of them read fine without any of this.
 import {SEEN, SHOWN, ago, daysSince, store, today} from "./nav.js";
-import {hangSign, signsAllowed} from "./sign.js";
 import {ageOf, pileCards} from "./cards.js";
 
 const $$ = (selector, within = document) => [...within.querySelectorAll(selector)];
@@ -18,16 +17,6 @@ for (const count of $$("[data-since]")) {
   if (card) card.dataset.age = ageOf(days);
 }
 pileCards($$(".cards"));
-
-// The papers that were not picked go by on a sign, each with its number. Behind the title
-// come the names, in another color: the first author, whom to write to, and the lab.
-if (signsAllowed()) for (const others of $$("[data-sign]")) {
-  const papers = $$("li", others);
-  hangSign(others, papers.map((paper, i) => {
-    const names = $$(".who span", paper).map((span) => span.textContent.replace(/ and (\d+) others?$/, " +$1") + (span.dataset.mail === undefined ? "" : " ✉"));
-    return {number: `${i + 1}/${papers.length}`, parts: [[paper.querySelector("a").textContent, "amber"], [`   ${names.join("   ")}`, "red"]]};
-  }));
-}
 
 // The next date that has not passed. None is better than an old one.
 for (const topic of $$(".topic")) {
