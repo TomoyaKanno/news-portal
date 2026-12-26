@@ -1,0 +1,42 @@
+{
+  "happened_on": "2026-12-18",
+  "added_on": "2026-12-26",
+  "headline": "Mexico approves a merger of Volaris and Viva, which carry 3 in 4 domestic passengers",
+  "body": [
+    {
+      "text": "The two low-cost airlines carried 39.1 million of the 52.6 million passengers on flights within Mexico from January to October 2026. One company will own both, but each keeps its name. They expect to complete the merger in early 2027. The US and Colombia had already agreed to it.",
+      "sources": [
+        "insider",
+        "reuters",
+        "investing"
+      ]
+    },
+    {
+      "text": "Mexico’s antitrust commission set conditions to protect travelers. The airlines must keep all their domestic routes and open at least 45 new ones within five years. On domestic flights, at least half of basic tickets must be sold at cost or below until a new competitor arrives.",
+      "sources": [
+        "reuters",
+        "insider"
+      ]
+    }
+  ],
+  "sources": {
+    "reuters": {
+      "publisher": "Reuters, via AJOT",
+      "title": "Mexico watchdog backs Viva-Volaris merger with conditions to shield domestic flights, pricing",
+      "url": "https://www.ajot.com/news/mexico-watchdog-backs-viva-volaris-merger-with-conditions-to-shield-domestic-flights-pricing",
+      "date": "2026-12-22"
+    },
+    "insider": {
+      "publisher": "Airliner Insider",
+      "title": "Mexico clears Volaris-Viva merger with 10-year fare curbs",
+      "url": "https://www.airlinerinsider.com/mexico-clears-volaris-viva-merger-with-10-year-fare-curbs/",
+      "date": "2026-12-22"
+    },
+    "investing": {
+      "publisher": "Investing.com",
+      "title": "Mexico antitrust body approves Volaris-Viva airline merger",
+      "url": "https://www.investing.com/news/company-news/mexico-antitrust-body-approves-volarisviva-airline-merger-93CH-5100602",
+      "date": "2026-12-22"
+    }
+  }
+}

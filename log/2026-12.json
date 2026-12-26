@@ -569,5 +569,93 @@
       "outcome": "written",
       "note": "Yellow. The Christmas Eve storm is leaving, but a Flood Watch runs until 7 AM and another strong storm is likely from Sunday night into Monday, on ground that is already soaked."
     }
+  },
+  {
+    "checked_at": "2026-12-26T05:46:21-05:00",
+    "topics": {
+      "aviation": {
+        "outcome": "added",
+        "note": "Two developments of the past ten days had been missed: Congress passed the safety bill that answers the 2025 Washington collision, and Mexico approved the Volaris and Viva merger, which is now in the story so far.",
+        "set_aside": [
+          {
+            "title": "SpiceJet’s flights stay halted until December 31",
+            "url": "https://internationalfinance.com/aviation/indian-court-upholds-spicejets-trading-suspension-flights-halted-until-december-31/",
+            "reason": "A pause so far, at an Indian airline that was down to six flying jets. If it shuts down for good, it could be a block."
+          },
+          {
+            "title": "airBaltic gets more money for its restructuring",
+            "url": "https://flightglobal.com/airlines/2026/12/air-baltic-receives-vital-second-tranche-of-restructuring-funds",
+            "reason": "It filed for bankruptcy protection on September 14, more than 90 days ago, and it is still flying."
+          },
+          {
+            "title": "Airbus says Pratt & Whitney is delivering the engines it promised",
+            "url": "https://aviationnews.eu/news/2026/12/airbus-confirms-improved-pratt-whitney-engine-supply-keeping-narrowbody-production-targets-on-track/",
+            "reason": "The production targets did not change. Whether Airbus reached about 870 deliveries is already in “Coming up”."
+          }
+        ]
+      },
+      "rapidus": {
+        "outcome": "nothing",
+        "note": "No loan, customer order or new production date was found, and a report on the budget that the cabinet approved on December 25 gave no amount for Rapidus.",
+        "set_aside": [
+          {
+            "title": "Japan’s cabinet approves a record budget, with ¥2.4 trillion for AI and chips",
+            "url": "https://jbiznews.com/japan-record-151-trillion-yen-budget-fiscal-2027/",
+            "reason": "It does not say how much of that is for Rapidus, and the December 19 block already gives the reported sum."
+          }
+        ]
+      },
+      "dram": {
+        "outcome": "nothing",
+        "note": "No maker or research firm was found to have changed its outlook, talks on the China plant licenses were still going on when last reported on December 22, and the chip export bill was not found to be signed.",
+        "set_aside": [
+          {
+            "title": "CXMT is expected to make about 30% more DRAM wafers in 2027",
+            "url": "https://theinference.org/article/cxmt-plans-30-more-dram-wafers-for-2027-adding-supply-to-a-shortage-idc-says-holds-into-2028",
+            "reason": "From December 4. It is about the same growth that was already projected in July."
+          },
+          {
+            "title": "The chip export bill has to be signed or vetoed by January 1",
+            "url": "https://www.aljazeera.com/news/2026/12/25/trump-set-to-sign-bill-seeking-ai-chip-curbs-on-china-what-we-know",
+            "reason": "Not signed yet. It could be a block once it is law and its effect on DRAM makers is clear."
+          }
+        ]
+      },
+      "cars": {
+        "outcome": "nothing",
+        "note": "No car that was shown in the last 14 days and is confirmed for the US was found.",
+        "set_aside": [
+          {
+            "title": "Nissan’s new Skyline",
+            "url": "https://carbuzz.com/nissan-skyline-reveal-december-2026/",
+            "reason": "Shown in December for Japan. The US gets it as an Infiniti, which has not been shown yet."
+          }
+        ]
+      },
+      "ai": {
+        "outcome": "nothing",
+        "note": "No new public model and no new word on the next one was found for any of the three labs, and no model earned the release day.",
+        "set_aside": [
+          {
+            "title": "A “Gemini 4 Neon 2” is spotted",
+            "url": "https://aitoolsreview.co.uk/insights/next-gemini-model",
+            "reason": "A name that users found in Google’s cloud settings. Google has said nothing."
+          },
+          {
+            "title": "A new GPT-6.3 Sol is likely in January",
+            "url": "https://aitoolsreview.co.uk/insights/next-gpt-model",
+            "reason": "The website’s own guess from the gaps between releases, not word from OpenAI."
+          }
+        ]
+      },
+      "science": {
+        "outcome": "nothing",
+        "note": "PubMed’s 125 records from the last ten days held no research paper that was not already listed. The two that were new to the list are reviews."
+      }
+    },
+    "weather": {
+      "outcome": "written",
+      "note": "Yellow. Saturday and most of Sunday are fine, but a Flood Watch runs from Sunday evening to early Tuesday, with heavy rain on soaked ground and gusts that could bring down trees."
+    }
   }
 ]

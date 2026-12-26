@@ -1,0 +1,55 @@
+{
+  "happened_on": "2026-12-16",
+  "added_on": "2026-12-26",
+  "headline": "After a crash that killed 67, Congress votes to make planes show pilots nearby traffic",
+  "body": [
+    {
+      "text": "Aircraft that already have to broadcast their position, airliners included, would also have to receive it from others by the end of 2031, so that pilots can see who is close. The House passed the bill, the ROTOR Act, by 413 to 9, six days after the Senate.",
+      "sources": [
+        "aerotime",
+        "senate"
+      ]
+    },
+    {
+      "text": "It answers the collision of an American Airlines jet and an Army helicopter over Washington in January 2025. The helicopter was not broadcasting its position, and the bill leaves the military fewer exceptions. US crash investigators had recommended the equipment 18 times.",
+      "sources": [
+        "maryland",
+        "latintimes",
+        "senate"
+      ]
+    },
+    {
+      "text": "An earlier version failed in the House by one vote in February, after the Pentagon withdrew its support. As of December 21, the bill was waiting for President Trump’s signature.",
+      "sources": [
+        "latintimes",
+        "maryland"
+      ]
+    }
+  ],
+  "sources": {
+    "senate": {
+      "publisher": "US Senate Commerce Committee, Democrats",
+      "title": "ROTOR Act Heads to President’s Desk",
+      "url": "https://www.commerce.senate.gov/press/dem/release/rotor-act-heads-to-presidents-desk/",
+      "date": "2026-12-16"
+    },
+    "aerotime": {
+      "publisher": "AeroTime",
+      "title": "US Congress passes landmark safety bill requiring ADS-B In by end of 2031",
+      "url": "https://www.aerotime.aero/articles/us-congress-passes-rotor-act-ads-b-in-mandate",
+      "date": "2026-12-17"
+    },
+    "latintimes": {
+      "publisher": "Latin Times",
+      "title": "Congress Sends ROTOR Act to Trump in 413-9 Vote: What It Changes for Pilots, the Military and Air Travel",
+      "url": "https://www.latintimes.com/congress-aviation-safety-bill-reagan-airport-collision-602940",
+      "date": "2026-12-18"
+    },
+    "maryland": {
+      "publisher": "Maryland Matters",
+      "title": "Families of Flight 5342 crash victims relieved by final passage of ROTOR Act",
+      "url": "https://marylandmatters.org/2026/12/21/families-of-flight-5342-crash-victims-relieved-by-final-passage-of-rotor-act/",
+      "date": "2026-12-21"
+    }
+  }
+}
